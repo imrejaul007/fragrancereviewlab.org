@@ -1,0 +1,477 @@
+[
+  {
+    "term": "Accreditation",
+    "definition": "Formal recognition of competence for specified activities within an assessed scope.",
+    "category": "Research and measurement"
+  },
+  {
+    "term": "Accuracy",
+    "definition": "Closeness of a result to an accepted reference value.",
+    "category": "Research and measurement"
+  },
+  {
+    "term": "Precision",
+    "definition": "Agreement among repeated measurements.",
+    "category": "Research and measurement"
+  },
+  {
+    "term": "Repeatability",
+    "definition": "Agreement under the same defined measurement conditions.",
+    "category": "Research and measurement"
+  },
+  {
+    "term": "Reproducibility",
+    "definition": "Agreement when specified measurement conditions change.",
+    "category": "Research and measurement"
+  },
+  {
+    "term": "Measurement uncertainty",
+    "definition": "A parameter expressing dispersion of values attributable to a measurand.",
+    "category": "Research and measurement"
+  },
+  {
+    "term": "Calibration",
+    "definition": "Establishing a relationship between instrument indications and reference values.",
+    "category": "Research and measurement"
+  },
+  {
+    "term": "Reference material",
+    "definition": "Material with properties suitable for a specified measurement purpose.",
+    "category": "Research and measurement"
+  },
+  {
+    "term": "Control sample",
+    "definition": "A comparison sample used to interpret an experimental result.",
+    "category": "Research and measurement"
+  },
+  {
+    "term": "Blank sample",
+    "definition": "A sample used to examine background or contamination without the target material.",
+    "category": "Research and measurement"
+  },
+  {
+    "term": "Replicate",
+    "definition": "An additional observation or test under specified conditions.",
+    "category": "Research and measurement"
+  },
+  {
+    "term": "Detection limit",
+    "definition": "Lowest level distinguishable from background under defined method conditions.",
+    "category": "Research and measurement"
+  },
+  {
+    "term": "Quantitation limit",
+    "definition": "Lowest level measurable with specified acceptable performance.",
+    "category": "Research and measurement"
+  },
+  {
+    "term": "Chromatogram",
+    "definition": "Signal plotted against separation time or another chromatographic coordinate.",
+    "category": "Research and measurement"
+  },
+  {
+    "term": "GC-MS",
+    "definition": "Gas chromatography coupled with mass spectrometry for separating and characterizing detectable compounds.",
+    "category": "Research and measurement"
+  },
+  {
+    "term": "Library match",
+    "definition": "Tentative comparison of a measured spectrum with a reference library entry.",
+    "category": "Research and measurement"
+  },
+  {
+    "term": "Chain of custody",
+    "definition": "Recorded history of sample handling, transfer and storage.",
+    "category": "Research and measurement"
+  },
+  {
+    "term": "Blind test",
+    "definition": "Evaluation with identifying information withheld to reduce expectation bias.",
+    "category": "Research and measurement"
+  },
+  {
+    "term": "Sensory panel",
+    "definition": "A group of assessors evaluating sensory characteristics under a defined protocol.",
+    "category": "Research and measurement"
+  },
+  {
+    "term": "Selection bias",
+    "definition": "Distortion caused by a nonrepresentative selection process.",
+    "category": "Research and measurement"
+  },
+  {
+    "term": "Evidence coverage",
+    "definition": "The proportion of relevant assessment criteria supported by eligible evidence.",
+    "category": "Research and measurement"
+  },
+  {
+    "term": "Confounding factor",
+    "definition": "An additional variable that complicates interpretation of an observed relationship.",
+    "category": "Research and measurement"
+  },
+  {
+    "term": "Independent testing",
+    "definition": "Testing conducted with credible safeguards against interested-party control.",
+    "category": "Research and measurement"
+  },
+  {
+    "term": "Retained sample",
+    "definition": "Material preserved for later comparison or examination.",
+    "category": "Research and measurement"
+  },
+  {
+    "term": "Fragrance concentrate",
+    "definition": "A fragrance mixture intended for further formulation according to its use and specifications.",
+    "category": "Fragrance and raw materials"
+  },
+  {
+    "term": "Finished fragrance",
+    "definition": "A formulated product intended for its specified end use rather than further compounding.",
+    "category": "Fragrance and raw materials"
+  },
+  {
+    "term": "Attar",
+    "definition": "A perfume oil or traditional aromatic preparation; composition and process vary.",
+    "category": "Fragrance and raw materials"
+  },
+  {
+    "term": "Essential oil",
+    "definition": "Volatile aromatic material obtained from botanical material by appropriate extraction processes.",
+    "category": "Fragrance and raw materials"
+  },
+  {
+    "term": "Absolute",
+    "definition": "An aromatic extract obtained through processing a solvent extract or related material.",
+    "category": "Fragrance and raw materials"
+  },
+  {
+    "term": "Resinoid",
+    "definition": "An aromatic extract of resinous plant material.",
+    "category": "Fragrance and raw materials"
+  },
+  {
+    "term": "Aroma chemical",
+    "definition": "A chemical substance used to contribute odor or another perfumery function.",
+    "category": "Fragrance and raw materials"
+  },
+  {
+    "term": "Accord",
+    "definition": "A combination of fragrance materials perceived as a coherent scent character.",
+    "category": "Fragrance and raw materials"
+  },
+  {
+    "term": "Perfumery base",
+    "definition": "A prepared mixture used as a component in fragrance formulation.",
+    "category": "Fragrance and raw materials"
+  },
+  {
+    "term": "Fixative",
+    "definition": "A material used to modify evaporation or persistence of a fragrance composition.",
+    "category": "Fragrance and raw materials"
+  },
+  {
+    "term": "Carrier",
+    "definition": "A medium used to dilute or deliver another material.",
+    "category": "Fragrance and raw materials"
+  },
+  {
+    "term": "Solubilizer",
+    "definition": "A material used to help incorporate a poorly soluble substance into a formulation.",
+    "category": "Fragrance and raw materials"
+  },
+  {
+    "term": "Emulsion",
+    "definition": "A dispersion of one immiscible liquid in another.",
+    "category": "Fragrance and raw materials"
+  },
+  {
+    "term": "Top note",
+    "definition": "A perceived fragrance character prominent during the initial phase of evaluation.",
+    "category": "Fragrance and raw materials"
+  },
+  {
+    "term": "Middle note",
+    "definition": "A perceived character prominent as a fragrance develops.",
+    "category": "Fragrance and raw materials"
+  },
+  {
+    "term": "Base note",
+    "definition": "A perceived character prominent in the later development of a fragrance.",
+    "category": "Fragrance and raw materials"
+  },
+  {
+    "term": "Olfactory adaptation",
+    "definition": "Reduced perceived odor intensity during repeated or sustained exposure.",
+    "category": "Fragrance and raw materials"
+  },
+  {
+    "term": "Projection",
+    "definition": "Perceived fragrance diffusion away from its application source under defined conditions.",
+    "category": "Fragrance and raw materials"
+  },
+  {
+    "term": "Longevity",
+    "definition": "Time for which a fragrance remains detectable under specified conditions.",
+    "category": "Fragrance and raw materials"
+  },
+  {
+    "term": "Sillage",
+    "definition": "The perceived scent trail associated with a moving fragrance wearer or source.",
+    "category": "Fragrance and raw materials"
+  },
+  {
+    "term": "Agarwood",
+    "definition": "Resin-bearing wood formed in certain trees including species of Aquilaria and Gyrinops.",
+    "category": "Fragrance and raw materials"
+  },
+  {
+    "term": "Oud oil",
+    "definition": "An aromatic oil derived from agarwood; provenance and production claims need corroboration.",
+    "category": "Fragrance and raw materials"
+  },
+  {
+    "term": "Bakhoor",
+    "definition": "Fragranced incense material intended for a specified heating or burning method.",
+    "category": "Fragrance and raw materials"
+  },
+  {
+    "term": "Density",
+    "definition": "Mass per unit volume at specified conditions.",
+    "category": "Fragrance and raw materials"
+  },
+  {
+    "term": "Viscosity",
+    "definition": "A measure of resistance to flow.",
+    "category": "Fragrance and raw materials"
+  },
+  {
+    "term": "Flash point",
+    "definition": "Temperature at which vapour can ignite under a specified test method.",
+    "category": "Fragrance and raw materials"
+  },
+  {
+    "term": "Oxidation",
+    "definition": "A chemical process that may alter fragrance composition during storage or exposure.",
+    "category": "Fragrance and raw materials"
+  },
+  {
+    "term": "IFRA",
+    "definition": "International Fragrance Association; publishes industry fragrance standards and guidance.",
+    "category": "Documentation and regulation"
+  },
+  {
+    "term": "IFRA conformity certificate",
+    "definition": "Supplier-issued documentation of conformity for a specified fragrance mixture and intended use.",
+    "category": "Documentation and regulation"
+  },
+  {
+    "term": "Safety data sheet",
+    "definition": "A document communicating chemical hazards and safe handling information.",
+    "category": "Documentation and regulation"
+  },
+  {
+    "term": "Certificate of analysis",
+    "definition": "A document reporting relevant lot or sample characteristics against specified criteria.",
+    "category": "Documentation and regulation"
+  },
+  {
+    "term": "Technical data sheet",
+    "definition": "Supplier information describing technical properties, specifications or intended use.",
+    "category": "Documentation and regulation"
+  },
+  {
+    "term": "Allergen declaration",
+    "definition": "Information about specified allergens in a material or product under a defined scope.",
+    "category": "Documentation and regulation"
+  },
+  {
+    "term": "CAS registry number",
+    "definition": "A numerical identifier assigned to a chemical substance by CAS.",
+    "category": "Documentation and regulation"
+  },
+  {
+    "term": "INCI",
+    "definition": "International Nomenclature of Cosmetic Ingredients.",
+    "category": "Documentation and regulation"
+  },
+  {
+    "term": "GHS",
+    "definition": "Globally Harmonized System of Classification and Labelling of Chemicals.",
+    "category": "Documentation and regulation"
+  },
+  {
+    "term": "REACH",
+    "definition": "European Union framework for registration, evaluation, authorisation and restriction of chemicals.",
+    "category": "Documentation and regulation"
+  },
+  {
+    "term": "CLP",
+    "definition": "European Union framework for classification, labelling and packaging of substances and mixtures.",
+    "category": "Documentation and regulation"
+  },
+  {
+    "term": "Batch code",
+    "definition": "Identifier linking material or product to a production lot.",
+    "category": "Documentation and regulation"
+  },
+  {
+    "term": "Lot traceability",
+    "definition": "Ability to follow the documented history of a specified lot.",
+    "category": "Documentation and regulation"
+  },
+  {
+    "term": "Country of origin",
+    "definition": "Origin as determined under the applicable rules, not necessarily dispatch location.",
+    "category": "Documentation and regulation"
+  },
+  {
+    "term": "Hazard",
+    "definition": "An intrinsic potential to cause harm.",
+    "category": "Documentation and regulation"
+  },
+  {
+    "term": "Risk",
+    "definition": "Likelihood and severity of harm under specified exposure or use conditions.",
+    "category": "Documentation and regulation"
+  },
+  {
+    "term": "Exposure assessment",
+    "definition": "Evaluation of the nature and extent of contact with a substance or product.",
+    "category": "Documentation and regulation"
+  },
+  {
+    "term": "Safety assessment",
+    "definition": "Evaluation of safety for specified conditions by appropriately qualified persons.",
+    "category": "Documentation and regulation"
+  },
+  {
+    "term": "Recall",
+    "definition": "Action to retrieve or address affected products under a defined notice or procedure.",
+    "category": "Documentation and regulation"
+  },
+  {
+    "term": "Shelf life",
+    "definition": "Period during which a product meets specified requirements under stated storage conditions.",
+    "category": "Documentation and regulation"
+  },
+  {
+    "term": "Manufacturer",
+    "definition": "Entity responsible for a specified manufacturing activity.",
+    "category": "Buying, reviews and applications"
+  },
+  {
+    "term": "Distributor",
+    "definition": "Business supplying products through a distribution arrangement.",
+    "category": "Buying, reviews and applications"
+  },
+  {
+    "term": "Wholesaler",
+    "definition": "Business selling primarily in commercial or bulk quantities.",
+    "category": "Buying, reviews and applications"
+  },
+  {
+    "term": "Retailer",
+    "definition": "Business selling to end customers.",
+    "category": "Buying, reviews and applications"
+  },
+  {
+    "term": "Private label",
+    "definition": "Goods manufactured or supplied for sale under another party's brand.",
+    "category": "Buying, reviews and applications"
+  },
+  {
+    "term": "Contract manufacturing",
+    "definition": "Production performed under an agreement for another entity.",
+    "category": "Buying, reviews and applications"
+  },
+  {
+    "term": "MOQ",
+    "definition": "Minimum order quantity under specified commercial terms.",
+    "category": "Buying, reviews and applications"
+  },
+  {
+    "term": "Landed cost",
+    "definition": "Total acquisition cost including relevant freight, duties and other charges.",
+    "category": "Buying, reviews and applications"
+  },
+  {
+    "term": "Verified purchase",
+    "definition": "A transaction supported by checked purchase evidence within a stated scope.",
+    "category": "Buying, reviews and applications"
+  },
+  {
+    "term": "Right of reply",
+    "definition": "Opportunity for an affected party to respond to material findings.",
+    "category": "Buying, reviews and applications"
+  },
+  {
+    "term": "Conflict of interest",
+    "definition": "A relationship or interest that could compromise or appear to compromise impartial judgment.",
+    "category": "Buying, reviews and applications"
+  },
+  {
+    "term": "Correction",
+    "definition": "A documented amendment to an earlier published statement.",
+    "category": "Buying, reviews and applications"
+  },
+  {
+    "term": "Cold throw",
+    "definition": "Perceived fragrance from an unlit candle under defined conditions.",
+    "category": "Buying, reviews and applications"
+  },
+  {
+    "term": "Hot throw",
+    "definition": "Perceived fragrance from a burning candle under defined conditions.",
+    "category": "Buying, reviews and applications"
+  },
+  {
+    "term": "Wick",
+    "definition": "A candle component delivering fuel to the flame.",
+    "category": "Buying, reviews and applications"
+  },
+  {
+    "term": "Reed diffuser",
+    "definition": "A passive fragrance delivery system using reeds and a liquid formulation.",
+    "category": "Buying, reviews and applications"
+  },
+  {
+    "term": "Phase separation",
+    "definition": "Formation of distinct phases within a formulation.",
+    "category": "Buying, reviews and applications"
+  },
+  {
+    "term": "Compatibility",
+    "definition": "Suitability of materials or components together for a specified use.",
+    "category": "Buying, reviews and applications"
+  },
+  {
+    "term": "Cure time",
+    "definition": "A defined period allowed for a product or material to develop its intended properties.",
+    "category": "Buying, reviews and applications"
+  },
+  {
+    "term": "Stability",
+    "definition": "Ability to maintain specified properties over time under defined conditions.",
+    "category": "Buying, reviews and applications"
+  },
+  {
+    "term": "Atomizer",
+    "definition": "A device that disperses liquid into droplets.",
+    "category": "Buying, reviews and applications"
+  },
+  {
+    "term": "Crimping",
+    "definition": "Mechanical securing of a closure or fitting by controlled deformation.",
+    "category": "Buying, reviews and applications"
+  },
+  {
+    "term": "Throughput",
+    "definition": "Quantity processed per unit time under stated operating conditions.",
+    "category": "Buying, reviews and applications"
+  },
+  {
+    "term": "Acceptance test",
+    "definition": "A defined test used to evaluate whether agreed requirements are met.",
+    "category": "Buying, reviews and applications"
+  }
+]
