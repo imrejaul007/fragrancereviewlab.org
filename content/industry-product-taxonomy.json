@@ -1,0 +1,1121 @@
+{
+  "version": 1,
+  "scope": "Generic product-type research taxonomy; not seller listings or verified reviews",
+  "groups": [
+    {
+      "category": "Fragrance oils",
+      "types": [
+        {
+          "name": "Fine fragrance concentrates",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Inspired fragrance accords",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Original fragrance compounds",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Candle fragrance oils",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Soap fragrance oils",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Diffuser fragrance oils",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Bakhoor fragrance oils",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Laundry fragrance oils",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Water-dispersible fragrance oils",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Encapsulated fragrances",
+          "status": "unreviewed",
+          "rating": null
+        }
+      ]
+    },
+    {
+      "category": "Perfumes",
+      "types": [
+        {
+          "name": "Parfum",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Extrait",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Eau de parfum",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Eau de toilette",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Eau de cologne",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Eau fraîche",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Solid perfume",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Alcohol-free perfume",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Hair perfume",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Body mist",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Discovery sets",
+          "status": "unreviewed",
+          "rating": null
+        }
+      ]
+    },
+    {
+      "category": "Attars and musk",
+      "types": [
+        {
+          "name": "Traditional attar",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Mukhallat",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Rose attar",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Khus attar",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Mitti attar",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "White musk accord",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Tahara musk",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Ambrette seed oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Ambergris accord",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Natural ambergris",
+          "status": "unreviewed",
+          "rating": null
+        }
+      ]
+    },
+    {
+      "category": "Oud and agarwood",
+      "types": [
+        {
+          "name": "Hindi oud oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Cambodian oud oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Thai oud oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Vietnamese oud oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Laotian oud oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Bangladeshi oud oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Malaysian oud oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Indonesian oud oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Philippine oud oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Papua oud oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Sri Lankan oud oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Boya oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Agarwood chips",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Agarwood powder",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Agarwood beads",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Agarwood carvings",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Agarwood hydrosol",
+          "status": "unreviewed",
+          "rating": null
+        }
+      ]
+    },
+    {
+      "category": "Botanical materials",
+      "types": [
+        {
+          "name": "Rose oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Jasmine absolute",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Neroli oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Bergamot oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Lemon oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Orange oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Lavender oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Patchouli oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Vetiver oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Sandalwood oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Cedarwood oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Frankincense oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Myrrh oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Ylang ylang oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Clary sage oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Peppermint oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Eucalyptus oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Cardamom oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Clove oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Vanilla extract",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Orris butter",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Labdanum absolute",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Benzoin resinoid",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Oakmoss extract",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "CO2 extracts",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Hydrosols",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Tinctures",
+          "status": "unreviewed",
+          "rating": null
+        }
+      ]
+    },
+    {
+      "category": "Aroma chemicals and bases",
+      "types": [
+        {
+          "name": "Iso E Super",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Ambroxide",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Hedione",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Vanillin",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Ethyl vanillin",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Coumarin",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Linalool",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Linalyl acetate",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Geraniol",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Citronellol",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Citral",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Benzyl acetate",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Benzyl salicylate",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Galaxolide",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Ethylene brassylate",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Habanolide",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Aldehydes",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Ionones",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Lactones",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Oud accords",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Amber bases",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Musk bases",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Floral bases",
+          "status": "unreviewed",
+          "rating": null
+        }
+      ]
+    },
+    {
+      "category": "Carriers and formulation",
+      "types": [
+        {
+          "name": "Perfumer alcohol",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Dipropylene glycol",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Triethyl citrate",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Isopropyl myristate",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Fractionated coconut oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Jojoba oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Sweet almond oil",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Solubilizers",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Antioxidants",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Diffuser bases",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Emulsifiers",
+          "status": "unreviewed",
+          "rating": null
+        }
+      ]
+    },
+    {
+      "category": "Incense",
+      "types": [
+        {
+          "name": "Wet bakhoor",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Dry bakhoor",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Dukhoon",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Muattar wood",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Incense sticks",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Incense cones",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Incense coils",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Resin incense",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Frankincense resin",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Myrrh resin",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Electric incense burners",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Charcoal incense burners",
+          "status": "unreviewed",
+          "rating": null
+        }
+      ]
+    },
+    {
+      "category": "Home and air care",
+      "types": [
+        {
+          "name": "Reed diffusers",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Room sprays",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Linen sprays",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "HVAC scent oils",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Nebulizer oils",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Plug-in refills",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Car air fresheners",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Scented sachets",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Potpourri",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Wax melts",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Scented candles",
+          "status": "unreviewed",
+          "rating": null
+        }
+      ]
+    },
+    {
+      "category": "Candle and soap supplies",
+      "types": [
+        {
+          "name": "Soy wax",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Coconut wax",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Beeswax",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Paraffin wax",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Palm wax",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Cotton wicks",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Wooden wicks",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Candle vessels",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Candle dyes",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Soap bases",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Soap colorants",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Wick holders",
+          "status": "unreviewed",
+          "rating": null
+        }
+      ]
+    },
+    {
+      "category": "Personal care and industrial",
+      "types": [
+        {
+          "name": "Shampoo fragrances",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Conditioner fragrances",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Lotion fragrances",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Deodorant fragrances",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Body wash fragrances",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Detergent fragrances",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Fabric softener fragrances",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Cleaning product fragrances",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Odor neutralizers",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Microcapsule fragrances",
+          "status": "unreviewed",
+          "rating": null
+        }
+      ]
+    },
+    {
+      "category": "Packaging",
+      "types": [
+        {
+          "name": "Glass perfume bottles",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Roll-on bottles",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Sample vials",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Atomizers",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Crimp pumps",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Screw pumps",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Caps",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Collars",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Droppers",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Aluminum drums",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "HDPE containers",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Labels",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Cartons",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Gift boxes",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Diffuser reeds",
+          "status": "unreviewed",
+          "rating": null
+        }
+      ]
+    },
+    {
+      "category": "Manufacturing equipment",
+      "types": [
+        {
+          "name": "Mixing tanks",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Magnetic stirrers",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Overhead mixers",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Distillation stills",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Steam generators",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Condensers",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Filtration units",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Filling machines",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Crimping machines",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Capping machines",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Labeling machines",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Batch coding machines",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Wax melters",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Homogenizers",
+          "status": "unreviewed",
+          "rating": null
+        }
+      ]
+    },
+    {
+      "category": "Laboratory equipment",
+      "types": [
+        {
+          "name": "Analytical balances",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Pipettes",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Burettes",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Graduated cylinders",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Beakers",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Volumetric flasks",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Refractometers",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Density meters",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Viscometers",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "pH meters",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Flash point testers",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "GC-MS instruments",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "GC-FID instruments",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "FTIR instruments",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Stability chambers",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Blotter strips",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Sensory evaluation kits",
+          "status": "unreviewed",
+          "rating": null
+        }
+      ]
+    },
+    {
+      "category": "Kits and services",
+      "types": [
+        {
+          "name": "Perfume making kits",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Candle making kits",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Soap making kits",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Private label manufacturing",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Contract compounding",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Analytical testing",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Sensory testing",
+          "status": "unreviewed",
+          "rating": null
+        },
+        {
+          "name": "Regulatory documentation services",
+          "status": "unreviewed",
+          "rating": null
+        }
+      ]
+    }
+  ]
+}
