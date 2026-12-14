@@ -1,0 +1,1 @@
+import sources from '../../../../content/authority-sources.json';export function GET(){return Response.json({type:'reference_sources',notResearchFindings:true,sources});}

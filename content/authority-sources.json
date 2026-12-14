@@ -1,0 +1,58 @@
+[
+  {
+    "region": "US",
+    "authority": "FDA",
+    "url": "https://www.fda.gov/cosmetics/cosmetic-ingredients/fragrances-cosmetics",
+    "scope": "Determine whether the intended product is a cosmetic and check applicable ingredient, safety and labeling guidance.",
+    "observed": "2026-12-14"
+  },
+  {
+    "region": "CA",
+    "authority": "Health Canada",
+    "url": "https://www.canada.ca/en/health-canada/services/consumer-product-safety/cosmetics/labelling/safety-ingredients.html",
+    "scope": "Review cosmetic ingredient safety information and the applicable ingredient restrictions.",
+    "observed": "2026-12-14"
+  },
+  {
+    "region": "EU",
+    "authority": "European Commission",
+    "url": "https://single-market-economy.ec.europa.eu/sectors/cosmetics_en",
+    "scope": "Check the finished cosmetics framework, scientific assessment resources and market surveillance links.",
+    "observed": "2026-12-14"
+  },
+  {
+    "region": "GB",
+    "authority": "Office for Product Safety and Standards",
+    "url": "https://www.gov.uk/guidance/making-cosmetic-products-available-to-consumers-in-great-britain",
+    "scope": "Check Great Britain-specific responsible person, safety file, notification and labeling guidance; Northern Ireland differs.",
+    "observed": "2026-12-14"
+  },
+  {
+    "region": "AU",
+    "authority": "Therapeutic Goods Administration",
+    "url": "https://www.tga.gov.au/resources/guidance/determining-if-your-product-cosmetic-or-therapeutic-good",
+    "scope": "Determine cosmetic versus therapeutic classification and identify relevant ingredient and consumer-product authorities.",
+    "observed": "2026-12-14"
+  },
+  {
+    "region": "IN",
+    "authority": "CDSCO",
+    "url": "https://www.cdsco.gov.in/opencms/opencms/en/Cosmetics/cosmetics/",
+    "scope": "Review the cosmetics division resources and distinguish import registration from domestic manufacture licensing.",
+    "observed": "2026-12-14"
+  },
+  {
+    "region": "SG",
+    "authority": "Health Sciences Authority",
+    "url": "https://www.hsa.gov.sg/cosmetic-products/classification/",
+    "scope": "Check cosmetic classification, then consult the relevant notification and safety requirements.",
+    "observed": "2026-12-14"
+  },
+  {
+    "region": "SA",
+    "authority": "Saudi Food and Drug Authority",
+    "url": "https://betasfda.sfda.gov.sa/en/cosmetics-list",
+    "scope": "Search notified cosmetic products where appropriate; notification alone is not independent evidence of safety or quality.",
+    "observed": "2026-12-14"
+  }
+]

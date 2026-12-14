@@ -1,0 +1,107 @@
+[
+  {
+    "locale": "fr",
+    "language": "Français",
+    "title": "Recherche et évaluation des parfums",
+    "intro": "Vérifiez l’identité du fournisseur, les documents techniques et les résultats d’essais avant de comparer des produits. Une absence de données ne constitue pas une preuve de mauvaise qualité.",
+    "notice": "Les guides détaillés sont actuellement en anglais; leur traduction et leur validation restent à faire."
+  },
+  {
+    "locale": "de",
+    "language": "Deutsch",
+    "title": "Duftstoffprüfung und Lieferantenrecherche",
+    "intro": "Prüfen Sie die Identität des Anbieters, chargenbezogene Dokumente und nachvollziehbare Testergebnisse. Fehlende Nachweise sind kein Beweis für schlechte Qualität.",
+    "notice": "Die ausführlichen Leitfäden liegen derzeit auf Englisch vor; Übersetzung und Fachprüfung stehen noch aus."
+  },
+  {
+    "locale": "es",
+    "language": "Español",
+    "title": "Investigación y evaluación de fragancias",
+    "intro": "Antes de comprar, compruebe la identidad del proveedor, la documentación del lote y las pruebas adecuadas al uso previsto. La falta de datos no demuestra una mala calidad.",
+    "notice": "Las guías detalladas están en inglés y esperan traducción y revisión técnica."
+  },
+  {
+    "locale": "pt",
+    "language": "Português",
+    "title": "Investigação e avaliação de fragrâncias",
+    "intro": "Confirme a identidade do fornecedor, os documentos do lote e os ensaios adequados à utilização pretendida. A falta de evidência não demonstra baixa qualidade.",
+    "notice": "Os guias completos estão em inglês; a tradução e a revisão técnica ainda estão pendentes."
+  },
+  {
+    "locale": "it",
+    "language": "Italiano",
+    "title": "Ricerca e valutazione delle fragranze",
+    "intro": "Verificate l’identità del fornitore, la documentazione del lotto e le prove pertinenti all’uso previsto. L’assenza di dati non dimostra una scarsa qualità.",
+    "notice": "Le guide dettagliate sono in inglese; traduzione e revisione tecnica sono ancora necessarie."
+  },
+  {
+    "locale": "pl",
+    "language": "Polski",
+    "title": "Badania i ocena produktów zapachowych",
+    "intro": "Przed zakupem sprawdź tożsamość dostawcy, dokumentację partii oraz wyniki badań odpowiednich do zastosowania. Brak danych nie świadczy o złej jakości.",
+    "notice": "Szczegółowe poradniki są po angielsku; tłumaczenie i weryfikacja merytoryczna są w toku przygotowań."
+  },
+  {
+    "locale": "ar",
+    "language": "العربية",
+    "title": "أبحاث العطور وتقييم المنتجات",
+    "intro": "تحقق من هوية المورد ووثائق الدفعة ونتائج الاختبارات الملائمة للاستخدام المقصود. عدم توفر الأدلة لا يعني تدني الجودة.",
+    "notice": "الأدلة التفصيلية متوفرة حالياً باللغة الإنجليزية وتحتاج إلى ترجمة ومراجعة فنية."
+  },
+  {
+    "locale": "ru",
+    "language": "Русский",
+    "title": "Исследование и оценка ароматической продукции",
+    "intro": "Проверяйте сведения о поставщике, документы на партию и результаты испытаний для конкретного применения. Отсутствие данных не доказывает низкое качество.",
+    "notice": "Подробные руководства доступны на английском; перевод и экспертная проверка ещё необходимы."
+  },
+  {
+    "locale": "hi",
+    "language": "हिन्दी",
+    "title": "सुगंध उत्पादों का अनुसंधान और मूल्यांकन",
+    "intro": "खरीदने से पहले आपूर्तिकर्ता की पहचान, बैच के दस्तावेज़ और इच्छित उपयोग से संबंधित परीक्षण जाँचें। प्रमाण की कमी खराब गुणवत्ता का प्रमाण नहीं है।",
+    "notice": "विस्तृत मार्गदर्शिकाएँ अभी अंग्रेज़ी में हैं; अनुवाद और विशेषज्ञ समीक्षा बाकी हैं।"
+  },
+  {
+    "locale": "bn",
+    "language": "বাংলা",
+    "title": "সুগন্ধি পণ্যের গবেষণা ও মূল্যায়ন",
+    "intro": "কেনার আগে সরবরাহকারীর পরিচয়, ব্যাচের নথি এবং নির্দিষ্ট ব্যবহারের পরীক্ষার ফল যাচাই করুন। তথ্যের অভাব নিম্নমানের প্রমাণ নয়।",
+    "notice": "বিস্তারিত নির্দেশিকা এখন ইংরেজিতে; অনুবাদ ও বিশেষজ্ঞ পর্যালোচনা বাকি।"
+  },
+  {
+    "locale": "zh",
+    "language": "简体中文",
+    "title": "香精产品研究与评估",
+    "intro": "采购前核查供应商身份、批次文件以及适用于预期用途的检测结果。缺少证据不等于质量不佳。",
+    "notice": "详细指南目前为英文，尚待翻译和专业审核。"
+  },
+  {
+    "locale": "ja",
+    "language": "日本語",
+    "title": "香料製品の調査と評価",
+    "intro": "購入前に供給業者の身元、ロット関連資料、用途に適した試験結果を確認してください。証拠の不足は品質が低いことを示すものではありません。",
+    "notice": "詳細ガイドは現在英語で提供されており、翻訳と専門家による確認が必要です。"
+  },
+  {
+    "locale": "ko",
+    "language": "한국어",
+    "title": "향료 제품 조사 및 평가",
+    "intro": "구매 전 공급업체의 신원, 배치 문서, 사용 목적에 맞는 시험 결과를 확인하세요. 증거 부족이 낮은 품질을 뜻하지는 않습니다.",
+    "notice": "상세 안내서는 현재 영어로 제공되며 번역과 전문가 검토가 필요합니다."
+  },
+  {
+    "locale": "sw",
+    "language": "Kiswahili",
+    "title": "Utafiti na tathmini ya bidhaa za manukato",
+    "intro": "Kabla ya kununua, hakiki utambulisho wa msambazaji, nyaraka za kundi la bidhaa na matokeo ya majaribio yanayolingana na matumizi. Ukosefu wa ushahidi si uthibitisho wa ubora duni.",
+    "notice": "Miongozo ya kina iko kwa Kiingereza; tafsiri na uhakiki wa kitaalamu bado unahitajika."
+  },
+  {
+    "locale": "ha",
+    "language": "Hausa",
+    "title": "Bincike da tantance kayayyakin turare",
+    "intro": "Kafin saye, tabbatar da shaidar mai kaya, takardun rukunin samfur da sakamakon gwajin da ya dace da amfanin da ake nufi. Rashin shaida ba hujjar ƙarancin inganci ba ne.",
+    "notice": "Cikakkun jagorori suna cikin Turanci; ana buƙatar fassara da nazarin ƙwararru."
+  }
+]

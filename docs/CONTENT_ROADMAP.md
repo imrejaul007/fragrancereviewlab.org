@@ -11,3 +11,5 @@ Phase 3 delivered: 18 specialist draft guides and 8 research reporting templates
 Validation follow-up: expanded short FAQ answers, completed correction/governance evidence fields, added assertion diagnostics and changed smoke checks to save response before matching to avoid pipe early-close errors.
 
 Phase 5 extension: 95 draft glossary definitions, 75 guide-linked FAQs and private evidence collection queue with audited status changes. Research completion requires a separately reviewed published record. The remaining evidence collection targets are not completed. Smoke checks now log each route and normalize React comment separators.
+
+Phase 6 extension: 8 sourced private company leads, 8 jurisdictional authority source entries, 15 localized introductory pages with explicit translation limitations, and JSON source registry. No company ratings or findings. Full localized guide translation, editorial approval, physical purchases and laboratory research remain outstanding. Source links checked via public web research on 2026-12-14; no legal conclusion implied.
