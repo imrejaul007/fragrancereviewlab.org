@@ -8,5 +8,5 @@ export const countryForGuide=(slug:string)=>Object.keys(countryGuides).find(code
 export const guides=[...foundation,...buyers,...specialist];
 export const guideCategories=[...new Set(guides.map(g=>g.category))];
 export function findGuide(slug:string){return guides.find(g=>g.slug===slug);}
-function normalize(value:string){return value.normalize('NFKD').replace(/\p{M}/gu,'').toLocaleLowerCase('en').trim();}
+function normalize(value:string){return value.normalize('NFKD').replace(/(\p{Script=Latin})\p{M}+/gu,'$1').normalize('NFC').toLocaleLowerCase('en').trim();}
 export function searchGuides(q:string,category='',country=''){const terms=normalize(q).split(/\s+/).filter(Boolean);return guides.filter(g=>{const code=countryForGuide(g.slug);const haystack=normalize([g.title,g.summary,g.method,g.limits,g.category,g.question,g.answer,g.slug,code??'',code?guideCountryNames.of(code)??'':'',...g.sources.map(s=>s.title)].join(' '));return (!category||g.category===category)&&(!country||code===country)&&terms.every(t=>haystack.includes(t));});}
