@@ -1,0 +1,182 @@
+[
+  {
+    "locale": "fr",
+    "title": "Liste de vérification avant achat",
+    "checks": [
+      "Identifiez l’entreprise qui facture et son rôle réel : fabricant, distributeur ou revendeur.",
+      "Demandez la référence exacte, le numéro de lot et les documents adaptés à l’usage prévu.",
+      "Comparez un échantillon conservé et le lot livré selon des critères convenus.",
+      "Un certificat ou un avis ne prouve pas à lui seul la qualité, la pureté ou la sécurité."
+    ],
+    "sourceGuide": "verify-fragrance-supplier",
+    "status": "translation draft"
+  },
+  {
+    "locale": "de",
+    "title": "Prüfliste vor dem Einkauf",
+    "checks": [
+      "Prüfen Sie die Identität des Rechnungsausstellers und seine tatsächliche Rolle als Hersteller, Händler oder Vertriebspartner.",
+      "Fordern Sie die genaue Produktkennung, Chargennummer und für die Anwendung geeignete Dokumente an.",
+      "Vergleichen Sie ein Rückstellmuster mit der gelieferten Charge anhand vereinbarter Kriterien.",
+      "Ein Zertifikat oder eine Bewertung allein beweist weder Qualität noch Reinheit oder Sicherheit."
+    ],
+    "sourceGuide": "verify-fragrance-supplier",
+    "status": "translation draft"
+  },
+  {
+    "locale": "es",
+    "title": "Lista de verificación antes de comprar",
+    "checks": [
+      "Identifique la empresa que factura y su función real como fabricante, distribuidor o revendedor.",
+      "Solicite la referencia exacta, el número de lote y los documentos adecuados al uso previsto.",
+      "Compare una muestra conservada con el lote entregado según criterios acordados.",
+      "Un certificado o una reseña por sí solos no demuestran calidad, pureza ni seguridad."
+    ],
+    "sourceGuide": "verify-fragrance-supplier",
+    "status": "translation draft"
+  },
+  {
+    "locale": "pt",
+    "title": "Lista de verificação antes da compra",
+    "checks": [
+      "Identifique a empresa que emite a fatura e a sua função real como fabricante, distribuidor ou revendedor.",
+      "Solicite a referência exata, o número de lote e os documentos adequados à utilização pretendida.",
+      "Compare uma amostra retida com o lote entregue segundo critérios acordados.",
+      "Um certificado ou uma avaliação, por si só, não comprova qualidade, pureza ou segurança."
+    ],
+    "sourceGuide": "verify-fragrance-supplier",
+    "status": "translation draft"
+  },
+  {
+    "locale": "it",
+    "title": "Lista di verifica prima dell’acquisto",
+    "checks": [
+      "Identificate l’azienda che emette la fattura e il suo ruolo effettivo di produttore, distributore o rivenditore.",
+      "Richiedete il codice esatto del prodotto, il lotto e i documenti pertinenti all’uso previsto.",
+      "Confrontate un campione conservato con il lotto consegnato secondo criteri concordati.",
+      "Un certificato o una recensione da soli non dimostrano qualità, purezza o sicurezza."
+    ],
+    "sourceGuide": "verify-fragrance-supplier",
+    "status": "translation draft"
+  },
+  {
+    "locale": "pl",
+    "title": "Lista kontrolna przed zakupem",
+    "checks": [
+      "Sprawdź dane podmiotu wystawiającego fakturę oraz jego rzeczywistą rolę: producenta, dystrybutora lub sprzedawcy.",
+      "Poproś o dokładny kod produktu, numer partii i dokumenty odpowiednie do zamierzonego zastosowania.",
+      "Porównaj zachowaną próbkę z dostarczoną partią według uzgodnionych kryteriów.",
+      "Sam certyfikat lub opinia nie dowodzi jakości, czystości ani bezpieczeństwa."
+    ],
+    "sourceGuide": "verify-fragrance-supplier",
+    "status": "translation draft"
+  },
+  {
+    "locale": "ar",
+    "title": "قائمة التحقق قبل الشراء",
+    "checks": [
+      "تحقق من هوية الشركة التي تصدر الفاتورة ودورها الفعلي: مصنع أو موزع أو بائع.",
+      "اطلب رمز المنتج ورقم الدفعة والوثائق المناسبة للاستخدام المقصود.",
+      "قارن العينة المحتفظ بها بالدفعة المسلمة وفق معايير متفق عليها.",
+      "لا تكفي شهادة أو مراجعة وحدها لإثبات الجودة أو النقاء أو السلامة."
+    ],
+    "sourceGuide": "verify-fragrance-supplier",
+    "status": "translation draft"
+  },
+  {
+    "locale": "ru",
+    "title": "Проверка перед покупкой",
+    "checks": [
+      "Уточните юридическое лицо, выставляющее счёт, и его фактическую роль: производитель, дистрибьютор или продавец.",
+      "Запросите точный код продукта, номер партии и документацию для предполагаемого применения.",
+      "Сравните сохранённый образец с поставленной партией по согласованным критериям.",
+      "Один сертификат или отзыв не доказывает качество, чистоту или безопасность."
+    ],
+    "sourceGuide": "verify-fragrance-supplier",
+    "status": "translation draft"
+  },
+  {
+    "locale": "hi",
+    "title": "खरीदने से पहले जाँच सूची",
+    "checks": [
+      "बिल जारी करने वाली कंपनी की पहचान और उसकी वास्तविक भूमिका जाँचें: निर्माता, वितरक या विक्रेता।",
+      "सटीक उत्पाद कोड, बैच नंबर और इच्छित उपयोग से संबंधित दस्तावेज़ माँगें।",
+      "सुरक्षित रखे गए नमूने और प्राप्त बैच की सहमत मानदंडों के अनुसार तुलना करें।",
+      "केवल प्रमाणपत्र या समीक्षा से गुणवत्ता, शुद्धता या सुरक्षा सिद्ध नहीं होती।"
+    ],
+    "sourceGuide": "verify-fragrance-supplier",
+    "status": "translation draft"
+  },
+  {
+    "locale": "bn",
+    "title": "কেনার আগে যাচাইয়ের তালিকা",
+    "checks": [
+      "চালান প্রদানকারী প্রতিষ্ঠানের পরিচয় ও প্রকৃত ভূমিকা যাচাই করুন: উৎপাদক, পরিবেশক বা বিক্রেতা।",
+      "সঠিক পণ্য কোড, ব্যাচ নম্বর এবং নির্দিষ্ট ব্যবহারের উপযুক্ত নথি চান।",
+      "সংরক্ষিত নমুনা ও সরবরাহকৃত ব্যাচ সম্মত মানদণ্ড অনুযায়ী তুলনা করুন।",
+      "শুধু একটি সনদ বা পর্যালোচনা গুণমান, বিশুদ্ধতা বা নিরাপত্তার প্রমাণ নয়।"
+    ],
+    "sourceGuide": "verify-fragrance-supplier",
+    "status": "translation draft"
+  },
+  {
+    "locale": "zh",
+    "title": "采购前核查清单",
+    "checks": [
+      "核实开票企业的身份及实际角色：生产商、经销商或零售商。",
+      "索取准确的产品编号、批号以及适用于预期用途的文件。",
+      "按照约定的标准比较留样与实际交付的批次。",
+      "单凭证书或评价不能证明质量、纯度或安全性。"
+    ],
+    "sourceGuide": "verify-fragrance-supplier",
+    "status": "translation draft"
+  },
+  {
+    "locale": "ja",
+    "title": "購入前の確認項目",
+    "checks": [
+      "請求書を発行する企業の身元と実際の役割（製造業者、卸売業者、販売業者）を確認します。",
+      "正確な製品コード、ロット番号、用途に適した資料を求めます。",
+      "保存した見本と納品ロットを合意した基準で比較します。",
+      "証明書やレビューだけでは品質、純度、安全性を証明できません。"
+    ],
+    "sourceGuide": "verify-fragrance-supplier",
+    "status": "translation draft"
+  },
+  {
+    "locale": "ko",
+    "title": "구매 전 확인 목록",
+    "checks": [
+      "송장을 발행하는 업체의 신원과 실제 역할이 제조사, 유통사 또는 판매자인지 확인하세요.",
+      "정확한 제품 코드, 배치 번호, 사용 목적에 적합한 문서를 요청하세요.",
+      "보관한 샘플과 납품 배치를 합의된 기준으로 비교하세요.",
+      "인증서나 후기만으로 품질, 순도 또는 안전성이 입증되지는 않습니다."
+    ],
+    "sourceGuide": "verify-fragrance-supplier",
+    "status": "translation draft"
+  },
+  {
+    "locale": "sw",
+    "title": "Orodha ya ukaguzi kabla ya kununua",
+    "checks": [
+      "Hakiki utambulisho wa kampuni inayotoa ankara na jukumu lake halisi: mtengenezaji, msambazaji au muuzaji.",
+      "Omba msimbo sahihi wa bidhaa, nambari ya kundi na nyaraka zinazofaa matumizi yaliyokusudiwa.",
+      "Linganisha sampuli iliyohifadhiwa na kundi lililowasilishwa kwa vigezo vilivyokubaliwa.",
+      "Cheti au maoni pekee hayathibitishi ubora, usafi au usalama."
+    ],
+    "sourceGuide": "verify-fragrance-supplier",
+    "status": "translation draft"
+  },
+  {
+    "locale": "ha",
+    "title": "Abubuwan dubawa kafin saye",
+    "checks": [
+      "Tabbatar da kamfanin da ya bayar da takardar saye da ainihin aikinsa: masana'anta, mai rarrabawa ko mai sayarwa.",
+      "Nemi lambar samfur, lambar rukuni da takardun da suka dace da amfanin da ake nufi.",
+      "Kwatanta samfurin da aka adana da rukunin da aka kawo bisa ƙa'idojin da aka amince da su.",
+      "Takardar shaida ko ra'ayi kaɗai ba ya tabbatar da inganci, tsarki ko aminci."
+    ],
+    "sourceGuide": "verify-fragrance-supplier",
+    "status": "translation draft"
+  }
+]
