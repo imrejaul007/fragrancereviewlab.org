@@ -43,3 +43,5 @@ jobs:
           curl -fsS http://localhost:3000/sitemap.xml | grep -q 'methodology'
           curl -fsS http://localhost:3000/guides | grep -q 'educational guides'
           curl -fsS http://localhost:3000/guides/ifra-certificate | grep -q 'Technical/editorial approval pending'
+          curl -fsS http://localhost:3000/coverage | grep -q '195 country research filters'
+          curl -fsS http://localhost:3000/guides/verified-purchase | grep -q 'Technical/editorial approval pending'

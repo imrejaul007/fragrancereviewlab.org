@@ -1,0 +1,486 @@
+[
+  {
+    "slug": "verify-fragrance-supplier",
+    "title": "How to check a fragrance supplier before buying",
+    "category": "Buyer due diligence",
+    "summary": "Verify the legal seller, actual supply role and product evidence before placing a large order.",
+    "method": "Match company registration, invoice entity, website and bank beneficiary. Request product-specific documents, a small paid sample, batch ID and written quotation. Record unresolved differences and ask the seller for clarification.",
+    "limits": "Registration proves legal identity, not product quality or financial reliability. Never classify a missing online profile as fraud.",
+    "question": "Can a professional website establish supplier legitimacy?",
+    "answer": "No. Corroborate identity and transaction evidence.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "manufacturer-vs-reseller",
+    "title": "Fragrance manufacturer versus reseller",
+    "category": "Buyer due diligence",
+    "summary": "A manufacturer, brand owner and distributor may be separate entities.",
+    "method": "Ask which legal entity formulates or produces the fragrance, which owns the brand, which performs QC and which issues invoices. Check facility and batch evidence rather than relying on labels.",
+    "limits": "Reselling is not inherently inferior. Evaluate transparency and service for the actual business role.",
+    "question": "Does wholesaler status imply manufacturing?",
+    "answer": "No.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "wholesale-buyer-checklist",
+    "title": "Wholesale fragrance oil buyer checklist",
+    "category": "Buyer due diligence",
+    "summary": "A wholesale quotation needs a precise specification, not only a price per litre.",
+    "method": "Record SKU, batch, intended use, net quantity, currency, MOQ, delivery basis, freight, duties, payment terms, lead time, documentation and replacement conditions. Approve a retained sample against agreed specifications before scaling.",
+    "limits": "Do not assume a 1 kg price is a 1 litre price. Compare actual net mass and density when needed.",
+    "question": "Should a bulk buyer skip samples for a discount?",
+    "answer": "Not when product performance or batch identity remains unverified.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "price-per-kilogram",
+    "title": "Compare fragrance oil prices per kilogram",
+    "category": "Buyer due diligence",
+    "summary": "Normalize quantity, unit, grade and delivered costs before comparing price.",
+    "method": "For volume-priced material, use documented density at the relevant temperature: mass in kg = volume in litres × density in kg/L. Divide delivered cost by net mass; identify included taxes and freight.",
+    "limits": "Density varies by formulation. Never substitute an assumed density to make a competitor appear cheaper.",
+    "question": "Are 1 litre and 1 kilogram equivalent?",
+    "answer": "Only when density is exactly 1 kg/L under the relevant conditions.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "sample-vs-bulk",
+    "title": "How to compare samples with bulk deliveries",
+    "category": "Buyer due diligence",
+    "summary": "A sample approval should be linked to the subsequent commercial lot.",
+    "method": "Keep a retained approved sample, confirm agreed product code and tolerance, record the bulk lot and compare controlled sensory and relevant analytical checks before use.",
+    "limits": "An approved sample is not a warranty of all future lots. Discuss discrepancies before processing large volumes.",
+    "question": "What if a bulk batch differs?",
+    "answer": "Document the difference, isolate the lot and follow agreed complaint procedures.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "international-fragrance-shipping",
+    "title": "International fragrance shipping due diligence",
+    "category": "Buyer due diligence",
+    "summary": "Transport suitability depends on the actual product classification and carrier rules.",
+    "method": "Request current SDS transport information, packaging details, carrier acceptance and written delivery terms. Confirm destination import requirements and responsibility for duties and clearance.",
+    "limits": "Do not assume all fragrance oils are nonhazardous or eligible for ordinary air parcels. Obtain carrier and qualified classification confirmation.",
+    "question": "Does alcohol-free mean unrestricted shipping?",
+    "answer": "No; classification depends on the composition and properties.",
+    "sources": [
+      {
+        "title": "ECHA SDS guidance",
+        "url": "https://echa.europa.eu/safety-data-sheets"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "supplier-payment-risk",
+    "title": "How to reduce fragrance supplier payment risk",
+    "category": "Buyer due diligence",
+    "summary": "Payment risk is separate from product quality.",
+    "method": "Verify beneficiary against the invoicing entity using independently confirmed contact details, especially after bank-account changes. Start with a manageable order and use documented, suitable payment arrangements.",
+    "limits": "A mismatch may have a legitimate explanation; ask for evidence and avoid unsupported accusations. Never publish private bank details.",
+    "question": "Can a bank transfer be reversed automatically?",
+    "answer": "No; protections depend on payment method and institution.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "private-label-due-diligence",
+    "title": "Private-label perfume supplier checklist",
+    "category": "Buyer due diligence",
+    "summary": "Private-label buyers must clarify who is responsible for formulation, manufacture and compliance.",
+    "method": "Agree formula rights, packaging specifications, batch traceability, quality acceptance, documentation, complaint and recall responsibilities. Establish who will perform applicable finished-product safety and regulatory work.",
+    "limits": "A manufacturer's certificate does not automatically cover a new brand, formula or market. Seek qualified regulatory advice.",
+    "question": "Can a private-label brand use another product's IFRA document?",
+    "answer": "Only if the document genuinely covers the specific fragrance mixture and intended use.",
+    "sources": [
+      {
+        "title": "IFRA Standards",
+        "url": "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "supplier-quotation-comparison",
+    "title": "How to compare fragrance supplier quotations",
+    "category": "Buyer due diligence",
+    "summary": "A useful comparison controls product specification and commercial assumptions.",
+    "method": "Compare intended-use suitability, batch evidence, normalized landed price, MOQ, sample policy, lead time and remedy terms in a single table. Mark unavailable details as unknown.",
+    "limits": "Do not combine unsupported subjective quality tiers into an objective ranking. Keep currencies and quotation dates visible.",
+    "question": "Is the cheapest quotation the best value?",
+    "answer": "Not necessarily; quality evidence and landed costs matter.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "fragrance-supplier-red-flags",
+    "title": "Fragrance supplier warning signals and evidence",
+    "category": "Buyer due diligence",
+    "summary": "Warning signals justify additional checks, not automatic accusations.",
+    "method": "Investigate changing legal identity, unexplained payment changes, inconsistent documents, unsupported absolute claims and refusal to identify the actual SKU. Request a reasonable explanation and corroboration.",
+    "limits": "Some legitimate small suppliers have limited digital presence. Distinguish a verified inconsistency from a missing record.",
+    "question": "Does no Trustpilot profile mean a supplier is unsafe?",
+    "answer": "No.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "genuine-review-checklist",
+    "title": "What makes a genuine fragrance review?",
+    "category": "Consumer review integrity",
+    "summary": "A useful consumer review describes a real firsthand experience and its context.",
+    "method": "Include product or order type, approximate purchase period, observed performance and service experience. Separate personal preference from factual allegations and disclose material affiliations or incentives.",
+    "limits": "Do not fabricate an order or invoice, reuse someone else's review or expose private details.",
+    "question": "Can AI write an invented customer experience?",
+    "answer": "No. AI may assist editing a real review without inventing events.",
+    "sources": [
+      {
+        "title": "FTC consumer review rule and Q&A",
+        "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "verified-purchase",
+    "title": "What verified purchase means",
+    "category": "Consumer review integrity",
+    "summary": "Purchase verification confirms transaction evidence, not the truth of every review statement.",
+    "method": "Check a redacted receipt against seller, date and product reference, use secure storage, and record verification scope. Preserve the distinction between account verification and purchase verification.",
+    "limits": "Offline or WhatsApp purchases can be legitimate without online order IDs. Do not generate retrospective proof as if it were original.",
+    "question": "Does verified purchase guarantee a positive or accurate review?",
+    "answer": "No.",
+    "sources": [
+      {
+        "title": "FTC consumer review rule and Q&A",
+        "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "review-manipulation-signals",
+    "title": "How to investigate suspicious review patterns",
+    "category": "Consumer review integrity",
+    "summary": "Suspicious review patterns are leads for investigation rather than findings.",
+    "method": "Check repeated wording, time clustering, unrelated products, disclosed relationships and available purchase evidence. Consider legitimate campaigns, seasonal sales or shared languages as alternative explanations.",
+    "limits": "Do not rely on AI text detection alone or publicly accuse identifiable users without verified evidence and a fair review.",
+    "question": "Are many reviews in one day proof of fraud?",
+    "answer": "No.",
+    "sources": [
+      {
+        "title": "FTC consumer review rule and Q&A",
+        "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "external-review-sources",
+    "title": "How to use external reputation sources responsibly",
+    "category": "Consumer review integrity",
+    "summary": "External review platforms have different coverage, collection methods and usage restrictions.",
+    "method": "Record the platform, observation date and permitted link or licensed data; assess relevance and selection bias. Review current terms before collecting, storing, analyzing or displaying third-party content.",
+    "limits": "Google Maps content is subject to restrictions on extraction, storage and derived content. Do not merge external ratings into FRL first-party ratings or structured data.",
+    "question": "Can we copy all Google reviews into FRL?",
+    "answer": "No; use only authorized methods within applicable terms.",
+    "sources": [
+      {
+        "title": "Google Maps Platform terms",
+        "url": "https://cloud.google.com/maps-platform/terms"
+      },
+      {
+        "title": "Google review snippet requirements",
+        "url": "https://developers.google.com/search/docs/appearance/structured-data/review-snippet"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "review-complaint-difference",
+    "title": "Consumer review versus complaint",
+    "category": "Consumer review integrity",
+    "summary": "A review expresses experience; a complaint asks for investigation or remedy.",
+    "method": "Record the disputed transaction, issue, attempted resolution and evidence separately from star ratings. Give the business a fair opportunity to respond.",
+    "limits": "A complaint is not a confirmed violation. Avoid disclosing identities or private documents without permission.",
+    "question": "Does an unresolved complaint prove misconduct?",
+    "answer": "No; publish status and supporting facts accurately.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "company-right-of-reply",
+    "title": "Company right of reply and fair correction",
+    "category": "Consumer review integrity",
+    "summary": "A reviewed business should have a fair opportunity to respond to material findings.",
+    "method": "Share the relevant factual allegations and evidence summary before publication where practicable, set a reasonable response period, evaluate rebuttal evidence and preserve dated corrections.",
+    "limits": "A response does not automatically invalidate consumer evidence; do not require payment to consider corrections.",
+    "question": "Can a company demand deletion of every unfavorable review?",
+    "answer": "No. Apply consistent moderation and applicable law.",
+    "sources": [
+      {
+        "title": "FTC consumer review rule and Q&A",
+        "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "review-rating-interpretation",
+    "title": "How to interpret fragrance ratings and review counts",
+    "category": "Consumer review integrity",
+    "summary": "A star average is not a representative scientific quality measure.",
+    "method": "Show the number of eligible reviews, source, date range and distribution; distinguish verified purchases, preferences and measured lab performance. Explain small samples and selection bias.",
+    "limits": "Do not average ratings from incompatible sources or treat missing reviews as zero stars.",
+    "question": "Is a 5-star rating from two reviews better than 4.7 from hundreds?",
+    "answer": "Not necessarily; sample size and context differ.",
+    "sources": [
+      {
+        "title": "Google review snippet requirements",
+        "url": "https://developers.google.com/search/docs/appearance/structured-data/review-snippet"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "conflicts-and-affiliations",
+    "title": "How to disclose fragrance review conflicts of interest",
+    "category": "Consumer review integrity",
+    "summary": "Ownership, distributor relationships and funding can affect perceived independence.",
+    "method": "Document relevant commercial relationships, gifts, donations and reviewer affiliations. Require independent oversight and recusal for related or competing companies before a rating decision.",
+    "limits": "Nonprofit intent or a separate domain does not establish independence. Never conceal common ownership or use editorial reviews as undisclosed advertising.",
+    "question": "Can a founder's own brand be independently rated by their controlled team?",
+    "answer": "Not without credible external independence safeguards.",
+    "sources": [
+      {
+        "title": "FTC consumer review rule and Q&A",
+        "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "fragrance-note-accuracy",
+    "title": "How to evaluate fragrance note descriptions",
+    "category": "Product claims",
+    "summary": "Fragrance notes describe perceived scent or marketing character, not necessarily the chemical formula.",
+    "method": "Compare blind sensory descriptors against published notes using trained panel observations. Report disagreement and changes over time.",
+    "limits": "A rose note does not prove rose absolute is present; chemical composition and olfactory impressions are different evidence.",
+    "question": "Can a note pyramid prove natural ingredient content?",
+    "answer": "No.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "inspired-fragrance-similarity",
+    "title": "How to assess inspired fragrance similarity claims",
+    "category": "Product claims",
+    "summary": "Similarity claims need a clearly identified reference and reproducible sensory comparison.",
+    "method": "Acquire an authentic reference independently, document version and batch, match test medium and timing, blind-code samples and report panel similarity distribution.",
+    "limits": "Do not present a percentage match as chemical identity or affiliation. Avoid misleading trademark claims and assess safety separately.",
+    "question": "Does 99% similarity prove identical formulation?",
+    "answer": "No.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "concentration-and-grade",
+    "title": "Understanding fragrance concentration and quality grades",
+    "category": "Product claims",
+    "summary": "Terms such as top, premium, pure and concentrated require context.",
+    "method": "Ask the supplier to define grade, carrier content, specifications and intended use. Evaluate comparable formulations and repeat batches under controlled conditions.",
+    "limits": "Marketing grades are not a universal quality scale. Do not infer ingredient concentration or safety from a label.",
+    "question": "Does premium grade guarantee higher fragrance concentration?",
+    "answer": "No.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "long-lasting-claims",
+    "title": "How to evaluate long-lasting fragrance claims",
+    "category": "Product claims",
+    "summary": "A duration claim is meaningful only with test conditions and endpoint.",
+    "method": "Ask for application amount, substrate, observation intervals, panel and definition of detection. Compare against repeat tests in the actual intended use.",
+    "limits": "A claim measured on fabric cannot automatically be used for skin or candles. Report uncertainty instead of a universal guarantee.",
+    "question": "Can a seller guarantee 24-hour longevity for everyone?",
+    "answer": "Not on the basis of one uncontrolled test.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "alcohol-free-claims",
+    "title": "How to evaluate alcohol-free fragrance claims",
+    "category": "Product claims",
+    "summary": "Alcohol-free descriptions should specify what substance and product form are meant.",
+    "method": "Review the formula declaration or targeted analytical evidence and clarify whether the claim means no added ethanol or a broader definition. Check whether it applies to a concentrate or finished product.",
+    "limits": "Alcohol-free does not mean irritation-free, natural, nonflammable or universally safe.",
+    "question": "Does alcohol-free mean suitable for direct skin application?",
+    "answer": "No. Intended use and safety assessment matter.",
+    "sources": [
+      {
+        "title": "IFRA Standards",
+        "url": "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "hypoallergenic-claims",
+    "title": "How to investigate hypoallergenic fragrance claims",
+    "category": "Product claims",
+    "summary": "Allergy-related claims require careful definitions and supporting evidence.",
+    "method": "Request the claim scope, testing design and intended consumer group; review ingredient and allergen disclosures and consult qualified safety professionals.",
+    "limits": "Do not claim zero allergy risk or use an IFRA certificate as proof that reactions cannot occur.",
+    "question": "Can a natural fragrance cause an allergic reaction?",
+    "answer": "Yes.",
+    "sources": [
+      {
+        "title": "IFRA Standards",
+        "url": "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "supplier-sustainability-claims",
+    "title": "How to investigate sustainable fragrance claims",
+    "category": "Product claims",
+    "summary": "Environmental claims should identify the measured attribute and supply-chain boundary.",
+    "method": "Request a defined metric, reporting period, product scope, assessment method and independent assurance where available. Distinguish recycled packaging, ingredient sourcing and carbon claims.",
+    "limits": "A single certified ingredient does not establish sustainability of an entire product. Avoid unqualified green claims.",
+    "question": "Does recyclable packaging make a fragrance sustainable overall?",
+    "answer": "Not by itself.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "fragrance-recall-alerts",
+    "title": "How to evaluate a fragrance safety alert",
+    "category": "Consumer protection",
+    "summary": "Safety alerts require a specific product identity and reliable source.",
+    "method": "Record issuing authority, date, affected lot or model, jurisdiction, reason and recommended action. Link the official notice and update it when the authority revises it.",
+    "limits": "Do not publish allegations as recalls or infer that all products from a brand are affected. For urgent concerns follow official local guidance.",
+    "question": "Does a recall in one batch apply to every batch?",
+    "answer": "Only if the notice establishes that scope.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "documenting-product-problems",
+    "title": "How to document a fragrance product problem",
+    "category": "Consumer protection",
+    "summary": "Good records help resolve product issues without speculation.",
+    "method": "Retain packaging, lot code, receipt and safe photographs; record the observed issue and when it occurred. Contact the seller with a concise description and requested remedy.",
+    "limits": "Avoid unsafe repeat exposure or private personal data. Seek medical or emergency help for serious reactions or incidents.",
+    "question": "Should a consumer retest a product after a serious reaction?",
+    "answer": "No. Stop use and seek appropriate professional advice.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "fragrance-refund-disputes",
+    "title": "How to approach fragrance refund disputes",
+    "category": "Consumer protection",
+    "summary": "Refund rights depend on the transaction, seller terms and applicable jurisdiction.",
+    "method": "Save the order and terms as offered, identify the exact discrepancy, contact the seller through a documented channel and request a written response. Consult local consumer authorities if needed.",
+    "limits": "Do not assume identical return rights for opened cosmetics, customized orders and B2B transactions.",
+    "question": "Does a no-return label eliminate every legal remedy?",
+    "answer": "Not necessarily; applicable law controls.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "read-frl-trust-index",
+    "title": "How to read the FRL Trust Index",
+    "category": "Consumer protection",
+    "summary": "The proposed FRL score is an evidence-weighted assessment, not a safety guarantee.",
+    "method": "Read the dated criteria, coverage, source record IDs, affiliation disclosures and unresolved limitations. Compare only assessments with comparable scope and sufficiently current evidence.",
+    "limits": "No rating is displayed without the required coverage; missing evidence is not a negative score. A safety concern or unresolved conflict blocks scoring.",
+    "question": "Can a high trust score replace supplier due diligence?",
+    "answer": "No.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "global-fragrance-research",
+    "title": "How to research fragrance suppliers by country",
+    "category": "Consumer protection",
+    "summary": "Geographic research should distinguish legal establishment, manufacturing, dispatch and market served.",
+    "method": "Use official local business registries, regulatory authorities and independently sourced transaction evidence. Record country codes consistently and explain the geographic scope of each finding.",
+    "limits": "Do not generate country rankings without local research. A country filter is navigation, not proof of supplier coverage.",
+    "question": "Does a country's presence in a directory mean suppliers there were tested?",
+    "answer": "No.",
+    "sources": [
+      {
+        "title": "UN M49 geographic classification",
+        "url": "https://unstats.un.org/unsd/methodology/m49/overview/"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  }
+]
