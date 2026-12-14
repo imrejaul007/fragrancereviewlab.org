@@ -774,5 +774,366 @@
     "status": "draft educational guidance",
     "version": "1.0",
     "updated": "2026-12-14"
+  },
+  {
+    "slug": "saudi-arabia-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Saudi Arabia",
+    "category": "Country buyer research",
+    "summary": "Saudi perfume and oud wholesale. Suggested local-language inquiry: كيف أتحقق من مورد العطور ودهن العود في السعودية؟",
+    "method": "Check the SFDA public cosmetic listing for matching finished product, brand, barcode and responsible company. Request the actual batch and distinguish pure distilled oud from compounded perfume oil.",
+    "limits": "A marketing notification identifies the responsible entity; it does not authenticate oud or rank suppliers.",
+    "question": "Can the SFDA listing prove an oud oil is genuine?",
+    "answer": "No; obtain provenance and suitable independent batch evidence.",
+    "sources": [
+      {
+        "title": "SFDA cosmetic product listing",
+        "url": "https://www.sfda.gov.sa/en/cosmetics-list"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "oman-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Oman",
+    "category": "Country buyer research",
+    "summary": "Omani perfume and frankincense oil suppliers. Suggested local-language inquiry: كيف أتحقق من جودة زيوت العطور والبخور في عمان؟",
+    "method": "Separate frankincense essential oil from incense accords. For relevant imports, match invoice, SDS, conformity declaration and laboratory report to the specific product and shipment using Oman Customs guidance.",
+    "limits": "Import documentation does not establish botanical species, origin or scent performance.",
+    "question": "What documents should an Oman fragrance importer check?",
+    "answer": "Confirm the applicable permit route and verify product-specific shipment documents with the importer.",
+    "sources": [
+      {
+        "title": "Oman Customs import permit",
+        "url": "https://customs.gov.om/en/business-services/permit/permit-to-import-chemical-and-cosmetic-products"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "qatar-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Qatar",
+    "category": "Country buyer research",
+    "summary": "Qatar perfume oil wholesale and retail. Suggested local-language inquiry: كيف أختار مورد زيوت عطرية موثوق في قطر؟",
+    "method": "Compare local seller and overseas manufacturer identity, retail pack and bulk batch, delivered quote and return terms. Ask the importer to identify the locally applicable cosmetic or chemical route and confirm the exact standard edition.",
+    "limits": "The regional source is a starting point only; Qatar-specific implementation and import requirements remain to be checked.",
+    "question": "Does a Gulf conformity document prove a perfume supplier is reliable?",
+    "answer": "No; verify its scope, issuer and product identity, then assess batch evidence.",
+    "sources": [
+      {
+        "title": "Gulf cosmetic technical regulation regional preview",
+        "url": "https://gso-sims-preview-doc-aws.s3-eu-west-1.amazonaws.com/bh-gso-1943-2024-en.html"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "kuwait-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Kuwait",
+    "category": "Country buyer research",
+    "summary": "Kuwait perfume concentrate and private label buying. Suggested local-language inquiry: كيف أعرف أن مورد العطور بالجملة في الكويت موثوق؟",
+    "method": "Separate the local agent, brand owner and actual contract manufacturer. Request batch-specific certificates, written responsibility for returns and a sample before scaling. Confirm the applicable local requirements with the competent authority.",
+    "limits": "The regional source is not proof of current Kuwait-specific procedures. No local license or supplier status has been assessed.",
+    "question": "Does a distributor invoice prove manufacturing origin?",
+    "answer": "No; verify the actual production facility and batch records.",
+    "sources": [
+      {
+        "title": "Gulf cosmetic technical regulation regional preview",
+        "url": "https://gso-sims-preview-doc-aws.s3-eu-west-1.amazonaws.com/bh-gso-1943-2024-en.html"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "bahrain-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Bahrain",
+    "category": "Country buyer research",
+    "summary": "Bahrain perfume and cosmetic importer checks. Suggested local-language inquiry: ما الوثائق المطلوبة للتحقق من مورد العطور في البحرين؟",
+    "method": "For relevant finished cosmetic imports consult Ministry of Health guidance; request evidence of manufacturer, origin, local importer, product composition and test certificate. Match actual packaging and sample to documentation.",
+    "limits": "The requirements for a finished cosmetic may differ from industrial raw materials. Registration cannot establish long-lasting scent.",
+    "question": "Can an analysis certificate prove every batch is identical?",
+    "answer": "No; check certificate scope and compare retained samples against the delivered lot.",
+    "sources": [
+      {
+        "title": "Bahrain Ministry of Health FAQs",
+        "url": "https://www.moh.gov.bh/OtherPages/Faq/10?lang=en"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "nigeria-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Nigeria",
+    "category": "Country buyer research",
+    "summary": "Nigerian perfume oil and imported cosmetic suppliers. Suggested local-language inquiry: how to verify perfume oil wholesalers in Lagos",
+    "method": "Use NAFDAC cosmetic guidance to check applicable product registration and responsible importer; obtain a sample, invoice and batch identifier. Compare leakage, packaging and scent performance before ordering resale stock.",
+    "limits": "Registration and online popularity are not independent proof of purity or longevity. Confirm classification of bulk concentrates separately.",
+    "question": "Is a NAFDAC number enough to trust a seller?",
+    "answer": "No; corroborate product and importer identity and assess the actual batch.",
+    "sources": [
+      {
+        "title": "NAFDAC cosmetics guidelines",
+        "url": "https://nafdac.gov.ng/cosmetics-medical-devices/cosmetics-guidelines/"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "south-africa-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in South Africa",
+    "category": "Country buyer research",
+    "summary": "South African candle, soap and perfume oils. Suggested local-language inquiry: best fragrance oil supplier South Africa reviews for candles",
+    "method": "Distinguish skin-use cosmetics from candle and diffuser oils. Use Department of Health chemical safety resources as a starting point; compare wax compatibility under controlled conditions and retain the agreed specification.",
+    "limits": "A cosmetic regulatory reference is not a candle performance test. Confirm current product-specific rules before sale.",
+    "question": "How can I compare strong candle fragrance oils?",
+    "answer": "Keep wax, wick, loading and cure conditions constant and compare blind samples.",
+    "sources": [
+      {
+        "title": "National Department of Health chemical safety",
+        "url": "https://www.health.gov.za/eh-prog-chemical-safety/"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "kenya-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Kenya",
+    "category": "Country buyer research",
+    "summary": "Kenyan perfume oil and soap fragrance buyers. Suggested local-language inquiry: jinsi ya kuchagua muuzaji wa mafuta ya manukato anayeaminika",
+    "method": "Where a local manufactured product carries a KEBS standardization mark, verify the specific permit and product scope. Distinguish local manufacture from imported bulk oils, and compare invoice, batch and test samples.",
+    "limits": "The local-manufacture mark is not an import clearance or a ranking of scent quality.",
+    "question": "Does a KEBS mark prove a perfume is natural?",
+    "answer": "No; it concerns conformity to an applicable specification, not every marketing claim.",
+    "sources": [
+      {
+        "title": "KEBS Standardization Mark",
+        "url": "https://qualityassurance.kebs.go.ke/standardization-mark/"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "ghana-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Ghana",
+    "category": "Country buyer research",
+    "summary": "Ghanaian fragrance oil and cosmetic suppliers. Suggested local-language inquiry: how to check a perfume oil supplier in Accra",
+    "method": "Consult FDA Ghana resources for relevant cosmetics and household chemical registration and importer responsibilities. Separate body perfume, soap fragrance and room scent; record product identity and compare samples with commercial lots.",
+    "limits": "Market authorization is not a guarantee of identical quality across lots or unrelated product categories.",
+    "question": "What should I verify before buying bulk perfume oil in Ghana?",
+    "answer": "Verify seller, intended use, applicable product documents and batch-specific performance.",
+    "sources": [
+      {
+        "title": "FDA Ghana cosmetics and household chemicals",
+        "url": "https://fdaghana.gov.gh/services-2/product-registration/cosmetics-household-chemicals/"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "egypt-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Egypt",
+    "category": "Country buyer research",
+    "summary": "Egyptian perfume essence and cosmetic raw materials. Suggested local-language inquiry: كيف أتحقق من جودة الزيوت العطرية وموردي العطور في مصر؟",
+    "method": "Review Egyptian Drug Authority cosmetic guidance and the distinction between finished goods and raw materials. Ask for product identity, local responsible entity, specification and batch-linked documents. Compare dilution and concentrate claims with the agreed grade.",
+    "limits": "A finished cosmetic notification does not establish raw material purity. Local rules and document applicability need expert confirmation.",
+    "question": "Can a perfume essence be assessed by scent alone?",
+    "answer": "No; use agreed specifications, traceability and suitable testing.",
+    "sources": [
+      {
+        "title": "Egyptian Drug Authority regulatory guidelines",
+        "url": "https://www.edaegypt.gov.eg/en/the-regulatory-reference-of-the-egyptian-drug-authority-eda/regulatory-guidelines/ca-of-pharmaceutical-products/"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "morocco-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Morocco",
+    "category": "Country buyer research",
+    "summary": "Moroccan perfume concentrates and natural oil claims. Suggested local-language inquiry: comment vérifier un fournisseur d’essences de parfum au Maroc ?",
+    "method": "Confirm whether a seller supplies botanical extracts, compounded fragrances or finished perfume. Consult the health ministry's listed cosmetic registration reference and confirm the current procedure with the authority. Verify botanical identity and batch origin for natural claims.",
+    "limits": "The ministry index is a discovery source, not confirmation that an older circular remains unchanged.",
+    "question": "Une origine marocaine prouve-t-elle la pureté d’une huile ?",
+    "answer": "Non. Vérifiez l’espèce, le lot, la traçabilité et les analyses adaptées.",
+    "sources": [
+      {
+        "title": "Morocco Ministry of Health regulatory index",
+        "url": "https://www.sante.gov.ma/Reglementation/Pages/REGLEMENTATION-DES-PRATIQUES-MEDICALES.aspx"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "brazil-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Brazil",
+    "category": "Country buyer research",
+    "summary": "Brazilian fragrance essence and private-label perfumes. Suggested local-language inquiry: como verificar fornecedores de essências para perfumes no Brasil?",
+    "method": "Use ANVISA guidance to distinguish applicable notification and authorization routes for finished products, and identify the Brazilian responsible company. Ask for batch, formula-related documents as applicable and an agreed performance specification.",
+    "limits": "A notification is not a comparative quality award or proof of natural origin.",
+    "question": "Como verificar a regularização de um perfume?",
+    "answer": "Consulte a Anvisa e confira a identidade do produto e da empresa responsável; avalie a qualidade do lote separadamente.",
+    "sources": [
+      {
+        "title": "ANVISA cosmetics and fragrances",
+        "url": "https://www.gov.br/anvisa/en/regulation-of-products/personal-hygiene-products-cosmetics-and-fragrances"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "mexico-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Mexico",
+    "category": "Country buyer research",
+    "summary": "Mexican perfume concentrates and contract manufacturing. Suggested local-language inquiry: cómo verificar proveedores de esencias para perfumes en México",
+    "method": "Consult COFEPRIS cosmetic resources for applicable finished-product rules and identify the actual manufacturer or importer. Compare product codes, labels, agreed net quantity and a retained sample; distinguish perfume concentrate from ready-to-use oil.",
+    "limits": "A compliant-looking label is not proof of purity or seller reliability. Confirm rules for the exact material.",
+    "question": "¿Cómo evaluar un fabricante de perfumes?",
+    "answer": "Compruebe su identidad, su función real, los documentos del lote y las muestras antes de comprar.",
+    "sources": [
+      {
+        "title": "COFEPRIS cosmetic products",
+        "url": "https://www.gob.mx/cofepris/acciones-y-programas/productos-cosmeticos-404020"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "indonesia-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Indonesia",
+    "category": "Country buyer research",
+    "summary": "Indonesian perfume concentrates and oud products. Suggested local-language inquiry: cara cek pemasok bibit parfum terpercaya dan nomor BPOM",
+    "method": "For relevant finished cosmetics, search the BPOM database by product, brand and registration number; match the registrant and packaging. For bulk fragrance or oud, verify material type, batch, origin claims and sample against the purchase specification.",
+    "limits": "A cosmetic database result cannot prove agarwood species or purity. Unlisted raw material is not automatically counterfeit.",
+    "question": "Apakah nomor BPOM membuktikan minyak oud murni?",
+    "answer": "Tidak. Periksa identitas bahan, asal lot dan bukti pengujian yang sesuai.",
+    "sources": [
+      {
+        "title": "BPOM cosmetic product lookup",
+        "url": "https://cekbpom.pom.go.id/produk-kosmetika"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "malaysia-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Malaysia",
+    "category": "Country buyer research",
+    "summary": "Malaysian perfume oil and cosmetic suppliers. Suggested local-language inquiry: cara semak pembekal minyak wangi dan notifikasi kosmetik",
+    "method": "Consult NPRA cosmetic resources for the responsible notification holder and current ingredient guidance. Match the exact finished product to its documentation; distinguish alcohol-free and halal claims and verify any certification with the actual issuer.",
+    "limits": "Alcohol-free does not automatically mean halal-certified or suitable for all skin uses.",
+    "question": "Adakah notifikasi kosmetik membuktikan minyak wangi asli?",
+    "answer": "Tidak. Semak identiti produk, bukti kelompok dan dakwaan yang khusus.",
+    "sources": [
+      {
+        "title": "NPRA cosmetic resources",
+        "url": "https://www.npra.gov.my/index.php/en/cosmetic-main-page.html"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "singapore-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Singapore",
+    "category": "Country buyer research",
+    "summary": "Singapore fragrance distributors and cosmetic suppliers. Suggested local-language inquiry: how to verify fragrance oil suppliers and perfume notification Singapore",
+    "method": "Use HSA guidance to establish whether the finished product requires notification and identify the local dealer. Compare technical documentation, sample traceability and intended use; ask about batch changes and replacement policies.",
+    "limits": "HSA explicitly distinguishes notification acknowledgement from endorsement or approval. Do not infer raw-material compliance from a finished-product notification.",
+    "question": "Does HSA notification mean a perfume is approved?",
+    "answer": "No. Check the dealer and notification context, and assess quality independently.",
+    "sources": [
+      {
+        "title": "HSA cosmetic notification",
+        "url": "https://www.hsa.gov.sg/cosmetic-products/cosmetic-product-notification/submit/"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "japan-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Japan",
+    "category": "Country buyer research",
+    "summary": "Japanese fragrance houses and cosmetic fragrance ingredients. Suggested local-language inquiry: 香料メーカーの信頼性と品質を確認する方法",
+    "method": "Identify whether the material is for a cosmetic, home fragrance or a different application. Consult MHLW cosmetic standards resources for relevant ingredient and classification issues. Request a Japanese or original-language specification and batch-matched documents.",
+    "limits": "A translated supplier specification does not replace current official requirements or independent testing.",
+    "question": "Does a Japanese manufacturer address establish fragrance quality?",
+    "answer": "No; verify the production role and the actual product evidence.",
+    "sources": [
+      {
+        "title": "MHLW cosmetics standards resource",
+        "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/keshouhin/"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "south-korea-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in South Korea",
+    "category": "Country buyer research",
+    "summary": "Korean perfume and cosmetic fragrance procurement. Suggested local-language inquiry: 향료 공급업체 신뢰도와 품질 확인 방법",
+    "method": "Identify whether the company supplies fragrance concentrate, finished cosmetic or OEM manufacturing. Request the exact product specifications, responsible seller, production facility and batch evidence. Ask the local regulatory specialist to establish applicable MFDS rules before purchase.",
+    "limits": "The IFRA reference covers industry standards, not Korea-specific law. Local official source verification remains pending.",
+    "question": "Can a Korean cosmetic brand prove its fragrance ingredient source by its brand name?",
+    "answer": "No; identify the actual manufacturer, formulation and batch-linked records.",
+    "sources": [
+      {
+        "title": "IFRA standards information",
+        "url": "https://ifrafragrance.org/understanding-standards"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "china-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in China",
+    "category": "Country buyer research",
+    "summary": "Chinese fragrance compound and private-label suppliers. Suggested local-language inquiry: 如何核实香精供应商资质和产品质量？",
+    "method": "Consult NMPA registration and filing provisions for relevant finished cosmetics. Verify the actual manufacturer and responsible entity, original-language product specification and lot identity. Compare pre-production and bulk samples against written acceptance criteria.",
+    "limits": "Cosmetic filing does not establish all raw material quality or manufacturer capability. Verify current category-specific requirements separately.",
+    "question": "Can a cosmetic filing prove a fragrance concentrate is superior?",
+    "answer": "No; evaluate the actual concentrate and application with controlled evidence.",
+    "sources": [
+      {
+        "title": "NMPA registration and filing provisions",
+        "url": "https://english.nmpa.gov.cn/2022-06/30/c_961747_3.htm"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
   }
 ]
