@@ -10,4 +10,4 @@ export const sections = {
  corrections:{kind:'correction',title:'Corrections',description:'Dated corrections, clarifications and updates.'}
 } as const;
 export const categories=['Fragrance oils','Perfumes','Attars','Essential oils','Oud and agarwood','Aroma chemicals','Botanical extracts','Perfumery bases','Home fragrances','Candle supplies','Bakhoor and incense','Cosmetic fragrances','Industrial fragrances','Packaging','Manufacturing equipment','Laboratory equipment','Professional services','Education'];
-export function section(key:string){return sections[key as keyof typeof sections];}
+export function section(key:string){return Object.hasOwn(sections,key)?sections[key as keyof typeof sections]:undefined;}

@@ -14,3 +14,6 @@ CI must pass migration, scoring unit tests, build and smoke routes. Test unautho
 
 ## Research controls
 Before publication establish independent trustees, disclose all founder and distributor affiliations, require independent review of affiliated and competitor records, document sample selection and chain of custody, verify accreditation scope with third-party labs, offer right of reply and corrections, obtain source permissions, and publish methods and limitations. Scores are not legal or safety determinations. Never fabricate reviews, documents, purchase evidence or scientific results.
+
+## Research operations extension
+Added sample registration and append-only custody UI, linked evidence record IDs, separate assessment draft/reviewer flow with mandatory evidence coverage and conflict/safety blocking, published assessment API and public company score display, and a preliminary read-only JSON MCP endpoint. MCP client interoperability and end-to-end approval workflow remain unverified. Registration is now closed by default; enable only in private staging to bootstrap staff. The earlier outstanding list is superseded only for these specifically listed features; all other launch gates remain.
