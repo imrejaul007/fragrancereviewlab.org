@@ -39,5 +39,14 @@
   "BE": "belgium-fragrance-supplier-verification",
   "SE": "sweden-fragrance-supplier-verification",
   "DK": "denmark-fragrance-supplier-verification",
-  "IE": "ireland-fragrance-supplier-verification"
+  "IE": "ireland-fragrance-supplier-verification",
+  "LK": "sri-lanka-fragrance-supplier-verification",
+  "IL": "israel-fragrance-supplier-verification",
+  "AR": "argentina-fragrance-supplier-verification",
+  "CL": "chile-fragrance-supplier-verification",
+  "TZ": "tanzania-fragrance-supplier-verification",
+  "UG": "uganda-fragrance-supplier-verification",
+  "PH": "philippines-fragrance-supplier-verification",
+  "JO": "jordan-fragrance-supplier-verification",
+  "VN": "vietnam-fragrance-supplier-verification"
 }
