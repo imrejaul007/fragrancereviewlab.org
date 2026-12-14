@@ -106,7 +106,7 @@
     "method": "Record wax composition claim, wick specification, vessel and approved fragrance system. Have qualified staff conduct controlled burn tests and record visible emissions, flame behavior and container condition.",
     "limits": "A successful wick in one vessel may fail in a different diameter or wax. Fire-safety assessment requires the actual configuration.",
     "question": "Can a wick size chart replace burn testing?",
-    "answer": "No.",
+    "answer": "No. Wax and wick performance must be evaluated as a complete candle configuration.",
     "sources": [
       {
         "title": "CPSC candle guidance",
@@ -176,7 +176,7 @@
     "method": "Compare a matched unscented control with the intended fragrance system. Record relevant pH, clarity, separation, odor stability and impact on the specified performance criteria.",
     "limits": "Do not mix incompatible cleaning chemicals or extrapolate to different product systems. Qualified staff must assess chemical and exposure hazards.",
     "question": "Does a stronger scent prove cleaning effectiveness?",
-    "answer": "No.",
+    "answer": "No. Cleaning-product performance depends on the formulation environment and intended task.",
     "sources": [
       {
         "title": "ECHA SDS guidance",
@@ -261,7 +261,7 @@
     "method": "Check curriculum, instructor qualifications, practical facilities, safety training, assessment and refund policy. Compare advertised hours and outcomes against actual programme documentation.",
     "limits": "Do not assume a course completion certificate is a professional licence or accredited qualification.",
     "question": "Does a certificate guarantee employment or expertise?",
-    "answer": "No.",
+    "answer": "No. A training programme should be evaluated against its learning objectives and evidence of delivery.",
     "sources": [],
     "status": "draft educational guidance",
     "version": "1.0",
@@ -275,7 +275,7 @@
     "method": "Record net quantity, batch identification, product identifier, instructions, warnings and responsible entity information where applicable. Assess print legibility, closure performance and whether the received item matches the order.",
     "limits": "Label requirements vary by market and product type. Refer regulatory conclusions to qualified reviewers.",
     "question": "Does a luxury box establish product authenticity?",
-    "answer": "No.",
+    "answer": "No. Packaging review should separate usability, declared information and regulatory compliance.",
     "sources": [
       {
         "title": "FDA fragrances in cosmetics",

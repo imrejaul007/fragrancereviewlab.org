@@ -90,7 +90,8 @@
       "Correction request or authorized response",
       "Evidence received and decision reasoning",
       "Before and after facts; date and affected claims",
-      "Independent approval and public change note"
+      "Independent approval and public change note",
+      "Notification of affected readers and downstream data consumers"
     ]
   },
   {
@@ -102,7 +103,8 @@
       "Commercial relationships, common owners and distributors",
       "Donations, funding restrictions, gifts and sample acquisition",
       "Recusal and independent oversight arrangements",
-      "Public disclosure scope and review date"
+      "Public disclosure scope and review date",
+      "Independent trustee review, funding restrictions and remediation record"
     ]
   }
 ]

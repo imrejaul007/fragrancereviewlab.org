@@ -38,12 +38,21 @@ jobs:
           npm start > /tmp/frl.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://localhost:3000/api/health && break; sleep 2; done
           curl -fsS http://localhost:3000/api/health
-          curl -fsS http://localhost:3000/companies | grep -q 'No published records'
-          curl -fsS http://localhost:3000/api/v1/records | grep -q '"records":\[\]'
-          curl -fsS http://localhost:3000/sitemap.xml | grep -q 'methodology'
-          curl -fsS http://localhost:3000/guides | grep -q 'educational guides'
-          curl -fsS http://localhost:3000/guides/ifra-certificate | grep -q 'Technical/editorial approval pending'
-          curl -fsS http://localhost:3000/coverage | grep -q '195 country research filters'
-          curl -fsS http://localhost:3000/guides/verified-purchase | grep -q 'Technical/editorial approval pending'
-          curl -fsS http://localhost:3000/guides/attar-roll-on-testing | grep -q 'Technical/editorial approval pending'
-          curl -fsS http://localhost:3000/research-protocols | grep -q 'Company credibility investigation'
+          curl -fsS http://localhost:3000/companies -o /tmp/frl-smoke-response
+          grep -q 'No published records' /tmp/frl-smoke-response
+          curl -fsS http://localhost:3000/api/v1/records -o /tmp/frl-smoke-response
+          grep -q '"records":\[\]' /tmp/frl-smoke-response
+          curl -fsS http://localhost:3000/sitemap.xml -o /tmp/frl-smoke-response
+          grep -q 'methodology' /tmp/frl-smoke-response
+          curl -fsS http://localhost:3000/guides -o /tmp/frl-smoke-response
+          grep -q 'educational guides' /tmp/frl-smoke-response
+          curl -fsS http://localhost:3000/guides/ifra-certificate -o /tmp/frl-smoke-response
+          grep -q 'Technical/editorial approval pending' /tmp/frl-smoke-response
+          curl -fsS http://localhost:3000/coverage -o /tmp/frl-smoke-response
+          grep -q '195 country research filters' /tmp/frl-smoke-response
+          curl -fsS http://localhost:3000/guides/verified-purchase -o /tmp/frl-smoke-response
+          grep -q 'Technical/editorial approval pending' /tmp/frl-smoke-response
+          curl -fsS http://localhost:3000/guides/attar-roll-on-testing -o /tmp/frl-smoke-response
+          grep -q 'Technical/editorial approval pending' /tmp/frl-smoke-response
+          curl -fsS http://localhost:3000/research-protocols -o /tmp/frl-smoke-response
+          grep -q 'Company credibility investigation' /tmp/frl-smoke-response

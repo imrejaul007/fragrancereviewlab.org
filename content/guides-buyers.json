@@ -21,7 +21,7 @@
     "method": "Ask which legal entity formulates or produces the fragrance, which owns the brand, which performs QC and which issues invoices. Check facility and batch evidence rather than relying on labels.",
     "limits": "Reselling is not inherently inferior. Evaluate transparency and service for the actual business role.",
     "question": "Does wholesaler status imply manufacturing?",
-    "answer": "No.",
+    "answer": "No. A manufacturer, brand owner and distributor may be separate entities.",
     "sources": [],
     "status": "draft educational guidance",
     "version": "1.0",
@@ -143,7 +143,7 @@
     "method": "Investigate changing legal identity, unexplained payment changes, inconsistent documents, unsupported absolute claims and refusal to identify the actual SKU. Request a reasonable explanation and corroboration.",
     "limits": "Some legitimate small suppliers have limited digital presence. Distinguish a verified inconsistency from a missing record.",
     "question": "Does no Trustpilot profile mean a supplier is unsafe?",
-    "answer": "No.",
+    "answer": "No. Warning signals justify additional checks, not automatic accusations.",
     "sources": [],
     "status": "draft educational guidance",
     "version": "1.0",
@@ -176,7 +176,7 @@
     "method": "Check a redacted receipt against seller, date and product reference, use secure storage, and record verification scope. Preserve the distinction between account verification and purchase verification.",
     "limits": "Offline or WhatsApp purchases can be legitimate without online order IDs. Do not generate retrospective proof as if it were original.",
     "question": "Does verified purchase guarantee a positive or accurate review?",
-    "answer": "No.",
+    "answer": "No. Purchase verification confirms transaction evidence, not the truth of every review statement.",
     "sources": [
       {
         "title": "FTC consumer review rule and Q&A",
@@ -195,7 +195,7 @@
     "method": "Check repeated wording, time clustering, unrelated products, disclosed relationships and available purchase evidence. Consider legitimate campaigns, seasonal sales or shared languages as alternative explanations.",
     "limits": "Do not rely on AI text detection alone or publicly accuse identifiable users without verified evidence and a fair review.",
     "question": "Are many reviews in one day proof of fraud?",
-    "answer": "No.",
+    "answer": "No. Suspicious review patterns are leads for investigation rather than findings.",
     "sources": [
       {
         "title": "FTC consumer review rule and Q&A",
@@ -308,7 +308,7 @@
     "method": "Compare blind sensory descriptors against published notes using trained panel observations. Report disagreement and changes over time.",
     "limits": "A rose note does not prove rose absolute is present; chemical composition and olfactory impressions are different evidence.",
     "question": "Can a note pyramid prove natural ingredient content?",
-    "answer": "No.",
+    "answer": "No. Fragrance notes describe perceived scent or marketing character, not necessarily the chemical formula.",
     "sources": [],
     "status": "draft educational guidance",
     "version": "1.0",
@@ -322,7 +322,7 @@
     "method": "Acquire an authentic reference independently, document version and batch, match test medium and timing, blind-code samples and report panel similarity distribution.",
     "limits": "Do not present a percentage match as chemical identity or affiliation. Avoid misleading trademark claims and assess safety separately.",
     "question": "Does 99% similarity prove identical formulation?",
-    "answer": "No.",
+    "answer": "No. Similarity claims need a clearly identified reference and reproducible sensory comparison.",
     "sources": [],
     "status": "draft educational guidance",
     "version": "1.0",
@@ -336,7 +336,7 @@
     "method": "Ask the supplier to define grade, carrier content, specifications and intended use. Evaluate comparable formulations and repeat batches under controlled conditions.",
     "limits": "Marketing grades are not a universal quality scale. Do not infer ingredient concentration or safety from a label.",
     "question": "Does premium grade guarantee higher fragrance concentration?",
-    "answer": "No.",
+    "answer": "No. Terms such as top, premium, pure and concentrated require context.",
     "sources": [],
     "status": "draft educational guidance",
     "version": "1.0",
@@ -383,7 +383,7 @@
     "method": "Request the claim scope, testing design and intended consumer group; review ingredient and allergen disclosures and consult qualified safety professionals.",
     "limits": "Do not claim zero allergy risk or use an IFRA certificate as proof that reactions cannot occur.",
     "question": "Can a natural fragrance cause an allergic reaction?",
-    "answer": "Yes.",
+    "answer": "Yes. Allergy-related claims require careful definitions and supporting evidence.",
     "sources": [
       {
         "title": "IFRA Standards",
@@ -458,7 +458,7 @@
     "method": "Read the dated criteria, coverage, source record IDs, affiliation disclosures and unresolved limitations. Compare only assessments with comparable scope and sufficiently current evidence.",
     "limits": "No rating is displayed without the required coverage; missing evidence is not a negative score. A safety concern or unresolved conflict blocks scoring.",
     "question": "Can a high trust score replace supplier due diligence?",
-    "answer": "No.",
+    "answer": "No. The proposed FRL score is an evidence-weighted assessment, not a safety guarantee.",
     "sources": [],
     "status": "draft educational guidance",
     "version": "1.0",
@@ -472,7 +472,7 @@
     "method": "Use official local business registries, regulatory authorities and independently sourced transaction evidence. Record country codes consistently and explain the geographic scope of each finding.",
     "limits": "Do not generate country rankings without local research. A country filter is navigation, not proof of supplier coverage.",
     "question": "Does a country's presence in a directory mean suppliers there were tested?",
-    "answer": "No.",
+    "answer": "No. Geographic research should distinguish legal establishment, manufacturing, dispatch and market served.",
     "sources": [
       {
         "title": "UN M49 geographic classification",
