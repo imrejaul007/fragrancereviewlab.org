@@ -21,9 +21,10 @@ async function record(p: Awaited<Props['params']>) {
 }
 export async function generateMetadata({ params }: Props) {
   try {
-    const r = await record(await params);
+    const p = await params;
+    const r = await record(p);
     return r
-      ? { title: r.title, description: r.summary }
+      ? { title: r.title, description: r.summary, alternates:{canonical:'/'+p.section+'/'+r.slug} }
       : { title: 'Not found', robots: { index: false } };
   } catch {
     return { title: 'Research unavailable', robots: { index: false } };
