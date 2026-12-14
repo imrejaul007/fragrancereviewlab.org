@@ -1,0 +1,4 @@
+import taxonomy from '../../content/industry-product-taxonomy.json';
+import Link from 'next/link';
+export const metadata={title:'Fragrance industry product types',description:'Explore fragrance materials, finished products, packaging and equipment research scope.',alternates:{canonical:'/product-types'}};
+export default function Page(){return <><h1>Fragrance industry product types</h1><p>Research scope: {taxonomy.groups.reduce((n,g)=>n+g.types.length,0)} product and service types. These are classifications, not tested products, endorsements or ratings.</p><p><Link href="/products">Published product reviews</Link> · <Link href="/methodology">Review methodology</Link></p>{taxonomy.groups.map(g=><section key={g.category}><h2>{g.category}</h2><ul>{g.types.map(t=><li key={t.name}>{t.name}</li>)}</ul></section>)}</>}
