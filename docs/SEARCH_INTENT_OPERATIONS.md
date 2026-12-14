@@ -1,7 +1,7 @@
 # Country search research and measurement
 
 ## Research status
-31 country-specific guides are draft educational material. Their local-language phrases are research hypotheses, not measured search terms. Qatar and Kuwait use regional standards as discovery references; South Korea uses IFRA only pending verification of local primary sources. Full translations, local subject-matter review and local regulatory checks are pending. No supplier ratings, test reports or regulatory approvals have been fabricated.
+41 country-specific guides are draft educational material. Their local-language phrases are research hypotheses, not measured search terms. Qatar and Kuwait use regional standards as discovery references; South Korea uses IFRA only pending verification of local primary sources. Full translations, local subject-matter review and local regulatory checks are pending. No supplier ratings, test reports or regulatory approvals have been fabricated.
 
 ## Collect actual search data
 Google Search Console documentation: https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data
@@ -18,3 +18,6 @@ Use actual dates after launch. Optional GSC_INCLUDE_AI=true requests Google gene
 For each of the 195 country codes, record locale, actual source of query observation, observation date, intent, existing target guide or proposed article, official source URL, applicability, source retrieval date, translator, technical reviewer and independent approver. Do not create pages merely to reach a country count. Prioritize unique actionable information, and verify the applicable authority, terminology, product classification and commercial context locally. For untranslated countries, the existing global directory remains the navigation fallback.
 
 Review every 28 days: impressions, clicks, CTR, page/query coverage, and high-impression low-click queries. Compare equivalent date windows; note data suppression. Separate supplier discovery, credibility, documentation, product authenticity, application testing, complaints, equipment and regulatory intents. Prioritize guides with unique verified sources and demonstrated demand. Keep query data private; publish only reviewed aggregate insights. Approval and indexing stay controlled by revision-bound editorial workflow. No rankings without real evidence.
+
+## Phase 11 intent explorer and work queue
+The 20 reusable buyer question clusters are mapped to existing general guides. The explorer offers 195 country filters, yielding 3,900 possible research hypotheses, not 3,900 independently researched keywords or pages. It is noindex; the country selection supplies geographic evidence filters and a country-specific guide when available, otherwise explicitly labeled general guidance. Run `node scripts/country-intent-queue.mjs > /secure/path/frl-intent-queue.json` to initialize a private research work queue. Observation, volume, source and review fields are null until evidence is collected. For the new EU candle guides the ECHA reference is regional, not national regulatory verification. No new approvals or source verification beyond the cited public reference pages.
