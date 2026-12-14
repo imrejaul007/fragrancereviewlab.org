@@ -819,17 +819,21 @@
     "category": "Country buyer research",
     "summary": "Qatar perfume oil wholesale and retail. Suggested local-language inquiry: كيف أختار مورد زيوت عطرية موثوق في قطر؟",
     "method": "Compare local seller and overseas manufacturer identity, retail pack and bulk batch, delivered quote and return terms. Ask the importer to identify the locally applicable cosmetic or chemical route and confirm the exact standard edition.",
-    "limits": "The regional source is a starting point only; Qatar-specific implementation and import requirements remain to be checked.",
+    "limits": "The MOPH service concerns therapeutic cosmetics, not a general rule for perfume oil. Ordinary cosmetic and raw material requirements require separate local verification.",
     "question": "Does a Gulf conformity document prove a perfume supplier is reliable?",
     "answer": "No; verify its scope, issuer and product identity, then assess batch evidence.",
     "sources": [
       {
         "title": "Gulf cosmetic technical regulation regional preview",
         "url": "https://gso-sims-preview-doc-aws.s3-eu-west-1.amazonaws.com/bh-gso-1943-2024-en.html"
+      },
+      {
+        "title": "Qatar Ministry of Public Health — therapeutic cosmetics registration (scope limited)",
+        "url": "https://www.sharek.gov.qa/en/articles/ministry-of-public-health/registration-of-herbal-products-dietary-supplements-and-therapeutic-cosmetics/679b292c22938a05a01e564c"
       }
     ],
     "status": "draft educational guidance",
-    "version": "1.0",
+    "version": "1.1",
     "updated": "2026-12-14"
   },
   {
@@ -1104,17 +1108,21 @@
     "category": "Country buyer research",
     "summary": "Korean perfume and cosmetic fragrance procurement. Suggested local-language inquiry: 향료 공급업체 신뢰도와 품질 확인 방법",
     "method": "Identify whether the company supplies fragrance concentrate, finished cosmetic or OEM manufacturing. Request the exact product specifications, responsible seller, production facility and batch evidence. Ask the local regulatory specialist to establish applicable MFDS rules before purchase.",
-    "limits": "The IFRA reference covers industry standards, not Korea-specific law. Local official source verification remains pending.",
+    "limits": "The MFDS framework is a starting reference from 2020; verify current Korea-specific rules before purchase. IFRA standards are not Korean law.",
     "question": "Can a Korean cosmetic brand prove its fragrance ingredient source by its brand name?",
     "answer": "No; identify the actual manufacturer, formulation and batch-linked records.",
     "sources": [
       {
         "title": "IFRA standards information",
         "url": "https://ifrafragrance.org/understanding-standards"
+      },
+      {
+        "title": "MFDS — Korean cosmetic regulatory framework (2020; current rules require confirmation)",
+        "url": "https://mfds.go.kr/eng/brd/m_28/view.do?seq=71481"
       }
     ],
     "status": "draft educational guidance",
-    "version": "1.0",
+    "version": "1.1",
     "updated": "2026-12-14"
   },
   {
@@ -1320,6 +1328,177 @@
       {
         "title": "ECHA — complying with CLP when making or importing candles (2025)",
         "url": "https://op.europa.eu/en/publication-detail/-/publication/e3e46b67-2bc3-11f0-8a44-01aa75ed71a1"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "sri-lanka-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Sri Lanka",
+    "category": "Country buyer research",
+    "summary": "Sri Lankan perfume importers and local manufacturers. Suggested local search inquiry: සුවඳ විලවුන් සැපයුම්කරුවකු විශ්වාසදායක දැයි පරීක්ෂා කරන්නේ කෙසේද?",
+    "method": "For a finished perfume classified as a cosmetic, consult NMRA registration guidance and match the manufacturer, authorized local agent, batch label and finished-product analysis. For raw fragrance concentrate agree a separate purchase specification and intended use.",
+    "limits": "A cosmetic dossier is not independent proof of raw fragrance oil purity or performance. Confirm current applicability with NMRA.",
+    "question": "How should I verify an imported perfume in Sri Lanka?",
+    "answer": "Identify the actual product and local responsible company, check applicable registration evidence, then evaluate the purchased lot separately.",
+    "sources": [
+      {
+        "title": "NMRA — cosmetics",
+        "url": "https://www.nmra.gov.lk/pages/cosmetics"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "israel-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Israel",
+    "category": "Country buyer research",
+    "summary": "Israeli fragrance and finished cosmetic verification. Suggested local search inquiry: איך בודקים ספק שמני בושם ומוצרי קוסמטיקה בישראל?",
+    "method": "For a finished cosmetic search the Ministry of Health database and identify whether the record is a historical license or a marketing notification. Match the exact product, responsible entity and packaging. Obtain separate batch specifications for concentrated oils.",
+    "limits": "Database records do not establish comparative quality or the composition of a different bulk material.",
+    "question": "Does a notification prove a perfume oil is genuine?",
+    "answer": "No. Verify the actual material identity and traceable sample independently.",
+    "sources": [
+      {
+        "title": "Ministry of Health — cosmetics database",
+        "url": "https://www.gov.il/en/service/cosmetics-health-data"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "argentina-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Argentina",
+    "category": "Country buyer research",
+    "summary": "Argentine fragrance concentrates and perfume labeling. Suggested local search inquiry: cómo comprobar un proveedor de esencias para perfumes en Argentina",
+    "method": "Use ANMAT consumer label guidance to check the finished perfume name, lot, origin, net contents and manufacturer or importer identifiers. Request a separate technical specification for a bulk fragrance and compare a retained sample before ordering.",
+    "limits": "A label is not a laboratory result. Do not infer a concentrate's quality from the finished cosmetic label.",
+    "question": "¿Cómo comprobar la procedencia de un perfume?",
+    "answer": "Revise el lote, el elaborador o importador y el país de origen; confirme la documentación del producto específico.",
+    "sources": [
+      {
+        "title": "ANMAT — cosmetic label guidance",
+        "url": "https://www.argentina.gob.ar/anmat/comunidad/informacion-de-interes-para-tu-salud/cosmeticos"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "chile-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Chile",
+    "category": "Country buyer research",
+    "summary": "Chilean perfume importers and cosmetic product checks. Suggested local search inquiry: cómo verificar un proveedor de fragancias y perfumes en Chile",
+    "method": "Consult the ISP links for registered and notified cosmetics as appropriate to the finished product. Compare the exact listed name and presentation with the pack and invoice. Confirm the specification and sample independently for fragrance concentrates.",
+    "limits": "Registration or notification is not a comparative review or evidence of longevity. Raw oils may require a different assessment.",
+    "question": "¿Un registro sanitario demuestra la calidad de una esencia?",
+    "answer": "No. Verifique la identidad y las pruebas del lote de la esencia por separado.",
+    "sources": [
+      {
+        "title": "ISP Chile — registered and notified cosmetics",
+        "url": "https://www.ispch.gob.cl/anamed/cosmeticos/base-de-datos-cosmeticos-registrados-y-notificados/"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "tanzania-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Tanzania",
+    "category": "Country buyer research",
+    "summary": "Tanzanian fragrance oil import and retail supply. Suggested local search inquiry: jinsi ya kuthibitisha msambazaji wa mafuta ya manukato Tanzania",
+    "method": "For relevant imported finished cosmetics consult the trade portal procedure and identify the importer, product analysis and safety documentation. Compare the actual batch, label and invoice. Evaluate candle or industrial fragrance applications separately.",
+    "limits": "A customs or product registration procedure does not establish the quality of every batch. Confirm the classification of the exact product.",
+    "question": "What should I check before buying imported perfume in Tanzania?",
+    "answer": "Check the responsible importer, product-specific records, lot identity and agreed specifications.",
+    "sources": [
+      {
+        "title": "Tanzania Trade Portal — cosmetics registration procedure",
+        "url": "https://trade.tanzania.go.tz/procedure/122?l=en"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "uganda-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Uganda",
+    "category": "Country buyer research",
+    "summary": "Ugandan perfume, soap and household fragrance procurement. Suggested local search inquiry: how to verify perfume oil suppliers and product quality marks in Uganda",
+    "method": "If a supplier claims UNBS product certification, ask for the applicable standard, permit holder and product scope. Check whether the mark refers to the exact product being purchased. Compare the retained sample and commercial batch under the intended use.",
+    "limits": "A certification mark is scoped to a defined standard; it is not a ranking of suppliers or proof of unrelated marketing claims.",
+    "question": "Does a quality mark guarantee natural fragrance ingredients?",
+    "answer": "Not unless the specific certification scope and supporting evidence establish that claim.",
+    "sources": [
+      {
+        "title": "UNBS — product certification",
+        "url": "https://www.unbs.go.ug/content.php?src=product-certification"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "philippines-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Philippines",
+    "category": "Country buyer research",
+    "summary": "Philippine perfume oil suppliers and cosmetic notification checks. Suggested local search inquiry: paano suriin ang lehitimong supplier ng perfume oil sa Pilipinas",
+    "method": "Use the FDA verification portal for relevant establishment and product records, matching exact names and identifiers. Distinguish the seller, manufacturer and importer; verify the finished product and bulk fragrance concentrate separately. Keep a lot-linked sample and invoice.",
+    "limits": "A database match is not a sensory test, independent endorsement or blanket authorization for every product.",
+    "question": "Does a licensed seller prove all perfume oils are authentic?",
+    "answer": "No. Verify the specific material and its provenance and application evidence.",
+    "sources": [
+      {
+        "title": "Department of Health — FDA Verification Portal",
+        "url": "https://caro.doh.gov.ph/the-fda-verification-portal/"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "jordan-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Jordan",
+    "category": "Country buyer research",
+    "summary": "Jordanian perfume importers and supplier traceability. Suggested local search inquiry: كيف أتحقق من مورد العطور ومستورد مستحضرات التجميل في الأردن؟",
+    "method": "For applicable finished cosmetics, review the Jordan Trade Portal process and request evidence of the responsible importer and product-specific trading documentation. Match manufacturer, origin and shipment lot; keep the concentrate specification separate.",
+    "limits": "The procedure is not a universal rule for all aromatic raw materials. Confirm the current route and scope for the exact material.",
+    "question": "هل رخصة تداول مستحضر تجميلي تثبت نقاء الزيت العطري؟",
+    "answer": "لا. يجب التحقق من هوية المادة والدفعة وإجراء الاختبارات المناسبة.",
+    "sources": [
+      {
+        "title": "Jordan Trade Portal — cosmetic trading license",
+        "url": "https://tradeportal.customs.gov.jo/procedure/1800/step/11876?embed=true&includeSearch=true&l=en"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "vietnam-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Vietnam",
+    "category": "Country buyer research",
+    "summary": "Vietnamese fragrance concentrates and cosmetic manufacturers. Suggested local search inquiry: cách kiểm tra nhà cung cấp tinh dầu hương liệu và mỹ phẩm uy tín",
+    "method": "Use the Drug Administration public service portal as a starting point for cosmetic notification resources. Ask for original Vietnamese product identification and the actual responsible entity; verify whether the material is a finished cosmetic, compounded fragrance or botanical extract. Compare the sample to the agreed bulk specification.",
+    "limits": "The portal is a discovery reference, not confirmation of any product's current notification or local regulatory requirements. Obtain local expert confirmation.",
+    "question": "Số công bố mỹ phẩm có chứng minh độ tinh khiết của hương liệu không?",
+    "answer": "Không. Cần kiểm tra danh tính nguyên liệu, hồ sơ lô và kết quả thử nghiệm phù hợp.",
+    "sources": [
+      {
+        "title": "Drug Administration of Vietnam — public services",
+        "url": "https://06dichvucong.dav.gov.vn/"
       }
     ],
     "status": "draft educational guidance",
