@@ -1,0 +1,322 @@
+[
+  {
+    "slug": "attar-roll-on-testing",
+    "title": "How to evaluate attars and roll-on perfume oils",
+    "category": "Finished fragrance testing",
+    "summary": "Distinguish ready-to-use perfume oils from concentrated formulation ingredients before testing.",
+    "method": "Record product identity, intended use, carrier claims, net volume and roll-on assembly. Assess leakage, dispensing, odor evolution on suitable substrates and stability against an unscented carrier control where possible.",
+    "limits": "Do not apply unidentified concentrates to skin. Alcohol-free claims do not establish safety; seek product-specific assessment.",
+    "question": "Can an attar and a fragrance concentrate be compared directly?",
+    "answer": "Only for a clearly defined property under comparable conditions.",
+    "sources": [
+      {
+        "title": "IFRA Standards",
+        "url": "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "aroma-chemical-quality",
+    "title": "How to evaluate aroma chemical quality",
+    "category": "Raw material testing",
+    "summary": "An individual perfumery material requires identity, grade and specification checks.",
+    "method": "Match chemical name, CAS identifier where applicable, grade and lot. Request relevant assay, impurity profile and physical properties, then confirm suitability with validated methods and authentic reference material.",
+    "limits": "CAS numbers alone do not establish purity, isomer distribution or suitability. Hazard controls must match the substance.",
+    "question": "Does a high assay guarantee desirable odor?",
+    "answer": "No. Trace impurities and isomer composition can affect sensory characteristics.",
+    "sources": [
+      {
+        "title": "ECHA SDS guidance",
+        "url": "https://echa.europa.eu/safety-data-sheets"
+      },
+      {
+        "title": "ISO/IEC 17025",
+        "url": "https://www.iso.org/standard/17025"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "botanical-extracts",
+    "title": "How to evaluate absolutes, resins and botanical extracts",
+    "category": "Raw material testing",
+    "summary": "Botanical extracts differ by species, extraction process and material composition.",
+    "method": "Record plant part, species, extraction process, carrier or residual solvent declarations, lot and intended use. Assess relevant physical and analytical characteristics with appropriate reference evidence.",
+    "limits": "A resin, absolute and essential oil are not interchangeable. Natural variation does not excuse undocumented material substitution.",
+    "question": "Can an absolute's color prove its botanical origin?",
+    "answer": "No. Color is only one observation.",
+    "sources": [
+      {
+        "title": "IFRA Standards",
+        "url": "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "perfumery-bases-accords",
+    "title": "How to assess perfumery bases, accords and fixatives",
+    "category": "Raw material testing",
+    "summary": "Evaluate a base or accord according to the formulation role it is intended to perform.",
+    "method": "Define a reference formulation and compare matched controls with and without the material. Record dose approved for that use, odor changes, clarity and stability over time.",
+    "limits": "A fixative claim does not guarantee that every fragrance lasts longer. Safety and regulatory review remain separate.",
+    "question": "Does a stronger base automatically improve a perfume?",
+    "answer": "No. Balance, compatibility and intended profile matter.",
+    "sources": [
+      {
+        "title": "IFRA Standards",
+        "url": "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "perfumer-alcohol-carriers",
+    "title": "How to assess perfumer alcohol and fragrance carriers",
+    "category": "Raw material testing",
+    "summary": "Carriers influence solubility, dispensing, odor and application properties.",
+    "method": "Request identity, grade, water content or purity specification, relevant denaturant information and SDS. Compare clarity and stability in matched test formulations using qualified laboratory procedures.",
+    "limits": "Handle flammable materials through suitable facilities and hazard controls; do not infer cosmetic or transport suitability from product name.",
+    "question": "Does clear perfume establish that the carrier is suitable?",
+    "answer": "No. Composition, stability and intended-use requirements must be evaluated.",
+    "sources": [
+      {
+        "title": "ECHA SDS guidance",
+        "url": "https://echa.europa.eu/safety-data-sheets"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "candle-wax-wicks",
+    "title": "How to evaluate candle waxes and wicks",
+    "category": "Home fragrance testing",
+    "summary": "Wax and wick performance must be evaluated as a complete candle configuration.",
+    "method": "Record wax composition claim, wick specification, vessel and approved fragrance system. Have qualified staff conduct controlled burn tests and record visible emissions, flame behavior and container condition.",
+    "limits": "A successful wick in one vessel may fail in a different diameter or wax. Fire-safety assessment requires the actual configuration.",
+    "question": "Can a wick size chart replace burn testing?",
+    "answer": "No.",
+    "sources": [
+      {
+        "title": "CPSC candle guidance",
+        "url": "https://www.cpsc.gov/Business--Manufacturing/Business-Education/Business-Guidance/Candles"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "bakhoor-incense-evaluation",
+    "title": "How to evaluate bakhoor and incense",
+    "category": "Home fragrance testing",
+    "summary": "Bakhoor and incense evaluation should distinguish material identity, odor preference and combustion-related risk.",
+    "method": "Record format, claimed ingredients, lot and intended heating method. Use qualified controlled testing with ventilation to document fragrance evolution and residue without uncontrolled exposure.",
+    "limits": "A pleasant smoke odor is not evidence of safe emissions. Avoid direct smoke exposure and unsupported health claims.",
+    "question": "Can cold fragrance intensity predict heated performance?",
+    "answer": "Not reliably.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "car-air-fresheners",
+    "title": "How to evaluate car air fresheners",
+    "category": "Home fragrance testing",
+    "summary": "Vehicle fragrances face changing temperature and material compatibility conditions.",
+    "method": "Record mounting design, packaging, intended orientation, odor intensity, controlled mass loss and leakage under defined relevant conditions. Evaluate surface compatibility using representative materials.",
+    "limits": "Do not conduct uncontrolled tests in an occupied vehicle or generalize to every cabin material. Heat and flammability risks require appropriate assessment.",
+    "question": "Does a product lasting longer necessarily smell stronger?",
+    "answer": "No; diffusion and duration differ.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "cosmetic-fragrance-compatibility",
+    "title": "How to assess fragrances for cosmetics",
+    "category": "Application testing",
+    "summary": "Cosmetic fragrance suitability concerns the actual finished formulation and intended exposure.",
+    "method": "Record product category, formula version, pH where relevant, fragrance identity, approved use assessment and stability observations. Review relevant allergen and safety documentation with qualified staff.",
+    "limits": "A raw-material certificate or pleasant odor does not establish finished cosmetic compliance. Verify destination requirements.",
+    "question": "Can one fragrance be used at the same level in every cosmetic?",
+    "answer": "No. Intended use, exposure and formulation differ.",
+    "sources": [
+      {
+        "title": "IFRA Standards",
+        "url": "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+      },
+      {
+        "title": "FDA fragrances in cosmetics",
+        "url": "https://www.fda.gov/cosmetics/cosmetic-ingredients/fragrances-cosmetics"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "industrial-cleaning-fragrances",
+    "title": "How to evaluate detergent and cleaning fragrances",
+    "category": "Application testing",
+    "summary": "Cleaning-product performance depends on the formulation environment and intended task.",
+    "method": "Compare a matched unscented control with the intended fragrance system. Record relevant pH, clarity, separation, odor stability and impact on the specified performance criteria.",
+    "limits": "Do not mix incompatible cleaning chemicals or extrapolate to different product systems. Qualified staff must assess chemical and exposure hazards.",
+    "question": "Does a stronger scent prove cleaning effectiveness?",
+    "answer": "No.",
+    "sources": [
+      {
+        "title": "ECHA SDS guidance",
+        "url": "https://echa.europa.eu/safety-data-sheets"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "emulsions-and-solubilizers",
+    "title": "How to assess fragrance solubilizers and emulsions",
+    "category": "Application testing",
+    "summary": "A visually clear or milky mixture can still be unstable.",
+    "method": "Use a controlled formulation study with defined materials, observation periods and storage conditions. Record phase behavior, appearance, dispensing and compatibility; assess microbial stability where relevant.",
+    "limits": "Do not infer preservation, safety or shelf life from appearance. Qualified formulation and safety assessments are needed.",
+    "question": "Does adding a solubilizer guarantee stability?",
+    "answer": "No. The complete formulation must be evaluated.",
+    "sources": [
+      {
+        "title": "ECHA SDS guidance",
+        "url": "https://echa.europa.eu/safety-data-sheets"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "lab-instrument-evaluation",
+    "title": "How to evaluate fragrance laboratory instruments",
+    "category": "Equipment and services",
+    "summary": "An instrument should meet defined measurement and operational requirements.",
+    "method": "Request method suitability, calibration evidence, maintenance support, repeatability data, reference materials and acceptance-test results. Evaluate software audit trails and operator training where relevant.",
+    "limits": "A high-resolution specification alone does not establish method validity or laboratory accreditation.",
+    "question": "Can buying a GC-MS establish an accredited laboratory?",
+    "answer": "No. Competence, quality systems and scope accreditation require separate work.",
+    "sources": [
+      {
+        "title": "ISO/IEC 17025",
+        "url": "https://www.iso.org/standard/17025"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "filling-crimping-equipment",
+    "title": "How to assess perfume filling and crimping equipment",
+    "category": "Equipment and services",
+    "summary": "Filling and crimping performance should be verified with representative packages and materials.",
+    "method": "Predefine fill tolerance, closure compatibility, changeover time and throughput; observe repeated supervised acceptance trials. Record rejects, leakage, cleaning and service arrangements.",
+    "limits": "Use qualified machinery and electrical safety evaluation. Demonstration speed does not establish sustained production performance.",
+    "question": "What matters more than stated bottles per hour?",
+    "answer": "Verified throughput at the required quality and operating conditions.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "contract-manufacturer-audit",
+    "title": "How to evaluate a contract fragrance manufacturer",
+    "category": "Equipment and services",
+    "summary": "Contract manufacture requires clarity on process, quality responsibilities and intellectual property.",
+    "method": "Request facility identity, manufacturing agreement, batch traceability, change control, agreed release specifications, complaint handling and retained sample arrangements. Arrange an appropriate independent audit where needed.",
+    "limits": "Avoid publishing proprietary formulas and confidential audit records. A generic facility certificate does not establish every product claim.",
+    "question": "Can an outsourcing brand still be accountable for its products?",
+    "answer": "Yes. Responsibilities depend on contracts and applicable law.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "fragrance-training-evaluation",
+    "title": "How to evaluate fragrance courses and training",
+    "category": "Equipment and services",
+    "summary": "A training programme should be evaluated against its learning objectives and evidence of delivery.",
+    "method": "Check curriculum, instructor qualifications, practical facilities, safety training, assessment and refund policy. Compare advertised hours and outcomes against actual programme documentation.",
+    "limits": "Do not assume a course completion certificate is a professional licence or accredited qualification.",
+    "question": "Does a certificate guarantee employment or expertise?",
+    "answer": "No.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "fragrance-packaging-label-review",
+    "title": "How to review fragrance packaging and labels",
+    "category": "Finished fragrance testing",
+    "summary": "Packaging review should separate usability, declared information and regulatory compliance.",
+    "method": "Record net quantity, batch identification, product identifier, instructions, warnings and responsible entity information where applicable. Assess print legibility, closure performance and whether the received item matches the order.",
+    "limits": "Label requirements vary by market and product type. Refer regulatory conclusions to qualified reviewers.",
+    "question": "Does a luxury box establish product authenticity?",
+    "answer": "No.",
+    "sources": [
+      {
+        "title": "FDA fragrances in cosmetics",
+        "url": "https://www.fda.gov/cosmetics/cosmetic-ingredients/fragrances-cosmetics"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "sensory-panel-reporting",
+    "title": "How to report fragrance panel results",
+    "category": "Research methods",
+    "summary": "A useful sensory report shows variation rather than a single unexplained score.",
+    "method": "Prespecify descriptors, scale anchors, participant eligibility and randomization. Record sample codes, observation intervals and individual assessments; report spread and limitations without exposing identities.",
+    "limits": "A small convenience panel cannot establish population-wide preferences. Avoid ranking unrelated use cases with one scale.",
+    "question": "Should panelists know prices during blind scoring?",
+    "answer": "No, if the purpose is to isolate sensory impressions.",
+    "sources": [
+      {
+        "title": "ISO/IEC 17025",
+        "url": "https://www.iso.org/standard/17025"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "fragrance-performance-comparison",
+    "title": "How to design a fair fragrance product comparison",
+    "category": "Research methods",
+    "summary": "Compare products that address the same use case and disclose selection rules.",
+    "method": "Choose comparable product forms, intended uses and sampling dates. Report delivered price, evidence status and controlled measurements with units. Show missing results explicitly and distinguish user preferences from technical observations.",
+    "limits": "Do not infer superiority from one unsupported metric or affiliate-funded selection. Disclose all commercial interests.",
+    "question": "Can a comparison be published without a winner?",
+    "answer": "Yes. Trade-offs may be more useful than a ranking.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  }
+]

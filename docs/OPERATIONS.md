@@ -17,3 +17,6 @@ Before publication establish independent trustees, disclose all founder and dist
 
 ## Research operations extension
 Added sample registration and append-only custody UI, linked evidence record IDs, separate assessment draft/reviewer flow with mandatory evidence coverage and conflict/safety blocking, published assessment API and public company score display, and a preliminary read-only JSON MCP endpoint. MCP client interoperability and end-to-end approval workflow remain unverified. Registration is now closed by default; enable only in private staging to bootstrap staff. The earlier outstanding list is superseded only for these specifically listed features; all other launch gates remain.
+
+## Content programme
+See CONTENT_ROADMAP.md. Educational draft guides and reporting templates are accessible but excluded from search indexing until independent editorial/technical approval. Geographic navigation provides filters, not evidence of completed investigations. No external ratings, fabricated companies or sample outcomes have been imported.

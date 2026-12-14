@@ -45,3 +45,5 @@ jobs:
           curl -fsS http://localhost:3000/guides/ifra-certificate | grep -q 'Technical/editorial approval pending'
           curl -fsS http://localhost:3000/coverage | grep -q '195 country research filters'
           curl -fsS http://localhost:3000/guides/verified-purchase | grep -q 'Technical/editorial approval pending'
+          curl -fsS http://localhost:3000/guides/attar-roll-on-testing | grep -q 'Technical/editorial approval pending'
+          curl -fsS http://localhost:3000/research-protocols | grep -q 'Company credibility investigation'

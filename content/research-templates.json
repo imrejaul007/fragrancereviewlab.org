@@ -1,0 +1,108 @@
+[
+  {
+    "slug": "company-investigation",
+    "title": "Company credibility investigation",
+    "purpose": "Document identity, supply role and public claims without implying verification.",
+    "fields": [
+      "Legal identity, jurisdiction, registry link and observed date",
+      "Brand ownership, distributors and related commercial interests",
+      "Declared manufacturing site versus dispatch location; independent corroboration",
+      "Business model, catalogue scope, MOQ, shipping and documented policies",
+      "Permitted customer-reputation sources, scope, date and limits",
+      "Product evidence record IDs and unresolved information",
+      "Company right of reply, response date and corrections",
+      "Independent reviewer, conflict disclosures and publication decision"
+    ]
+  },
+  {
+    "slug": "product-review",
+    "title": "Product evaluation report",
+    "purpose": "Document independently acquired product performance in a specified use case.",
+    "fields": [
+      "Product, SKU, seller, size, batch and acquisition channel",
+      "Sample code, price, currency, receipt and chain of custody",
+      "Intended use, safety screening and protocol version",
+      "Controls, equipment, conditions, replicates and raw observations",
+      "Laboratory report reference and relevant accreditation scope",
+      "Results with units, uncertainty and limitations",
+      "Value comparison, affiliation, right of reply and editorial approval"
+    ]
+  },
+  {
+    "slug": "document-verification",
+    "title": "Technical document verification record",
+    "purpose": "Separate issuer authentication from document content and applicability.",
+    "fields": [
+      "Document type, issuer, identity, revision, batch and applicable use",
+      "Source, authorization, private original reference and permitted public link",
+      "Issuer confirmation route and date",
+      "Scope, validity, inconsistencies and limitations",
+      "Verification status and supporting evidence IDs",
+      "Reviewer and next review date"
+    ]
+  },
+  {
+    "slug": "country-research",
+    "title": "Country market research dossier",
+    "purpose": "Create a unique country report only when country-specific evidence exists.",
+    "fields": [
+      "Country or area code, research date and scope",
+      "Official business registry and relevant regulator links",
+      "Local fragrance supply roles and independently verified businesses",
+      "Local product, documentation and logistics requirements with source dates",
+      "Evidence-backed market observations and trade data methodology",
+      "Local language review and uncertainty",
+      "Commercial affiliation disclosures and independent editorial approval"
+    ]
+  },
+  {
+    "slug": "reputation-review",
+    "title": "External reputation source review",
+    "purpose": "Record permitted research observations, not copied third-party review databases.",
+    "fields": [
+      "Source and applicable terms; permissions confirmed",
+      "Specific business identity and observation period",
+      "Allowed public link or licensed reference; no unauthorized stored content",
+      "Method, coverage and selection bias",
+      "Corroboration and alternative explanations",
+      "Right of reply, reviewer and public disclosure scope"
+    ]
+  },
+  {
+    "slug": "safety-alert",
+    "title": "Consumer safety alert record",
+    "purpose": "Publish only substantiated notices with precise scope and reliable authority.",
+    "fields": [
+      "Official source and publication date",
+      "Affected product, batch, market and scope",
+      "Confirmed issue and official action",
+      "Current status and updates",
+      "Evidence link and verification date",
+      "Reviewer and correction history"
+    ]
+  },
+  {
+    "slug": "correction",
+    "title": "Correction and company response",
+    "purpose": "Maintain a transparent dated record of material changes.",
+    "fields": [
+      "Original report ID and version",
+      "Correction request or authorized response",
+      "Evidence received and decision reasoning",
+      "Before and after facts; date and affected claims",
+      "Independent approval and public change note"
+    ]
+  },
+  {
+    "slug": "governance-disclosure",
+    "title": "Funding and conflict disclosure",
+    "purpose": "Record relationships relevant to editorial independence.",
+    "fields": [
+      "Founder, legal entity, trustee or reviewer identity as appropriate",
+      "Commercial relationships, common owners and distributors",
+      "Donations, funding restrictions, gifts and sample acquisition",
+      "Recusal and independent oversight arrangements",
+      "Public disclosure scope and review date"
+    ]
+  }
+]
