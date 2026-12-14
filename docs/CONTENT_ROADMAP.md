@@ -25,3 +25,6 @@ Next research priorities: Saudi Arabia, Oman, Qatar, Kuwait, Bahrain, South Afri
 
 ## Phase 10 — Country discovery and measurement
 19 additional draft guides (106 total, 31 country guides) cover the previously named priority markets. Centralized map, country filters, script-aware query normalization, homepage search, evidence directory links, CI mapping checks and a private read-only Search Console export were added. See SEARCH_INTENT_OPERATIONS.md for source limitations and data access. The other 164 geographic filters do not yet have bespoke guides. Independent approvals, actual search data, translations, publication and live deployment remain unverified; no research findings were created.
+
+## Phase 11 — Global question discovery
+Ten additional country guides (116 total, 41 country-specific) and 20 research intent clusters. All 195 countries can use the noindex research question explorer with transparent general-guidance fallback. A private queue generator produces 3,900 hypotheses with observation and review fields unset. These are not measured keywords. Remaining 154 country-specific guides require local research; all drafts remain subject to independent approval. Phase 10 Validate workflow completed successfully; phase 11 workflow must pass before deployment.
