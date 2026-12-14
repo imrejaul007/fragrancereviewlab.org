@@ -1,0 +1,499 @@
+[
+  {
+    "slug": "independent-product-purchasing",
+    "title": "Independent product purchasing",
+    "category": "Research methods",
+    "summary": "A useful review begins with a traceable purchase, not a supplier-selected demonstration.",
+    "method": "Predefine the product, pack size, seller channel and selection rule. Record order date, price, shipping, receipt and condition; retain a redacted order record. Acquire repeat samples through ordinary sales channels where budget permits.",
+    "limits": "Separate purchased, gifted and commissioned samples; a gift is not an anonymous purchase. Report channel and acquisition type without publishing personal payment details.",
+    "question": "Can a single purchase establish overall quality?",
+    "answer": "No. It supports findings about that sample and transaction, not every batch or outlet.",
+    "sources": [
+      {
+        "title": "Google high-quality reviews guidance",
+        "url": "https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "chain-of-custody",
+    "title": "Sample chain of custody",
+    "category": "Research methods",
+    "summary": "Chain of custody connects a physical sample to its evidence and test results.",
+    "method": "Assign a unique ID at receipt, photograph packaging and batch markings, document seal condition, and log every transfer, storage condition and aliquot. Retain an unopened portion when practical.",
+    "limits": "If a label is missing or a seal is broken, record the exception before analysis; do not reconstruct an undocumented history.",
+    "question": "What happens when custody is incomplete?",
+    "answer": "Limit the conclusion or repeat sampling; do not claim authenticated identity.",
+    "sources": [
+      {
+        "title": "ISO/IEC 17025",
+        "url": "https://www.iso.org/standard/17025"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "blind-sensory-testing",
+    "title": "Blind fragrance sensory testing",
+    "category": "Research methods",
+    "summary": "Blind evaluation reduces brand and price expectations but does not eliminate individual variation.",
+    "method": "Use random sample codes, counterbalanced order, controlled environment and comparable substrates. Record panel size, exposure interval, reference material, descriptors and score spread. Provide rest between samples.",
+    "limits": "Avoid direct skin or inhalation exposure without qualified risk assessment; use trained staff and suitable ventilation. Distinguish preferences from measured performance.",
+    "question": "Is the highest panel rating objective proof of quality?",
+    "answer": "No. Report panel preference, agreement and testing conditions separately.",
+    "sources": [
+      {
+        "title": "ISO/IEC 17025",
+        "url": "https://www.iso.org/standard/17025"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "lab-accreditation",
+    "title": "How to check laboratory accreditation",
+    "category": "Research methods",
+    "summary": "Accreditation should be checked for the actual laboratory site, method and matrix.",
+    "method": "Request the scope document and laboratory identity, then consult the accreditation body's current directory. Confirm the particular test is within scope, and whether a subcontractor performed it.",
+    "limits": "A logo or general ISO certificate does not establish scope for a specific method.",
+    "question": "Does ISO/IEC 17025 cover every test a lab offers?",
+    "answer": "No. Check the applicable scope and report designation.",
+    "sources": [
+      {
+        "title": "ISO/IEC 17025",
+        "url": "https://www.iso.org/standard/17025"
+      },
+      {
+        "title": "ILAC accreditation body directory",
+        "url": "https://ilac.org/signatory-search/"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "gc-ms-report",
+    "title": "How to interpret a GC-MS fragrance report",
+    "category": "Research methods",
+    "summary": "GC-MS can characterize detectable compounds under a specified method; it cannot reveal every ingredient with certainty.",
+    "method": "Request sample identity, preparation, column and method, chromatogram, library match confidence, reference standards and quantitation method. Distinguish tentative library matches from confirmed identities.",
+    "limits": "Peak area percentages are not necessarily mass percentages. Nonvolatile ingredients and coelution can limit detection. Targeted validation is needed for specific claims.",
+    "question": "Can GC-MS prove a fragrance is safe or authentic?",
+    "answer": "Not alone. It must be interpreted alongside identity, exposure, reference and other evidence.",
+    "sources": [
+      {
+        "title": "ISO/IEC 17025",
+        "url": "https://www.iso.org/standard/17025"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "batch-consistency",
+    "title": "How to evaluate fragrance batch consistency",
+    "category": "Research methods",
+    "summary": "Consistency requires multiple identified lots rather than repeat readings from one bottle.",
+    "method": "Select distinct batches with documented dates, blind-code them and compare predefined sensory and physical specifications. Where relevant, commission validated analytical comparisons.",
+    "limits": "Report variance, method uncertainty and sample count; a difference is not automatically adulteration or failure.",
+    "question": "How many batches are enough?",
+    "answer": "There is no universal number; define sampling by intended inference and risk.",
+    "sources": [
+      {
+        "title": "ISO/IEC 17025",
+        "url": "https://www.iso.org/standard/17025"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "stability-testing",
+    "title": "Fragrance stability and compatibility testing",
+    "category": "Research methods",
+    "summary": "A stability claim must specify the formulation, packaging, conditions and observation window.",
+    "method": "Define a control and test conditions, document initial appearance and odor, and track change over scheduled intervals. Assess packaging interactions and intended base compatibility.",
+    "limits": "Accelerated testing is a screening tool unless the relationship to real-time shelf life is validated. Do not extrapolate to other formulations.",
+    "question": "Does a clear mixture today establish a two-year shelf life?",
+    "answer": "No. A time-bound stability study is needed.",
+    "sources": [
+      {
+        "title": "ISO/IEC 17025",
+        "url": "https://www.iso.org/standard/17025"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "measurement-uncertainty",
+    "title": "Measurement uncertainty and repeatability",
+    "category": "Research methods",
+    "summary": "A result near a limit must be interpreted with measurement uncertainty and decision rules.",
+    "method": "Record method, calibration, replicate results, detection and quantitation limits where relevant. Define pass/fail decision rules before testing.",
+    "limits": "Do not confuse instrument precision with sample variability or infer zero concentration from a nondetect.",
+    "question": "What does not detected mean?",
+    "answer": "The method did not detect the analyte under stated conditions; it is not proof of absence.",
+    "sources": [
+      {
+        "title": "ISO/IEC 17025",
+        "url": "https://www.iso.org/standard/17025"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "ifra-certificate",
+    "title": "How to verify an IFRA conformity certificate",
+    "category": "Technical documentation",
+    "summary": "An IFRA conformity certificate is issued by the fragrance mixture supplier, not by IFRA itself.",
+    "method": "Match product code, issuer, revision and intended finished-product category; consult the applicable IFRA Standards. Confirm authenticity with the issuer when possible.",
+    "limits": "A certificate is not a safety assessment or evidence of universal use suitability. Raw materials may require different conformity information.",
+    "question": "Can one IFRA limit be used for every application?",
+    "answer": "No. Applicable categories and limits must be checked for the intended product.",
+    "sources": [
+      {
+        "title": "IFRA Standards",
+        "url": "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+      },
+      {
+        "title": "IFRA conformity certificates",
+        "url": "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/certification-of-ifra-standards"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "safety-data-sheet",
+    "title": "How to read a fragrance oil safety data sheet",
+    "category": "Technical documentation",
+    "summary": "An SDS communicates hazards and handling information, not overall quality.",
+    "method": "Match product identifier and supplier, then review hazards, composition disclosures, handling, storage, protective measures and physical properties. Compare revision dates and destination requirements.",
+    "limits": "Trade-secret disclosures may limit formula information. An SDS is not proof that a consumer product is safe or that a batch passed QC.",
+    "question": "Is an SDS the same as an IFRA certificate?",
+    "answer": "No. Their purposes and information differ.",
+    "sources": [
+      {
+        "title": "OSHA Hazard Communication FAQ",
+        "url": "https://www.osha.gov/hazcom/faq"
+      },
+      {
+        "title": "ECHA safety data sheets",
+        "url": "https://echa.europa.eu/safety-data-sheets"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "certificate-of-analysis",
+    "title": "How to review a certificate of analysis",
+    "category": "Technical documentation",
+    "summary": "A COA describes tested or reported batch characteristics against specifications.",
+    "method": "Match batch number, product code, test date, units, method, specification limits and measured values. Check issuer and whether results are actual measurements or generic specification ranges.",
+    "limits": "Do not treat an undated template as batch-specific evidence. Confirm unusual values with the issuer.",
+    "question": "Does a COA prove product origin?",
+    "answer": "Not by itself; independent supply-chain records are needed.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "technical-data-sheet",
+    "title": "What a fragrance technical data sheet tells you",
+    "category": "Technical documentation",
+    "summary": "A TDS supports product selection and processing but is normally supplier information.",
+    "method": "Compare recommended use, storage, physical properties, grade, compatibility and version with the product received. Request missing method details and compare against measured performance where necessary.",
+    "limits": "Do not treat recommended dosage as a legal or toxicological limit. Distinguish typical values from guaranteed specifications.",
+    "question": "Can a TDS replace an SDS?",
+    "answer": "No; technical performance guidance and hazard communication serve different functions.",
+    "sources": [
+      {
+        "title": "ECHA safety data sheets",
+        "url": "https://echa.europa.eu/safety-data-sheets"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "allergen-declarations",
+    "title": "How to evaluate fragrance allergen declarations",
+    "category": "Technical documentation",
+    "summary": "Allergen declarations must be interpreted for the intended finished product and market.",
+    "method": "Match formula code and revision; obtain concentration information needed by the qualified finished-product assessor. Check applicable local labeling rules and transition provisions.",
+    "limits": "A natural origin or a low concentration does not guarantee no allergic reactions. Avoid claiming allergen-free without a defined scope and evidence.",
+    "question": "Are EU and US labeling rules identical?",
+    "answer": "No. Verify requirements in each destination.",
+    "sources": [
+      {
+        "title": "EU Regulation 2023/1545",
+        "url": "https://eur-lex.europa.eu/eli/reg/2023/1545"
+      },
+      {
+        "title": "FDA fragrances in cosmetics",
+        "url": "https://www.fda.gov/cosmetics/cosmetic-ingredients/fragrances-cosmetics"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "origin-evidence",
+    "title": "How to verify fragrance manufacturing origin",
+    "category": "Technical documentation",
+    "summary": "Dispatch location, brand nationality and actual manufacture are different claims.",
+    "method": "Request legal manufacturer identity, facility address, batch records, invoices and applicable origin documents. Trace material origin separately when claimed.",
+    "limits": "A Swiss or French brand name, regional website or overseas warehouse is not proof of manufacture there.",
+    "question": "Does a certificate of origin prove all ingredients are local?",
+    "answer": "No. It addresses origin under applicable rules, not necessarily every ingredient.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "organic-halal-vegan-claims",
+    "title": "How to investigate organic, halal and vegan claims",
+    "category": "Technical documentation",
+    "summary": "Certification and ingredient claims need their own definitions and supporting scope.",
+    "method": "Check the certifier, certificate holder, product list, expiry and scheme; distinguish formulation statements from independently audited claims. Request supply-chain support where needed.",
+    "limits": "Do not extend a certificate from one facility or ingredient to an entire catalog. Vegan, halal and organic have different criteria.",
+    "question": "Is a brand-wide badge sufficient?",
+    "answer": "No. Check product and scope.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "document-authentication",
+    "title": "Technical document authentication checklist",
+    "category": "Technical documentation",
+    "summary": "Document existence and document authenticity are separate evidence levels.",
+    "method": "Capture document type, issuer, product identifier, version, date, source and authorization. Contact issuer through independently located channels; log discrepancies and responses.",
+    "limits": "Keep originals private and publish only permitted redacted excerpts or links. Never generate missing signatures, dates or lab values.",
+    "question": "Can a file hash prove authenticity?",
+    "answer": "It proves a file has not changed relative to that hash, not that its statements are true.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "evaluate-fragrance-oils",
+    "title": "How to evaluate concentrated fragrance oils",
+    "category": "Product testing",
+    "summary": "Compare oils for the intended application, not by price or smell alone.",
+    "method": "Record product code, concentration claim, batch, packaging, physical observations, blind sensory profile, relevant document status and application-specific test conditions.",
+    "limits": "Concentrate performance does not automatically predict finished perfume or candle performance. Do not use undiluted oils on skin without appropriate safety assessment.",
+    "question": "What makes an oil premium?",
+    "answer": "A documented combination of intended-use performance, consistency, evidence and value—not an unverified grade label.",
+    "sources": [
+      {
+        "title": "IFRA Standards",
+        "url": "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "perfume-longevity",
+    "title": "How to assess perfume longevity and projection",
+    "category": "Product testing",
+    "summary": "Longevity and diffusion depend on the product, substrate, dose, environment and observer.",
+    "method": "Use comparable sample delivery, blind codes, recorded temperature and observation intervals. Collect several panel observations and report the range rather than an unsupported hour guarantee.",
+    "limits": "Olfactory adaptation and individual perception affect results; distinguish scent detected nearby from diffusion at a defined distance.",
+    "question": "Does higher concentration guarantee longer wear?",
+    "answer": "No; composition and test conditions matter.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "candle-fragrance-testing",
+    "title": "How to test candle fragrance performance",
+    "category": "Product testing",
+    "summary": "Evaluate cold and hot scent throw in the finished candle system.",
+    "method": "Record wax, wick, container, load, curing interval and burn cycle. Use a controlled test area, monitor flame and container behavior, and record sensory results separately from safety checks.",
+    "limits": "Use qualified fire-safety testing and appropriate supervision; fragrance compatibility is not a substitute for compliance with candle safety requirements.",
+    "question": "Can an oil that smells strong in the bottle be weak in wax?",
+    "answer": "Yes; the finished wax system must be tested.",
+    "sources": [
+      {
+        "title": "CPSC candle business guidance",
+        "url": "https://www.cpsc.gov/Business--Manufacturing/Business-Education/Business-Guidance/Candles"
+      },
+      {
+        "title": "IFRA Standards",
+        "url": "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "reed-diffuser-testing",
+    "title": "How to evaluate reed diffuser performance",
+    "category": "Product testing",
+    "summary": "Diffusion is a property of the fragrance, base, reeds, vessel and environment together.",
+    "method": "Compare matched vessels and reeds, track mass loss and scent intensity over time, and note separation, discoloration and clogging. Record room size and airflow.",
+    "limits": "A fast evaporation rate is not necessarily better fragrance performance. Evaluate label and hazard requirements separately.",
+    "question": "Can one reed diffuser test establish every room's performance?",
+    "answer": "No. Environmental conditions affect performance.",
+    "sources": [
+      {
+        "title": "IFRA Standards",
+        "url": "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "soap-fragrance-testing",
+    "title": "How to evaluate soap fragrance compatibility",
+    "category": "Product testing",
+    "summary": "Soap compatibility depends on the process and formulation.",
+    "method": "Record base type, batch, fragrance load approved for the intended use, cure interval and observations of discoloration, separation and odor retention. Compare against an unscented control.",
+    "limits": "Use qualified formulation staff for reactive processes; do not generalize results across melt-and-pour and other soap systems.",
+    "question": "Does good scent retention establish skin safety?",
+    "answer": "No. Safety assessment remains separate.",
+    "sources": [
+      {
+        "title": "IFRA Standards",
+        "url": "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "laundry-fragrance-testing",
+    "title": "How to test laundry fragrance retention",
+    "category": "Product testing",
+    "summary": "Assess the actual detergent or fabric treatment, not only the concentrate.",
+    "method": "Control textile type, wash cycle, water and detergent conditions; compare odor before wash, after drying and at defined later intervals. Record staining, residue and panel variation.",
+    "limits": "Do not promise retention for all fabrics, machines or climates from one test. Assess finished product hazards separately.",
+    "question": "Can a strong bottle scent predict post-wash retention?",
+    "answer": "Not reliably.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "room-spray-testing",
+    "title": "How to evaluate room and linen sprays",
+    "category": "Product testing",
+    "summary": "A spray needs both stable formulation and application performance.",
+    "method": "Record base, spray mechanism, intended surfaces, dispersion, phase stability and odor evolution. Evaluate residue and staining on appropriate test materials.",
+    "limits": "Avoid claims of universal surface compatibility or respiratory safety. Test under controlled ventilation and follow hazard guidance.",
+    "question": "Is a milky appearance proof of stable emulsion?",
+    "answer": "No. Observe separation and other stability indicators over time.",
+    "sources": [
+      {
+        "title": "IFRA Standards",
+        "url": "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+      },
+      {
+        "title": "ECHA safety data sheets",
+        "url": "https://echa.europa.eu/safety-data-sheets"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "essential-oil-authenticity",
+    "title": "How to investigate essential oil authenticity",
+    "category": "Product testing",
+    "summary": "Botanical identity, extraction and lot traceability are central to essential oil evaluation.",
+    "method": "Request species, plant part, extraction method, origin and batch, then compare appropriate analytical and physical evidence against a suitable reference.",
+    "limits": "A chromatogram alone cannot establish all botanical and geographic claims. Natural ingredients can contain sensitizing or restricted constituents.",
+    "question": "Does natural mean automatically safe?",
+    "answer": "No. Intended use, composition and exposure matter.",
+    "sources": [
+      {
+        "title": "IFRA Standards",
+        "url": "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "oud-agarwood-evaluation",
+    "title": "How to investigate oud and agarwood claims",
+    "category": "Product testing",
+    "summary": "Oud and agarwood claims require species, provenance and product-form evidence.",
+    "method": "Record seller, claimed species, cultivation or collection status, batch and processing. Assess sensory character without inferring origin from scent alone; request traceability and applicable trade documents.",
+    "limits": "Check current CITES listings, annotations and local rules with authorities for the exact product and transaction. Do not equate price with authenticity.",
+    "question": "Can smell alone verify geographic origin?",
+    "answer": "No; provenance needs corroboration.",
+    "sources": [
+      {
+        "title": "CITES decisions",
+        "url": "https://cites.org/eng/dec/index.php"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "perfume-bottle-testing",
+    "title": "How to evaluate perfume bottles and atomizers",
+    "category": "Product testing",
+    "summary": "Packaging performance includes compatibility, leakage and repeatable dispensing.",
+    "method": "Compare filled samples under intended storage and transport conditions. Record closure fit, actuation, spray pattern, dose variation and visible changes.",
+    "limits": "Do not extrapolate a packaging test to different formulations or neck specifications; qualified testing is needed for transport and pressure requirements.",
+    "question": "Is premium glass enough to guarantee a leak-free bottle?",
+    "answer": "No. Closure and assembly matter.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "equipment-evaluation",
+    "title": "How to evaluate fragrance manufacturing equipment",
+    "category": "Product testing",
+    "summary": "Equipment suitability depends on the material, throughput and process specification.",
+    "method": "Request technical specifications, wetted materials, documentation, service support, calibration and a supervised acceptance test using representative materials.",
+    "limits": "Separate rated throughput from demonstrated throughput. Evaluate electrical and machinery safety with qualified professionals.",
+    "question": "Does a supplier demonstration prove production capacity?",
+    "answer": "Only for the documented test conditions.",
+    "sources": [],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  }
+]
