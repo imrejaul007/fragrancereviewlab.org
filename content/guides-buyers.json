@@ -1135,5 +1135,195 @@
     "status": "draft educational guidance",
     "version": "1.0",
     "updated": "2026-12-14"
+  },
+  {
+    "slug": "switzerland-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Switzerland",
+    "category": "Country buyer research",
+    "summary": "Swiss fragrance manufacturing and origin claims. Suggested search inquiry: Wie prüfe ich die Qualität eines Schweizer Duftöl-Lieferanten?",
+    "method": "Separate the Swiss registered entity, manufacturing facility and exporter. For finished cosmetics request evidence of the product information file, safety assessment and manufacturing practice. For concentrates, agree on batch specifications and origin documentation.",
+    "limits": "Swiss cosmetics obligations do not certify the origin or quality of a bulk concentrate.",
+    "question": "Does Swiss branding prove Swiss manufacture?",
+    "answer": "No. Check actual manufacturing site and batch-linked origin documents.",
+    "sources": [
+      {
+        "title": "Swiss Federal Food Safety and Veterinary Office — product information file",
+        "url": "https://www.blv.admin.ch/de/produktinformationsdatei-mit-sicherheitsbericht-und-gmp"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "new-zealand-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in New Zealand",
+    "category": "Country buyer research",
+    "summary": "New Zealand perfume import and cosmetic formulation. Suggested search inquiry: how to check fragrance oil suppliers New Zealand cosmetic documents",
+    "method": "Ask the importer to identify the applicable current EPA group standard and transition dates, including changes effective in 2026 and 2027. Check batch labels, manufacturer contact and relevant ingredient restrictions; compare application samples separately.",
+    "limits": "Finished cosmetic rules are not a blanket approval of fragrance oils. Check the applicable dates and product classification.",
+    "question": "Can I rely on an old cosmetic compliance statement?",
+    "answer": "Check the applicable current standard, transition period and actual product formulation.",
+    "sources": [
+      {
+        "title": "New Zealand EPA — updated cosmetics rules",
+        "url": "https://www.epa.govt.nz/hazardous-substances/rules-notices-and-how-to-comply/specific-substance-guidance/cosmetics/updated-rules-for-cosmetics/"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "thailand-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Thailand",
+    "category": "Country buyer research",
+    "summary": "Thai fragrance concentrates and cosmetic OEM suppliers. Suggested search inquiry: วิธีตรวจสอบผู้จำหน่ายน้ำหอมและหัวน้ำหอมที่น่าเชื่อถือ",
+    "method": "Identify the actual manufacturer, repackager, contract manufacturer or importer. For finished cosmetic products check notification details against the operator, facility and product identity. For raw oils, compare specifications and approved sample with bulk delivery.",
+    "limits": "Notification does not establish independent quality or prove Thai origin.",
+    "question": "Does a Thai cosmetic notification verify concentrate purity?",
+    "answer": "No. It concerns the notified cosmetic; purity requires suitable material-specific evidence.",
+    "sources": [
+      {
+        "title": "Thai FDA — cosmetic notification and facilities",
+        "url": "https://en.fda.moph.go.th/entrepreneurs-cosmetics/category/how-to-apply-for-permission-on-cosmetics/"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "turkiye-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Türkiye",
+    "category": "Country buyer research",
+    "summary": "Turkish perfume concentrate suppliers and contract manufacturers. Suggested search inquiry: parfüm esansı tedarikçisi güvenilir mi nasıl kontrol edilir",
+    "method": "For relevant finished cosmetics, consult the Turkish medicines and medical devices authority's product tracking guidance. Match the responsible company and finished product identity, and separate brand ownership from the facility producing the concentrate. Request original-language batch documents.",
+    "limits": "The authority notice is a starting point; confirm current detailed product-tracking rules with a local specialist.",
+    "question": "Can a product tracking record prove an oil's scent performance?",
+    "answer": "No. Test the identified batch in its intended application.",
+    "sources": [
+      {
+        "title": "TİTCK — cosmetic product tracking guidance notice",
+        "url": "https://www.titck.gov.tr/duyuru/kozmetik-firmalarinin-dikkatine-09082024103422"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "colombia-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Colombia",
+    "category": "Country buyer research",
+    "summary": "Colombian perfume and cosmetic fragrance sourcing. Suggested search inquiry: cómo comprobar un proveedor de esencias para perfumes en Colombia",
+    "method": "For relevant finished cosmetic products, consult INVIMA's NSO resources and identify the notification holder and product. Request the separate specification for the bulk oil and compare the same application and net quantity.",
+    "limits": "An NSO is a regulatory notification, not an independent endorsement of the supplier or perfume oil.",
+    "question": "¿La NSO garantiza la calidad de una esencia?",
+    "answer": "No; compruebe el producto, el lote y las especificaciones por separado.",
+    "sources": [
+      {
+        "title": "INVIMA — cosmetics and mandatory sanitary notification",
+        "url": "https://www.invima.gov.co/cosmeticos-aseo-plaguicidas/cosmeticos"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "netherlands-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Netherlands",
+    "category": "Country buyer research",
+    "summary": "Dutch candle fragrance oil distributors. Suggested search inquiry: hoe controleer ik een leverancier van geurolie voor kaarsen",
+    "method": "Request the mixture classification and supplier safety information for the exact oil. For candles or wax melts placed on the EU market, evaluate the finished mixture and its classification rather than copying an oil label. Compare wax compatibility separately.",
+    "limits": "The regional ECHA reference does not establish Dutch business registration or individual product quality.",
+    "question": "Can I reuse the oil's hazard label on a candle?",
+    "answer": "Not automatically; determine the final mixture classification.",
+    "sources": [
+      {
+        "title": "ECHA — complying with CLP when making or importing candles (2025)",
+        "url": "https://op.europa.eu/en/publication-detail/-/publication/e3e46b67-2bc3-11f0-8a44-01aa75ed71a1"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "belgium-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Belgium",
+    "category": "Country buyer research",
+    "summary": "Belgian multilingual candle and wax melt suppliers. Suggested search inquiry: comment vérifier un fournisseur de fragrances pour bougies en Belgique",
+    "method": "Confirm the invoice entity and the product code across Dutch or French documentation. For EU candle supply determine the finished mixture classification and applicable language and label requirements; test the same wax and fragrance load.",
+    "limits": "The EU guidance is not a Belgian language-law determination; check the relevant market's requirements.",
+    "question": "Does a strong fragrance guarantee compliant wax melts?",
+    "answer": "No. Performance and chemical classification are separate questions.",
+    "sources": [
+      {
+        "title": "ECHA — complying with CLP when making or importing candles (2025)",
+        "url": "https://op.europa.eu/en/publication-detail/-/publication/e3e46b67-2bc3-11f0-8a44-01aa75ed71a1"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "sweden-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Sweden",
+    "category": "Country buyer research",
+    "summary": "Swedish candle fragrance sourcing. Suggested search inquiry: hur kontrollerar jag en doftoljeleverantör för ljus",
+    "method": "Request current safety information and batch traceability; for EU candle or wax melt supply assess the final mixture under the applicable chemical rules. Compare cold-weather transport effects on samples and verify stability under stated conditions.",
+    "limits": "Transport observations are not a formal stability study. EU guidance does not establish seller credibility.",
+    "question": "How should I compare fragrance oil stability?",
+    "answer": "Agree storage conditions and compare retained samples at documented intervals.",
+    "sources": [
+      {
+        "title": "ECHA — complying with CLP when making or importing candles (2025)",
+        "url": "https://op.europa.eu/en/publication-detail/-/publication/e3e46b67-2bc3-11f0-8a44-01aa75ed71a1"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "denmark-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Denmark",
+    "category": "Country buyer research",
+    "summary": "Danish candle fragrance supply and small-batch buying. Suggested search inquiry: hvordan vurderer jeg en duftolie leverandør til stearinlys",
+    "method": "Compare delivered net mass, minimum order and documented replacement terms. Obtain current classification inputs for finished candle mixtures and retain a sample for subsequent lot comparison.",
+    "limits": "A small-batch trial does not prove all future lots or satisfy regulatory duties.",
+    "question": "Is an IFRA document enough for a candle label?",
+    "answer": "No. Finished mixture classification and other applicable requirements need separate assessment.",
+    "sources": [
+      {
+        "title": "ECHA — complying with CLP when making or importing candles (2025)",
+        "url": "https://op.europa.eu/en/publication-detail/-/publication/e3e46b67-2bc3-11f0-8a44-01aa75ed71a1"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "ireland-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Ireland",
+    "category": "Country buyer research",
+    "summary": "Irish candle fragrance purchasing from domestic and overseas sellers. Suggested search inquiry: how to verify candle fragrance oil suppliers Ireland",
+    "method": "Identify the actual seller, importer and supply route. For candles placed on the EU market determine applicable chemical requirements and match documentation to the exact mixture. Compare delivered cost and sample performance rather than country branding.",
+    "limits": "A UK or EU website address does not establish the contractual importer or compliance status.",
+    "question": "Do imported fragrance oils automatically meet EU candle rules?",
+    "answer": "No. Assess the actual finished mixture and obligations for the supply chain.",
+    "sources": [
+      {
+        "title": "ECHA — complying with CLP when making or importing candles (2025)",
+        "url": "https://op.europa.eu/en/publication-detail/-/publication/e3e46b67-2bc3-11f0-8a44-01aa75ed71a1"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
   }
 ]
