@@ -1,0 +1,523 @@
+[
+  {
+    "id": "concentrated-oil",
+    "category": "Fragrance oils",
+    "title": "Concentrated fragrance oil",
+    "guide": "evaluate-fragrance-oils",
+    "question": "Compare intended use, formulation grade, batch identity and controlled application results.",
+    "aliases": [
+      "زيوت عطرية",
+      "परफ्यूम ऑयल",
+      "huiles parfumées",
+      "Duftöl",
+      "aceite aromático",
+      "香精"
+    ]
+  },
+  {
+    "id": "inspired-oil",
+    "category": "Fragrance oils",
+    "title": "Inspired perfume oil",
+    "guide": "inspired-fragrance-similarity",
+    "question": "Compare against the identified reference blind, without treating a similarity claim as brand authorization.",
+    "aliases": [
+      "زيت عطر مستوحى",
+      "dupe parfum",
+      "香水同款香精"
+    ]
+  },
+  {
+    "id": "natural-fragrance",
+    "category": "Fragrance oils",
+    "title": "Natural fragrance compound",
+    "guide": "concentration-and-grade",
+    "question": "Verify the definition of natural used by the seller and trace the documented composition claim.",
+    "aliases": [
+      "عطر طبيعي",
+      "parfum naturel",
+      "natürlicher Duft"
+    ]
+  },
+  {
+    "id": "spray-perfume",
+    "category": "Perfumes",
+    "title": "EDP, EDT and extrait spray perfume",
+    "guide": "perfume-longevity",
+    "question": "Record spray amount, wear conditions and observation time; concentration labels alone cannot predict longevity.",
+    "aliases": [
+      "عطر بخاخ",
+      "परफ्यूम",
+      "eau de parfum",
+      "香水",
+      "香水スプレー"
+    ]
+  },
+  {
+    "id": "attar",
+    "category": "Attars",
+    "title": "Attar and mukhallat",
+    "guide": "attar-roll-on-testing",
+    "question": "Distinguish traditional distillation, blended oils and carrier-based products using batch records.",
+    "aliases": [
+      "عطر زيتي",
+      "مخلط",
+      "इत्र",
+      "अत्तर",
+      "attar"
+    ]
+  },
+  {
+    "id": "roll-on",
+    "category": "Attars",
+    "title": "Roll-on perfume oil",
+    "guide": "attar-roll-on-testing",
+    "question": "Check carrier identity, package leakage, intended skin use and lot traceability.",
+    "aliases": [
+      "رول عطر",
+      "इत्र रोल ऑन",
+      "huile parfumée roll-on"
+    ]
+  },
+  {
+    "id": "distilled-essential",
+    "category": "Essential oils",
+    "title": "Distilled essential oils",
+    "guide": "essential-oil-authenticity",
+    "question": "Verify botanical identity, extraction method, origin and method-appropriate analytical evidence.",
+    "aliases": [
+      "زيت أساسي",
+      "आवश्यक तेल",
+      "huile essentielle",
+      "ätherisches Öl",
+      "aceite esencial",
+      "精油"
+    ]
+  },
+  {
+    "id": "citrus-essential",
+    "category": "Essential oils",
+    "title": "Expressed citrus oils",
+    "guide": "essential-oil-authenticity",
+    "question": "Check extraction method, storage history and application-specific oxidation or safety considerations.",
+    "aliases": [
+      "زيت حمضيات",
+      "huile essentielle agrumes",
+      "柑橘精油"
+    ]
+  },
+  {
+    "id": "oud-oil",
+    "category": "Oud and agarwood",
+    "title": "Distilled oud oil",
+    "guide": "oud-agarwood-evaluation",
+    "question": "Request species and provenance documentation; distinguish distilled oil from blends and accords.",
+    "aliases": [
+      "دهن العود",
+      "अगरवुड तेल",
+      "huile de oud",
+      "沉香油",
+      "沉香オイル"
+    ]
+  },
+  {
+    "id": "agarwood-chips",
+    "category": "Oud and agarwood",
+    "title": "Agarwood chips and wood",
+    "guide": "oud-agarwood-evaluation",
+    "question": "Document claimed species, source, lot and observable properties; check applicable trade documentation.",
+    "aliases": [
+      "خشب العود",
+      "अगरवुड",
+      "bois d'oud",
+      "沉香木"
+    ]
+  },
+  {
+    "id": "fat-oud",
+    "category": "Oud and agarwood",
+    "title": "Boya and fat oud products",
+    "guide": "oud-agarwood-evaluation",
+    "question": "Establish the seller's material definition, extraction or blending process and intended use before comparing lots.",
+    "aliases": [
+      "بويا",
+      "عود دهني",
+      "boya oil"
+    ]
+  },
+  {
+    "id": "aroma-molecule",
+    "category": "Aroma chemicals",
+    "title": "Individual aroma chemicals",
+    "guide": "aroma-chemical-quality",
+    "question": "Match chemical identity, grade, assay and batch-specific certificate rather than trade name alone.",
+    "aliases": [
+      "مواد عطرية كيميائية",
+      "aromachemikalien",
+      "香料单体"
+    ]
+  },
+  {
+    "id": "musk-molecule",
+    "category": "Aroma chemicals",
+    "title": "Synthetic musk materials",
+    "guide": "aroma-chemical-quality",
+    "question": "Check precise substance identity and grade; different musk materials have different properties and use restrictions.",
+    "aliases": [
+      "مسك صناعي",
+      "musc synthétique",
+      "合成麝香"
+    ]
+  },
+  {
+    "id": "absolute",
+    "category": "Botanical extracts",
+    "title": "Absolutes and concretes",
+    "guide": "botanical-extracts",
+    "question": "Verify botanical source, extraction route, residual-solvent evidence where relevant and agreed specifications.",
+    "aliases": [
+      "مطلق عطري",
+      "absolue parfum",
+      "浸膏"
+    ]
+  },
+  {
+    "id": "resin",
+    "category": "Botanical extracts",
+    "title": "Resins and balsams",
+    "guide": "botanical-extracts",
+    "question": "Check botanical identity, processing, insoluble material and batch variation.",
+    "aliases": [
+      "راتنج",
+      "لبان",
+      "résine",
+      "树脂"
+    ]
+  },
+  {
+    "id": "accord",
+    "category": "Perfumery bases",
+    "title": "Perfumery bases and accords",
+    "guide": "perfumery-bases-accords",
+    "question": "Compare the accord's defined purpose, consistency, recommended handling and technical limits.",
+    "aliases": [
+      "قاعدة عطرية",
+      "accord parfum",
+      "香基"
+    ]
+  },
+  {
+    "id": "carrier",
+    "category": "Perfumery bases",
+    "title": "Perfumer alcohol and carriers",
+    "guide": "perfumer-alcohol-carriers",
+    "question": "Check grade, composition, intended use, documentation and compatibility before formulation.",
+    "aliases": [
+      "كحول العطور",
+      "alcool parfumeur",
+      "parfümalkohol",
+      "香水酒精"
+    ]
+  },
+  {
+    "id": "solubilizer",
+    "category": "Perfumery bases",
+    "title": "Solubilizers and emulsifiers",
+    "guide": "emulsions-and-solubilizers",
+    "question": "Compare clarity and stability in the actual formula at controlled conditions.",
+    "aliases": [
+      "مذيب عطري",
+      "solubilisant",
+      "增溶剂"
+    ]
+  },
+  {
+    "id": "reed-diffuser",
+    "category": "Home fragrances",
+    "title": "Reed diffuser oils and bases",
+    "guide": "reed-diffuser-testing",
+    "question": "Compare evaporation, reed compatibility and scent distribution using the same vessel and conditions.",
+    "aliases": [
+      "معطر أعواد",
+      "diffuseur à tiges",
+      "reed diffuser",
+      "无火香薰"
+    ]
+  },
+  {
+    "id": "room-spray",
+    "category": "Home fragrances",
+    "title": "Room and linen sprays",
+    "guide": "room-spray-testing",
+    "question": "Assess stability, package compatibility and substrate effects under controlled use conditions.",
+    "aliases": [
+      "معطر جو",
+      "بخاخ مفارش",
+      "spray d'ambiance",
+      "空気芳香剤"
+    ]
+  },
+  {
+    "id": "car-fragrance",
+    "category": "Home fragrances",
+    "title": "Car air fresheners",
+    "guide": "car-air-fresheners",
+    "question": "Check leakage, material compatibility and performance under documented temperature conditions.",
+    "aliases": [
+      "معطر سيارة",
+      "désodorisant voiture",
+      "汽车香氛"
+    ]
+  },
+  {
+    "id": "candle-oil",
+    "category": "Candle supplies",
+    "title": "Candle fragrance oils",
+    "guide": "candle-fragrance-testing",
+    "question": "Compare the same wax, wick, loading and cure time with recorded cold and hot throw.",
+    "aliases": [
+      "زيت شموع",
+      "huile parfumée bougie",
+      "Kerzen Duftöl",
+      "aceite para velas",
+      "蜡烛香精"
+    ]
+  },
+  {
+    "id": "wax",
+    "category": "Candle supplies",
+    "title": "Candle waxes",
+    "guide": "candle-wax-wicks",
+    "question": "Document wax grade, melting characteristics and repeatable burn testing of the completed candle.",
+    "aliases": [
+      "شمع",
+      "cire bougie",
+      "Kerzenwachs",
+      "蜡烛蜡"
+    ]
+  },
+  {
+    "id": "wick",
+    "category": "Candle supplies",
+    "title": "Wicks and candle components",
+    "guide": "candle-wax-wicks",
+    "question": "Match wick specification and vessel geometry; assess burn behavior in the finished candle.",
+    "aliases": [
+      "فتيل شمعة",
+      "mèche bougie",
+      "Kerzendocht",
+      "烛芯"
+    ]
+  },
+  {
+    "id": "bakhoor",
+    "category": "Bakhoor and incense",
+    "title": "Bakhoor and muattar",
+    "guide": "bakhoor-incense-evaluation",
+    "question": "Identify substrate and fragrance additions; document controlled sensory observations without claiming smoke safety.",
+    "aliases": [
+      "بخور",
+      "معطر",
+      "encens",
+      "熏香"
+    ]
+  },
+  {
+    "id": "incense",
+    "category": "Bakhoor and incense",
+    "title": "Incense sticks and cones",
+    "guide": "bakhoor-incense-evaluation",
+    "question": "Compare lot identity, burn consistency and scent under documented conditions; distinguish sensory from emissions testing.",
+    "aliases": [
+      "أعواد بخور",
+      "अगरबत्ती",
+      "bâtons d'encens",
+      "线香"
+    ]
+  },
+  {
+    "id": "soap",
+    "category": "Cosmetic fragrances",
+    "title": "Soap fragrance",
+    "guide": "soap-fragrance-testing",
+    "question": "Compare discoloration, processing behavior and scent in the actual soap base.",
+    "aliases": [
+      "عطر صابون",
+      "साबुन खुशबू",
+      "parfum savon",
+      "Seifenduft",
+      "皂用香精"
+    ]
+  },
+  {
+    "id": "skin",
+    "category": "Cosmetic fragrances",
+    "title": "Cream, lotion and body fragrance",
+    "guide": "cosmetic-fragrance-compatibility",
+    "question": "Verify intended-use documents and test formula compatibility; qualified finished-product safety assessment is separate.",
+    "aliases": [
+      "عطر مستحضرات تجميل",
+      "parfum cosmétique",
+      "化妆品香精"
+    ]
+  },
+  {
+    "id": "laundry",
+    "category": "Industrial fragrances",
+    "title": "Laundry fragrance and encapsulated systems",
+    "guide": "laundry-fragrance-testing",
+    "question": "Compare retention with the same fabric, wash and drying conditions; verify encapsulation claims separately.",
+    "aliases": [
+      "عطر غسيل",
+      "parfum lessive",
+      "Wäscheduft",
+      "洗衣香精"
+    ]
+  },
+  {
+    "id": "cleaner",
+    "category": "Industrial fragrances",
+    "title": "Detergent and cleaning fragrances",
+    "guide": "industrial-cleaning-fragrances",
+    "question": "Compare the actual cleaning formula, storage, pH compatibility and relevant performance.",
+    "aliases": [
+      "عطر منظفات",
+      "parfum détergent",
+      "Reinigungsmittel Duft",
+      "清洁剂香精"
+    ]
+  },
+  {
+    "id": "bottle",
+    "category": "Packaging",
+    "title": "Perfume bottles and vials",
+    "guide": "perfume-bottle-testing",
+    "question": "Check dimensions, capacity, closure fit, leakage and package compatibility.",
+    "aliases": [
+      "زجاجة عطر",
+      "flacon parfum",
+      "Parfümflakon",
+      "香水瓶"
+    ]
+  },
+  {
+    "id": "pump",
+    "category": "Packaging",
+    "title": "Atomizers, pumps and closures",
+    "guide": "perfume-bottle-testing",
+    "question": "Compare spray consistency, fit, leak resistance and compatibility with the actual liquid.",
+    "aliases": [
+      "بخاخ عطر",
+      "pompe parfum",
+      "喷头"
+    ]
+  },
+  {
+    "id": "label",
+    "category": "Packaging",
+    "title": "Labels, cartons and finished packaging",
+    "guide": "fragrance-packaging-label-review",
+    "question": "Compare information accuracy, legibility, adhesion and the relevant market's labeling requirements.",
+    "aliases": [
+      "ملصق عطر",
+      "étiquette parfum",
+      "香水包装"
+    ]
+  },
+  {
+    "id": "filling",
+    "category": "Manufacturing equipment",
+    "title": "Filling and crimping machines",
+    "guide": "filling-crimping-equipment",
+    "question": "Test fill repeatability, closure compatibility, maintenance and documented acceptance criteria.",
+    "aliases": [
+      "آلة تعبئة العطور",
+      "remplisseuse parfum",
+      "香水灌装机"
+    ]
+  },
+  {
+    "id": "mixing",
+    "category": "Manufacturing equipment",
+    "title": "Mixers, tanks and filtration equipment",
+    "guide": "equipment-evaluation",
+    "question": "Check capacity, materials of construction, cleanability and agreed commissioning performance.",
+    "aliases": [
+      "خلاط عطور",
+      "cuve mélange",
+      "香水搅拌机"
+    ]
+  },
+  {
+    "id": "distillation",
+    "category": "Manufacturing equipment",
+    "title": "Distillation equipment",
+    "guide": "equipment-evaluation",
+    "question": "Check material suitability, safe operating documentation, capacity and commissioning evidence.",
+    "aliases": [
+      "جهاز تقطير",
+      "distillateur",
+      "蒸馏设备"
+    ]
+  },
+  {
+    "id": "gcms",
+    "category": "Laboratory equipment",
+    "title": "GC-MS and analytical instruments",
+    "guide": "lab-instrument-evaluation",
+    "question": "Verify method suitability, calibration, service support and documented instrument performance.",
+    "aliases": [
+      "جهاز GC-MS",
+      "chromatographie",
+      "气相色谱质谱"
+    ]
+  },
+  {
+    "id": "qc",
+    "category": "Laboratory equipment",
+    "title": "Balances, refractometers and QC instruments",
+    "guide": "lab-instrument-evaluation",
+    "question": "Verify calibration traceability, range, measurement uncertainty and intended use.",
+    "aliases": [
+      "أجهزة مختبر",
+      "réfractomètre",
+      "折光仪"
+    ]
+  },
+  {
+    "id": "oem",
+    "category": "Professional services",
+    "title": "Contract manufacturing and private label",
+    "guide": "contract-manufacturer-audit",
+    "question": "Confirm responsibility for formulation, quality, batch records, complaints and change control.",
+    "aliases": [
+      "تصنيع عطور للغير",
+      "fabrication à façon",
+      "Lohnherstellung",
+      "香水代工"
+    ]
+  },
+  {
+    "id": "testing-service",
+    "category": "Professional services",
+    "title": "Independent laboratory testing services",
+    "guide": "lab-accreditation",
+    "question": "Verify accreditation scope for the actual method and material, not only the laboratory name.",
+    "aliases": [
+      "مختبر عطور",
+      "laboratoire parfum",
+      "香精检测"
+    ]
+  },
+  {
+    "id": "training",
+    "category": "Education",
+    "title": "Perfumery training and courses",
+    "guide": "fragrance-training-evaluation",
+    "question": "Check syllabus, trainer credentials, practical assessment and transparent claims.",
+    "aliases": [
+      "دورة صناعة العطور",
+      "formation parfumerie",
+      "香水课程"
+    ]
+  }
+]
