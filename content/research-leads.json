@@ -3,57 +3,78 @@
     "name": "dsm-firmenich",
     "website": "https://www.dsm-firmenich.com",
     "source": "https://ifrafragrance.org/about-ifra/membership",
-    "scope": "IFRA regular member listing; investigate actual products and supply roles separately",
+    "scope": "Listed by IFRA as a regular member; manufacturing site, product quality and legal identity require separate verification.",
     "status": "research lead — not assessed",
-    "observed": "2026-12-14"
+    "observed": "2026-12-14",
+    "country": null,
+    "sourceType": "association listing",
+    "key": "dsm-firmenich"
   },
   {
     "name": "BASF",
     "website": "https://www.basf.com",
     "source": "https://ifrafragrance.org/about-ifra/membership",
-    "scope": "IFRA regular member listing; investigate actual products and supply roles separately",
+    "scope": "Listed by IFRA as a regular member; manufacturing site, product quality and legal identity require separate verification.",
     "status": "research lead — not assessed",
-    "observed": "2026-12-14"
+    "observed": "2026-12-14",
+    "country": null,
+    "sourceType": "association listing",
+    "key": "basf"
   },
   {
     "name": "Symrise",
     "website": "https://www.symrise.com",
     "source": "https://ifrafragrance.org/about-ifra/membership",
-    "scope": "IFRA regular member listing; investigate actual products and supply roles separately",
+    "scope": "Listed by IFRA as a regular member; manufacturing site, product quality and legal identity require separate verification.",
     "status": "research lead — not assessed",
-    "observed": "2026-12-14"
+    "observed": "2026-12-14",
+    "country": null,
+    "sourceType": "association listing",
+    "key": "symrise"
   },
   {
     "name": "Givaudan",
     "website": "https://www.givaudan.com",
     "source": "https://ifrafragrance.org/about-ifra/membership",
-    "scope": "IFRA regular member listing; investigate actual products and supply roles separately",
+    "scope": "Listed by IFRA as a regular member; manufacturing site, product quality and legal identity require separate verification.",
     "status": "research lead — not assessed",
-    "observed": "2026-12-14"
+    "observed": "2026-12-14",
+    "country": null,
+    "sourceType": "association listing",
+    "key": "givaudan"
   },
   {
     "name": "International Flavors & Fragrances",
     "website": "https://www.iff.com",
     "source": "https://ifrafragrance.org/about-ifra/membership",
-    "scope": "IFRA regular member listing; investigate actual products and supply roles separately",
+    "scope": "Listed by IFRA as a regular member; manufacturing site, product quality and legal identity require separate verification.",
     "status": "research lead — not assessed",
-    "observed": "2026-12-14"
+    "observed": "2026-12-14",
+    "country": null,
+    "sourceType": "association listing",
+    "key": "international-flavors-fragrances"
   },
   {
     "name": "Robertet SA",
     "website": "https://www.robertet.com",
     "source": "https://ifrafragrance.org/about-ifra/membership",
-    "scope": "IFRA regular member listing; investigate actual products and supply roles separately",
+    "scope": "Listed by IFRA as a regular member; manufacturing site, product quality and legal identity require separate verification.",
     "status": "research lead — not assessed",
-    "observed": "2026-12-14"
+    "observed": "2026-12-14",
+    "country": null,
+    "sourceType": "association listing",
+    "key": "robertet-sa"
   },
   {
     "name": "Takasago International Corporation",
     "website": "https://www.takasago.com",
     "source": "https://ifrafragrance.org/about-ifra/membership",
-    "scope": "IFRA regular member listing; investigate actual products and supply roles separately",
+    "scope": "Listed by IFRA as a regular member; manufacturing site, product quality and legal identity require separate verification.",
     "status": "research lead — not assessed",
-    "observed": "2026-12-14"
+    "observed": "2026-12-14",
+    "country": null,
+    "sourceType": "association listing",
+    "key": "takasago-international-corporation"
   },
   {
     "name": "CandleScience",
@@ -61,6 +82,141 @@
     "source": "https://www.candlescience.com/fragrance-oil/",
     "scope": "Supplier's fragrance oil catalogue for candle and soap applications; self-described offer",
     "status": "research lead — not assessed",
-    "observed": "2026-12-14"
+    "observed": "2026-12-14",
+    "country": null,
+    "sourceType": "supplier catalogue",
+    "key": "candlescience"
+  },
+  {
+    "name": "Best Value Chem Pvt Ltd",
+    "country": "IN",
+    "website": null,
+    "source": "https://ifrafragrance.org/about-ifra/membership",
+    "sourceType": "association listing",
+    "scope": "Listed by IFRA as a supporting member. Confirm current status, legal identity, manufacturing and product-specific evidence independently.",
+    "status": "research lead — not assessed",
+    "observed": "2026-12-14",
+    "key": "best-value-chem-pvt-ltd"
+  },
+  {
+    "name": "ETERNIS Fine Chemicals",
+    "country": "IN",
+    "website": null,
+    "source": "https://ifrafragrance.org/about-ifra/membership",
+    "sourceType": "association listing",
+    "scope": "Listed by IFRA as a supporting member. Confirm current status, legal identity, manufacturing and product-specific evidence independently.",
+    "status": "research lead — not assessed",
+    "observed": "2026-12-14",
+    "key": "eternis-fine-chemicals"
+  },
+  {
+    "name": "Fragomatrix Perfumes LLP",
+    "country": null,
+    "website": null,
+    "source": "https://ifrafragrance.org/about-ifra/membership",
+    "sourceType": "association listing",
+    "scope": "Listed by IFRA as a supporting member. Confirm current status, legal identity, manufacturing and product-specific evidence independently.",
+    "status": "research lead — not assessed",
+    "observed": "2026-12-14",
+    "key": "fragomatrix-perfumes-llp"
+  },
+  {
+    "name": "Imperial Fragrances & Flavours Pvt. Ltd",
+    "country": "IN",
+    "website": null,
+    "source": "https://ifrafragrance.org/about-ifra/membership",
+    "sourceType": "association listing",
+    "scope": "Listed by IFRA as a supporting member. Confirm current status, legal identity, manufacturing and product-specific evidence independently.",
+    "status": "research lead — not assessed",
+    "observed": "2026-12-14",
+    "key": "imperial-fragrances-flavours-pvt-ltd"
+  },
+  {
+    "name": "N Ranga Rao & Sons Pvt. Ltd.",
+    "country": "IN",
+    "website": null,
+    "source": "https://ifrafragrance.org/about-ifra/membership",
+    "sourceType": "association listing",
+    "scope": "Listed by IFRA as a supporting member. Confirm current status, legal identity, manufacturing and product-specific evidence independently.",
+    "status": "research lead — not assessed",
+    "observed": "2026-12-14",
+    "key": "n-ranga-rao-sons-pvt-ltd"
+  },
+  {
+    "name": "Norex Flavours Pvt Ltd",
+    "country": "IN",
+    "website": null,
+    "source": "https://ifrafragrance.org/about-ifra/membership",
+    "sourceType": "association listing",
+    "scope": "Listed by IFRA as a supporting member. Confirm current status, legal identity, manufacturing and product-specific evidence independently.",
+    "status": "research lead — not assessed",
+    "observed": "2026-12-14",
+    "key": "norex-flavours-pvt-ltd"
+  },
+  {
+    "name": "Oriental Aromatics Ltd.",
+    "country": "IN",
+    "website": null,
+    "source": "https://ifrafragrance.org/about-ifra/membership",
+    "sourceType": "association listing",
+    "scope": "Listed by IFRA as a supporting member. Confirm current status, legal identity, manufacturing and product-specific evidence independently.",
+    "status": "research lead — not assessed",
+    "observed": "2026-12-14",
+    "key": "oriental-aromatics-ltd"
+  },
+  {
+    "name": "Privi Speciality Chemicals Limited",
+    "country": "IN",
+    "website": null,
+    "source": "https://ifrafragrance.org/about-ifra/membership",
+    "sourceType": "association listing",
+    "scope": "Listed by IFRA as a supporting member. Confirm current status, legal identity, manufacturing and product-specific evidence independently.",
+    "status": "research lead — not assessed",
+    "observed": "2026-12-14",
+    "key": "privi-speciality-chemicals-limited"
+  },
+  {
+    "name": "S.H.Kelkar & Co. Pvt. Ltd. (Keva Group)",
+    "country": "IN",
+    "website": null,
+    "source": "https://ifrafragrance.org/about-ifra/membership",
+    "sourceType": "association listing",
+    "scope": "Listed by IFRA as a supporting member. Confirm current status, legal identity, manufacturing and product-specific evidence independently.",
+    "status": "research lead — not assessed",
+    "observed": "2026-12-14",
+    "key": "s-h-kelkar-co-pvt-ltd-keva-group"
+  },
+  {
+    "name": "Ultra International Limited",
+    "country": "IN",
+    "website": null,
+    "source": "https://ifrafragrance.org/about-ifra/membership",
+    "sourceType": "association listing",
+    "scope": "Listed by IFRA as a supporting member. Confirm current status, legal identity, manufacturing and product-specific evidence independently.",
+    "status": "research lead — not assessed",
+    "observed": "2026-12-14",
+    "key": "ultra-international-limited"
+  },
+  {
+    "name": "VIORYL S.A",
+    "country": "GR",
+    "website": null,
+    "source": "https://ifrafragrance.org/about-ifra/membership",
+    "sourceType": "association listing",
+    "scope": "Listed by IFRA as a supporting member. Confirm current status, legal identity, manufacturing and product-specific evidence independently.",
+    "status": "research lead — not assessed",
+    "observed": "2026-12-14",
+    "key": "vioryl-s-a"
+  },
+  {
+    "name": "Ajmal",
+    "country": "AE",
+    "website": null,
+    "source": "https://ifrafragrance.org/about-ifra/membership",
+    "sourceType": "association listing",
+    "scope": "Listed by IFRA as a supporting member. Confirm current status, legal identity, manufacturing and product-specific evidence independently.",
+    "status": "research lead — not assessed",
+    "observed": "2026-12-14",
+    "key": "ajmal"
   }
 ]
