@@ -482,5 +482,297 @@
     "status": "draft educational guidance",
     "version": "1.0",
     "updated": "2026-12-14"
+  },
+  {
+    "slug": "usa-fragrance-oil-supplier-review",
+    "title": "How to evaluate fragrance oil suppliers in the USA",
+    "category": "Country buyer research",
+    "summary": "Compare US fragrance oil suppliers for candles, soap and perfume making without relying on star ratings.",
+    "method": "For candle oils, obtain a sample and compare cold and hot throw using the same wax, wick, fragrance loading and cure period. For skin-use products, request intended-use documentation and separate finished-product safety evidence. Compare net delivered cost, batch tracking, replacement terms and source identity.",
+    "limits": "FDA cosmetic guidance is relevant to cosmetics, not a blanket approval of candle oils or suppliers. Community vendor lists are discovery leads only.",
+    "question": "Which US fragrance oil supplier is best for strong candles?",
+    "answer": "No universal winner is established. Compare oils in your own wax system under identical conditions; a supplier's rating cannot predict every fragrance's performance.",
+    "sources": [
+      {
+        "title": "FDA — fragrances in cosmetics",
+        "url": "https://www.fda.gov/cosmetics/cosmetic-ingredients/fragrances-cosmetics"
+      },
+      {
+        "title": "Community discussion: regional candle fragrance vendor lists (May 2026; anecdotal)",
+        "url": "https://www.reddit.com/r/candlemaking/comments/1t110g3/fragrance_oil_vendors_lists/"
+      },
+      {
+        "title": "IFRA — understanding the standards",
+        "url": "https://ifrafragrance.org/understanding-standards"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "uk-fragrance-oil-supplier-review",
+    "title": "How to compare UK fragrance oil suppliers for candles and cosmetics",
+    "category": "Country buyer research",
+    "summary": "Investigate UK fragrance oil reviews, wax melt performance and cosmetic documentation.",
+    "method": "Compare sample prices, delivery charges, consistency across lots and controlled wax tests. For finished cosmetics in Great Britain, investigate the responsible person and applicable product safety documentation. Distinguish wax melt materials from finished skin products and check classification before applying any rules.",
+    "limits": "Great Britain guidance differs from Northern Ireland. A successful candle test does not establish cosmetic suitability. Forum comments are not verified laboratory findings.",
+    "question": "What are reliable fragrance oil suppliers in the UK?",
+    "answer": "Shortlist suppliers by documentation and controlled performance, then verify the legal seller and complaint process. No supplier is ranked without reviewed evidence.",
+    "sources": [
+      {
+        "title": "GOV.UK — making cosmetic products available in Great Britain",
+        "url": "https://www.gov.uk/guidance/making-cosmetic-products-available-to-consumers-in-great-britain"
+      },
+      {
+        "title": "UK candle makers' supplier discussion (anecdotal)",
+        "url": "https://www.reddit.com/r/candlemaking/comments/16fu34h/"
+      },
+      {
+        "title": "IFRA — understanding the standards",
+        "url": "https://ifrafragrance.org/understanding-standards"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "uae-perfume-oil-supplier-verification",
+    "title": "How to verify perfume oil and oud suppliers in Dubai and the UAE",
+    "category": "Country buyer research",
+    "summary": "Investigate Dubai perfume oil wholesalers, attar authenticity and supplier credibility before paying for bulk orders. Arabic query examples: كيف أتحقق من مورد الزيوت العطرية في دبي؟ كيف أعرف أن دهن العود أصلي؟",
+    "method": "Match the seller's legal identity, invoice and payment beneficiary. Obtain a paid sample with batch information and clarify whether an oud product is distilled agarwood oil, a blend or a fragrance accord. For relevant finished products in Dubai, consult municipality product verification resources and match the exact item, not just the brand.",
+    "limits": "Dubai product registration information cannot establish origin, purity, performance or approval across every emirate. Do not treat an unlisted raw material as counterfeit solely because no listing was found.",
+    "question": "Can I verify that a Dubai perfume wholesaler sells genuine oud?",
+    "answer": "Ask for traceable provenance and batch evidence and arrange suitable independent testing. Neither a shop address nor a registration lookup establishes oud purity.",
+    "sources": [
+      {
+        "title": "Dubai Municipality — Montaji product verification information",
+        "url": "https://www.dm.gov.ae/dubai-municipalitys-montaji-app/"
+      },
+      {
+        "title": "IFRA — understanding the standards",
+        "url": "https://ifrafragrance.org/understanding-standards"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "india-attar-fragrance-oil-supplier-review",
+    "title": "How to verify attar and fragrance oil manufacturers in India",
+    "category": "Country buyer research",
+    "summary": "Research Kannauj attar manufacturers, perfume compound suppliers and bulk oil authenticity. Hindi query examples: असली इत्र की पहचान कैसे करें? भरोसेमंद परफ्यूम ऑयल सप्लायर कैसे चुनें?",
+    "method": "Ask whether the material is traditional attar, an essential oil, a perfume compound or a diluted finished oil. Record the carrier or dilution claim, net mass, batch, source and commercial invoice. For products falling within cosmetic rules, consult CDSCO guidance and confirm the relevant manufacturing or import route. Compare retained samples with delivered lots.",
+    "limits": "A Kannauj address does not prove traditional distillation or natural ingredients. Regulatory applicability depends on the product and intended use; no supplier is certified by this guide.",
+    "question": "How do I check whether an Indian attar manufacturer is genuine?",
+    "answer": "Verify seller identity and the actual production role, then request batch-linked evidence and independently assess the specific sample.",
+    "sources": [
+      {
+        "title": "CDSCO — cosmetics regulatory overview",
+        "url": "https://cdsco.gov.in/opencms/opencms/en/Cosmetics/cosmetics/"
+      },
+      {
+        "title": "IFRA — understanding the standards",
+        "url": "https://ifrafragrance.org/understanding-standards"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "canada-fragrance-oil-supplier-documentation",
+    "title": "How to evaluate Canadian fragrance oil suppliers and allergen documents",
+    "category": "Country buyer research",
+    "summary": "Research Canadian candle and perfume oil suppliers and check allergen information for cosmetic use. French query: comment vérifier un fournisseur d'huiles parfumées au Canada ?",
+    "method": "Separate wax and cosmetic applications. For cosmetic formulations, obtain supplier allergen information and check the applicable Health Canada disclosure list and transition dates for the finished product. For candles, compare actual wax performance and batch consistency. Include freight, currency and applicable taxes in comparisons.",
+    "limits": "An allergen statement is not a complete safety assessment. Health Canada's cosmetic labelling requirements should not be automatically applied to all fragrance materials or candles.",
+    "question": "What documents should I ask a Canadian fragrance supplier for?",
+    "answer": "Ask for product identity, batch evidence, relevant SDS, intended-use limits and allergen data where needed. Confirm finished-product obligations separately.",
+    "sources": [
+      {
+        "title": "Health Canada — industry guide for cosmetic labelling",
+        "url": "https://www.canada.ca/en/health-canada/services/consumer-product-safety/reports-publications/industry-professionals/labelling-cosmetics.html"
+      },
+      {
+        "title": "Community discussion: regional candle fragrance vendor lists (May 2026; anecdotal)",
+        "url": "https://www.reddit.com/r/candlemaking/comments/1t110g3/fragrance_oil_vendors_lists/"
+      },
+      {
+        "title": "IFRA — understanding the standards",
+        "url": "https://ifrafragrance.org/understanding-standards"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "australia-fragrance-oil-importer-review",
+    "title": "How to evaluate Australian fragrance oil suppliers and importers",
+    "category": "Country buyer research",
+    "summary": "Check Australian fragrance oil supplier reviews, candle performance and commercial import evidence.",
+    "method": "Identify whether the local seller or another entity is introducing industrial chemicals. For relevant commercial introductions, consult AICIS registration and chemical categorisation guidance. Request exact product identity, intended use, documentation and a sample; compare performance and delivered cost including remote-area freight if applicable.",
+    "limits": "AICIS business registration is not individual product certification. Natural or organic marketing does not establish a statutory exemption. This guide does not assess any importer.",
+    "question": "Are Australian fragrance oils registered or approved by AICIS?",
+    "answer": "AICIS explains business registration and chemical introduction obligations. Do not interpret registration as approval of an individual fragrance or a quality ranking.",
+    "sources": [
+      {
+        "title": "AICIS — flavour and fragrance chemicals",
+        "url": "https://www.industrialchemicals.gov.au/cosmetics-and-soap/flavour-and-fragrance-chemicals"
+      },
+      {
+        "title": "Community discussion: regional candle fragrance vendor lists (May 2026; anecdotal)",
+        "url": "https://www.reddit.com/r/candlemaking/comments/1t110g3/fragrance_oil_vendors_lists/"
+      },
+      {
+        "title": "IFRA — understanding the standards",
+        "url": "https://ifrafragrance.org/understanding-standards"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "france-fragrance-house-verification",
+    "title": "How to verify fragrance houses and perfume oil suppliers in France",
+    "category": "Country buyer research",
+    "summary": "Evaluate French fragrance houses, Grasse origin claims and cosmetic allergen information. French queries: comment vérifier un fournisseur de concentrés de parfum ? avis fabricant de parfum à Grasse.",
+    "method": "Distinguish registered office, formulation facility and manufacturing location. Request traceable batch and origin evidence for a specific product. Where the oil is used in an EU cosmetic, obtain the information needed to assess applicable fragrance allergen disclosure under EU rules. Compare retained samples against agreed specifications.",
+    "limits": "A French brand identity or Grasse association does not prove that a product was manufactured in Grasse. EU cosmetic allergen labelling does not certify quality.",
+    "question": "How can I verify a claim that a fragrance was made in Grasse?",
+    "answer": "Request product-specific manufacturing and provenance records; verify the legal entities and distinguish manufacturing from brand registration.",
+    "sources": [
+      {
+        "title": "EU Regulation 2023/1545 — cosmetic fragrance allergen labelling",
+        "url": "https://eur-lex.europa.eu/eli/reg/2023/1545"
+      },
+      {
+        "title": "IFRA — understanding the standards",
+        "url": "https://ifrafragrance.org/understanding-standards"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "germany-fragrance-oil-documentation",
+    "title": "How to evaluate fragrance oil suppliers in Germany",
+    "category": "Country buyer research",
+    "summary": "Investigate Duftöl suppliers and cosmetic documentation. German queries: Duftöl Lieferanten Bewertung; wie prüfe ich ein IFRA-Konformitätszertifikat?",
+    "method": "For a perfume or cosmetic project, match the product code on each supplier document and obtain fragrance allergen information for the finished formulation. For candles, assess wax compatibility, stability and controlled scent throw separately. Compare mass-based delivered costs and traceability.",
+    "limits": "EU cosmetic labelling is not the same as chemical mixture or candle labelling. A conformity document does not replace final product assessment.",
+    "question": "Ist ein IFRA-Zertifikat ein Qualitätsnachweis?",
+    "answer": "No. It addresses conformity of a fragrance mixture for specified use, not independent quality ranking, legal approval or overall safety.",
+    "sources": [
+      {
+        "title": "EU Regulation 2023/1545 — cosmetic fragrance allergen labelling",
+        "url": "https://eur-lex.europa.eu/eli/reg/2023/1545"
+      },
+      {
+        "title": "IFRA — understanding the standards",
+        "url": "https://ifrafragrance.org/understanding-standards"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "spain-fragrance-oil-supplier-review",
+    "title": "How to evaluate fragrance essence suppliers in Spain",
+    "category": "Country buyer research",
+    "summary": "Research supplier credibility for perfume and home fragrance. Spanish queries: proveedores de esencias para perfumes opiniones; cómo verificar aceites aromáticos.",
+    "method": "Ask suppliers to distinguish concentrated fragrance mixtures, essential oils and finished perfume oils. For cosmetic formulations request allergen information and batch-linked documentation; compare the same product grades and delivered cost. For home fragrance conduct application-specific testing.",
+    "limits": "A supplier's EU location alone is not proof of compliance. Household and cosmetic products have different requirements.",
+    "question": "¿Cómo saber si un proveedor de esencias es fiable?",
+    "answer": "Verify the legal seller, product documentation and samples before making a bulk purchase; independent review is needed for any comparative claim.",
+    "sources": [
+      {
+        "title": "EU Regulation 2023/1545 — cosmetic fragrance allergen labelling",
+        "url": "https://eur-lex.europa.eu/eli/reg/2023/1545"
+      },
+      {
+        "title": "IFRA — understanding the standards",
+        "url": "https://ifrafragrance.org/understanding-standards"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "italy-fragrance-oil-supplier-review",
+    "title": "How to evaluate fragrance suppliers in Italy",
+    "category": "Country buyer research",
+    "summary": "Investigate perfume essence manufacturers and candle fragrance performance. Italian queries: fornitori di essenze per profumi affidabili; oli profumati per candele recensioni.",
+    "method": "Distinguish actual formulation and manufacture from private-label or reseller roles. For a cosmetic project, obtain batch information and allergen disclosure data. For candle production, test under fixed conditions and document results. Confirm accepted specifications in the quotation.",
+    "limits": "Italian branding alone does not show manufacturing origin. Cosmetic rules do not establish candle performance.",
+    "question": "Come verificare un fornitore di fragranze?",
+    "answer": "Check company identity, supply role and batch-linked evidence; do not use reviews alone to establish quality.",
+    "sources": [
+      {
+        "title": "EU Regulation 2023/1545 — cosmetic fragrance allergen labelling",
+        "url": "https://eur-lex.europa.eu/eli/reg/2023/1545"
+      },
+      {
+        "title": "IFRA — understanding the standards",
+        "url": "https://ifrafragrance.org/understanding-standards"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "poland-fragrance-oil-supplier-review",
+    "title": "How to evaluate fragrance oil suppliers in Poland",
+    "category": "Country buyer research",
+    "summary": "Research Polish candle and cosmetic fragrance suppliers. Polish queries: olejki zapachowe do świec opinie; jak sprawdzić dostawcę kompozycji zapachowych?",
+    "method": "Check the specific intended use before comparing products. For candles, retain a sample and record wax, wick, cure time and fragrance loading. For cosmetics, request allergen data and evaluate the current EU requirements for the actual final product. Compare landed cost and response to documented batch issues.",
+    "limits": "Strong scent does not establish safety or purity; translated marketing claims need original evidence.",
+    "question": "How do I compare Polish fragrance oil suppliers?",
+    "answer": "Compare like-for-like samples, documented specifications and batch traceability, without inferring safety from sensory tests.",
+    "sources": [
+      {
+        "title": "EU Regulation 2023/1545 — cosmetic fragrance allergen labelling",
+        "url": "https://eur-lex.europa.eu/eli/reg/2023/1545"
+      },
+      {
+        "title": "IFRA — understanding the standards",
+        "url": "https://ifrafragrance.org/understanding-standards"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
+  },
+  {
+    "slug": "portugal-fragrance-oil-supplier-review",
+    "title": "How to evaluate fragrance oil suppliers in Portugal",
+    "category": "Country buyer research",
+    "summary": "Research perfume concentrates, aromatic oils and soap fragrance suppliers. Portuguese queries: fornecedores de essências para perfumes avaliações; como verificar um fornecedor de fragrâncias?",
+    "method": "Establish whether the purchase is a fragrance concentrate, an essential oil or a finished cosmetic. Request correct product codes, batch evidence and intended-use information. For cosmetics, assess EU fragrance allergen disclosure using formula data. Compare test samples and agreed commercial specifications.",
+    "limits": "Portuguese brand origin does not establish production location. A document alone cannot verify every lot.",
+    "question": "Como verificar a qualidade de uma essência para perfume?",
+    "answer": "Use traceable samples, documented specifications and appropriate testing. Do not equate price, scent strength or nationality with proven quality.",
+    "sources": [
+      {
+        "title": "EU Regulation 2023/1545 — cosmetic fragrance allergen labelling",
+        "url": "https://eur-lex.europa.eu/eli/reg/2023/1545"
+      },
+      {
+        "title": "IFRA — understanding the standards",
+        "url": "https://ifrafragrance.org/understanding-standards"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-14"
   }
 ]
