@@ -30,3 +30,26 @@ test('all country intent clusters resolve to existing educational guides',()=>{
  assert.equal(countries.length,195);
  assert.equal(intents.length,20);
 });
+
+test('product evaluation pathways cover every category and resolve to guide records',()=>{
+ const types=load('product-research-types');
+ const catalog=readFileSync(new URL('../lib/catalog.ts',import.meta.url),'utf8');
+ const categoryLiteral=catalog.match(/export const categories=(\[[^\]]+\])/)[1];
+ const categories=JSON.parse(categoryLiteral.replace(/'/g,'"'));
+ assert.equal(new Set(types.map(t=>t.id)).size,types.length);
+ assert.deepEqual([...new Set(types.map(t=>t.category))].sort(),categories.sort());
+ for(const t of types){
+  assert.ok(guides.some(g=>g.slug===t.guide),t.id);
+  assert.ok(t.title&&t.question&&t.aliases.length,t.id);
+  assert.equal(new Set(t.aliases).size,t.aliases.length);
+ }
+});
+test('localized buyer checklists resolve to existing languages and source guides',()=>{
+ const locales=load('locales'),checks=load('localized-buyer-checklists');
+ assert.deepEqual(checks.map(c=>c.locale).sort(),locales.map(l=>l.locale).sort());
+ for(const c of checks){
+  assert.ok(guides.some(g=>g.slug===c.sourceGuide),c.locale);
+  assert.equal(c.status,'translation draft');
+  assert.equal(c.checks.length,4);
+ }
+});
