@@ -21,3 +21,12 @@ test('country guide mapping resolves to unique sourced drafts or reviewed revisi
 test('every country buyer guide is mapped',()=>{
  assert.deepEqual(guides.filter(g=>g.category==='Country buyer research').map(g=>g.slug).sort(),Object.values(map).sort());
 });
+
+test('all country intent clusters resolve to existing educational guides',()=>{
+ const intents=load('research-intents');
+ assert.equal(new Set(intents.map(i=>i.id)).size,intents.length);
+ assert.equal(new Set(countries).size,countries.length);
+ for(const i of intents){assert.ok(guides.some(g=>g.slug===i.guide),i.id);assert.ok(i.question.includes('{country}'));}
+ assert.equal(countries.length,195);
+ assert.equal(intents.length,20);
+});
