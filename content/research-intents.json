@@ -1,0 +1,122 @@
+[
+  {
+    "id": "supplier-trust",
+    "title": "Supplier credibility",
+    "question": "How can I verify a fragrance oil supplier in {country}?",
+    "guide": "verify-fragrance-supplier"
+  },
+  {
+    "id": "manufacturer",
+    "title": "Manufacturers and resellers",
+    "question": "How can I verify the actual perfume manufacturer in {country}?",
+    "guide": "manufacturer-vs-reseller"
+  },
+  {
+    "id": "wholesale",
+    "title": "Wholesale buying",
+    "question": "What should I check before buying fragrance oils in bulk in {country}?",
+    "guide": "wholesale-buyer-checklist"
+  },
+  {
+    "id": "documents",
+    "title": "Technical documents",
+    "question": "How can I verify IFRA, SDS and COA documents from a supplier in {country}?",
+    "guide": "document-authentication"
+  },
+  {
+    "id": "lab-testing",
+    "title": "Independent testing",
+    "question": "How can I check fragrance laboratory accreditation in {country}?",
+    "guide": "lab-accreditation"
+  },
+  {
+    "id": "oud",
+    "title": "Oud and agarwood",
+    "question": "How can I investigate genuine oud oil claims in {country}?",
+    "guide": "oud-agarwood-evaluation"
+  },
+  {
+    "id": "essential-oils",
+    "title": "Essential oil authenticity",
+    "question": "How can I evaluate essential oil purity claims in {country}?",
+    "guide": "essential-oil-authenticity"
+  },
+  {
+    "id": "perfume-performance",
+    "title": "Perfume performance",
+    "question": "How can I compare long-lasting perfume claims in {country}?",
+    "guide": "perfume-longevity"
+  },
+  {
+    "id": "candles",
+    "title": "Candle fragrance",
+    "question": "How can I compare candle fragrance oil performance in {country}?",
+    "guide": "candle-fragrance-testing"
+  },
+  {
+    "id": "diffusers",
+    "title": "Diffusers",
+    "question": "How can I evaluate reed diffuser oils in {country}?",
+    "guide": "reed-diffuser-testing"
+  },
+  {
+    "id": "soap",
+    "title": "Soap and cosmetics",
+    "question": "How can I assess soap fragrance compatibility in {country}?",
+    "guide": "soap-fragrance-testing"
+  },
+  {
+    "id": "laundry",
+    "title": "Laundry fragrance",
+    "question": "How can I compare fragrance retention after washing in {country}?",
+    "guide": "laundry-fragrance-testing"
+  },
+  {
+    "id": "bakhoor",
+    "title": "Bakhoor and incense",
+    "question": "How can I assess bakhoor and incense quality claims in {country}?",
+    "guide": "bakhoor-incense-evaluation"
+  },
+  {
+    "id": "raw-materials",
+    "title": "Aroma chemicals",
+    "question": "How can I verify aroma chemical specifications in {country}?",
+    "guide": "aroma-chemical-quality"
+  },
+  {
+    "id": "packaging",
+    "title": "Bottles and packaging",
+    "question": "How can I compare perfume bottle and atomizer quality in {country}?",
+    "guide": "perfume-bottle-testing"
+  },
+  {
+    "id": "equipment",
+    "title": "Manufacturing equipment",
+    "question": "How can I evaluate perfume manufacturing equipment in {country}?",
+    "guide": "equipment-evaluation"
+  },
+  {
+    "id": "private-label",
+    "title": "Private label",
+    "question": "How can I audit a contract fragrance manufacturer in {country}?",
+    "guide": "contract-manufacturer-audit"
+  },
+  {
+    "id": "reviews",
+    "title": "Review integrity",
+    "question": "How can I recognize credible perfume product reviews in {country}?",
+    "guide": "genuine-review-checklist"
+  },
+  {
+    "id": "complaints",
+    "title": "Complaints and refunds",
+    "question": "How should I document a problem with a fragrance purchase in {country}?",
+    "guide": "documenting-product-problems"
+  },
+  {
+    "id": "shipping",
+    "title": "International buying",
+    "question": "What should I verify before importing fragrance oils into {country}?",
+    "guide": "international-fragrance-shipping"
+  }
+]
