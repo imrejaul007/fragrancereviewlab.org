@@ -41,6 +41,12 @@ export default async function Detail({ params, searchParams }: Props) {
   if (!r) notFound();
   const assessment =
     p.section === 'companies' ? await credibility(r.slug) : null;
+  const [report] = ['products', 'lab-reports'].includes(p.section)
+    ? await query(
+        "SELECT i.sku,i.provider,i.method,i.observations,i.limitations,i.funding,i.performed_on::text,s.batch,s.acquisition,s.acquired_on::text FROM investigation_reports i JOIN samples s ON s.id=i.sample_id JOIN records r ON r.id=i.record_id AND r.status='published' WHERE i.record_id=$1",
+        [r.id],
+      )
+    : [];
   const changes = await query(
     'SELECT operation,public_note,changed_at FROM record_changes WHERE record_id=$1 ORDER BY id DESC',
     [r.id],
@@ -127,6 +133,28 @@ export default async function Detail({ params, searchParams }: Props) {
       <article>
         <h2>Research findings</h2>
         <pre>{r.body}</pre>
+        {report && (
+          <section>
+            <h2>Sample and evaluation</h2>
+            <p>
+              {report.sku} · Batch {report.batch} ·{' '}
+              {report.acquisition.replaceAll('_', ' ')} on {report.acquired_on}
+            </p>
+            <p>
+              Evaluated by {report.provider} on {report.performed_on}
+            </p>
+            <dl>
+              <dt>Method and controls</dt>
+              <dd>{report.method}</dd>
+              <dt>Observations</dt>
+              <dd>{report.observations}</dd>
+              <dt>Limitations</dt>
+              <dd>{report.limitations}</dd>
+              <dt>Funding and selection</dt>
+              <dd>{report.funding}</dd>
+            </dl>
+          </section>
+        )}
         <h2>Affiliations and conflicts</h2>
         <p>{r.affiliation}</p>
         <h2>Evidence references</h2>

@@ -1,3 +1,4 @@
+import { ratingsReady } from './editorial';
 import { query } from './db';
 import { parseFeed, readFeed } from './review-feed.mjs';
 
@@ -33,7 +34,11 @@ export async function publicFeed(req: Request, embed = false) {
         status: 404,
         error: 'No published profile matches this selection.',
       } as const;
-    return { status: 200, data, input } as const;
+    return {
+      status: 200,
+      data: ratingsReady() ? data : { ...data, trustIndex: null },
+      input,
+    } as const;
   } catch {
     return {
       status: 503,

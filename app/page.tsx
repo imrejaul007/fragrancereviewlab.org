@@ -25,9 +25,10 @@ export default function Home() {
           each step and the evidence behind it.
         </p>
         <div className="inline">
-          <Link className="button" href="/methodology">
-            See how we review evidence
+          <Link className="button primary" href="/buyer-checklist">
+            Build a buyer checklist
           </Link>
+          <Link href="/methodology">See how we review evidence</Link>
           <Link href="/about">About the project</Link>
         </div>
       </section>
@@ -109,7 +110,7 @@ export default function Home() {
           <Link
             className="tag"
             key={c}
-            href={{ pathname: '/products', query: { category: c } }}
+            href={{ pathname: '/product-research', query: { category: c } }}
           >
             {c}
           </Link>
@@ -132,7 +133,7 @@ export default function Home() {
           </Link>
         ))}
       </div>
-      <h2>How we work</h2>
+      <h2>Our proposed review process</h2>
       <div className="grid">
         {[
           'Purchase and identify samples',

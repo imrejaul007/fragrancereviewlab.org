@@ -1,3 +1,5 @@
+import { disclosures } from '../../lib/disclosures.mjs';
+export const dynamic = 'force-dynamic';
 import { pageMeta } from '../../lib/metadata';
 export const metadata = pageMeta(
   '/governance',
@@ -5,6 +7,7 @@ export const metadata = pageMeta(
   'Review the current status of Fragrance Review Lab, its commercial connections, funding disclosures and proposed independent oversight.',
 );
 export default function Page() {
+  const info = disclosures();
   return (
     <>
       <h1>Governance and funding</h1>
@@ -18,6 +21,21 @@ export default function Page() {
           a complete ownership and funding register must be published before
           independent ratings are released.
         </p>
+        <h2>Public disclosures</h2>
+        <dl>
+          {[
+            ['Operator', info.operator],
+            ['Jurisdiction', info.jurisdiction],
+            ['Ownership and commercial interests', info.ownership],
+            ['Funding and contributions', info.funding],
+            ['Review panel and recusals', info.panel],
+          ].map(([k, v]) => (
+            <div key={k}>
+              <dt>{k}</dt>
+              <dd>{v || 'Pending confirmation'}</dd>
+            </div>
+          ))}
+        </dl>
         <h2>Proposed safeguards</h2>
         <p>
           Independent trustees, separate finances, public conflict register,

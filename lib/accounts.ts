@@ -1,7 +1,5 @@
-export const contact = () =>
-  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(process.env.CONTACT_EMAIL ?? '')
-    ? process.env.CONTACT_EMAIL
-    : null;
+import { disclosures } from './disclosures.mjs';
+export const contact = () => disclosures().contact;
 export const mailReady = () =>
   !!(
     contact() &&
@@ -10,9 +8,9 @@ export const mailReady = () =>
   );
 export const registrationOpen = () =>
   process.env.REGISTRATION_ENABLED === 'true' &&
-  process.env.PRIVACY_APPROVED === 'true' &&
+  disclosures().privacy &&
   mailReady();
 export const communityOpen = () =>
   process.env.COMMUNITY_ENABLED === 'true' &&
-  process.env.PRIVACY_APPROVED === 'true' &&
+  disclosures().privacy &&
   mailReady();

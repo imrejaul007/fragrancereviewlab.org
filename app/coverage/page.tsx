@@ -36,6 +36,7 @@ export default function Page() {
         <button>Find questions and records</button>
         <div className="inline">
           {[
+            ['buyer-checklist', 'Printable checklist'],
             ['companies', 'Companies'],
             ['products', 'Products'],
             ['research', 'Published research'],

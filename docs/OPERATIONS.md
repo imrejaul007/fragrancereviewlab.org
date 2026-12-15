@@ -37,3 +37,23 @@ Deploy the db directory with the application and start it from the repository ro
 The validation workflow creates a synthetic catalog, dumps the isolated service, restores into a fresh database, compares table contents and sequence values and reruns migrations. This exercise covers the disposable service only. Keep encrypted production backups off the host, monitor job completion and periodically restore a real backup on an isolated system with mail and outbound integrations disabled. Record the date, restore duration, last recovered transaction and operator sign-off. Never point the regression or restore drill at production.
 
 Use /admin/decisions to look up published entries. Correct the title, summary and body together. A stale form requires a fresh review. A withdrawal removes the record and prior corrections from public display. Its public notice, kind and numeric record ID remain in /corrections and /api/v1/changes. Do not put protected details in a reason. External consumers should reconcile their stored IDs against the current feed as well as reading changes.
+
+
+## Portal release and research records
+
+Apply migrations 009 and 010 before enabling this release. The health check now requires the report, guide, assessment and review columns. Roll back application code first if necessary. Do not drop collected reports. Test on an isolated database with the normal CI suite. The regression script expects an empty database and writes synthetic fixtures.
+
+The current checklist uses catalogue names as stable keys. Update content/buyer-topics.json and its tests whenever the product catalogue changes. Check the group questions and related guide manually. All 195 markets can use general purchasing questions. Only markets in country-guide-map.json receive local references. A matched topic or checklist is not a completed test.
+
+### Operator and staff setup
+
+Supply the verified public operator, jurisdiction, monitored contact, retention notice, ownership, funding and review panel through the matching settings in .env.example. These are public strings. Never enter passwords, private names without consent or private evidence. An approval flag alone no longer opens registration, community intake or record release. Missing governance disclosures or RATINGS_ENABLED=false also hide existing Trust Index results on the website, assessment API, AI tools and widgets. This does not delete scores. The public display pause remains separate. Do not use dummy disclosures to bootstrap staff. Have the operator provision the initial staff privately.
+
+Visit /admin/readiness with a staff session to review the switches, counts, language decisions and market backlog. Check verified delivery and recovery with the actual mail adapter and independent staff before opening accounts. Confirm the contact page on the deployed origin. A missing contact address disables email links. No contact messages are stored on that page.
+
+### Research workflow
+
+1. Start with a reviewed, published company. For a product draft give its parent company, public evidence and disclosures. In Research operations register a sample with its batch and an opaque case code referencing the private proof. Keep evidence documents in controlled storage outside the site.
+2. Append custody events. The author attaches one report to the draft, identifying the public SKU, evaluation provider, date, method, observations, limitations and funding. Review all public fields for confidentiality. A laboratory report uses a product already published under the same company. A sample acquired without a private reference must have its provenance resolved before use.
+3. A separate reviewer checks custody, original evidence, conflicts, sample identity and public redactions. The report is mandatory for new product and laboratory releases. The author, custodian and anyone recorded as handling the sample cannot approve it. Rejected drafts require a new submission and slug. Older records are not automatically reclassified.
+4. To replace a structured report, withdraw the original, document the reason, then create a fresh case and review. A body correction alone does not change the attached report. Inspect any dependent records. Confirm removal from the website, feeds, partner displays and summaries.

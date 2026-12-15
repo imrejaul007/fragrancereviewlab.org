@@ -3,6 +3,12 @@ import { section } from '../../../lib/catalog';
 import { query } from '../../../lib/db';
 const sections = new Set([
   'home',
+  'about',
+  'services',
+  'buyer-checklist',
+  'contact',
+  'accessibility',
+  'terms',
   'coverage',
   'compare',
   'sources',

@@ -265,3 +265,77 @@ code {
     min-width: 130px;
   }
 }
+.hero .primary {
+  background: #efdfb3;
+  color: #123b42;
+}
+.hero h1 {
+  max-width: 23ch;
+}
+.intro {
+  font-size: 1.3rem;
+  max-width: 60ch;
+}
+dt {
+  font-weight: bold;
+  margin-top: 1em;
+}
+dd {
+  margin: 0.25rem 0;
+}
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid #bdd1ca;
+  border-radius: 10px;
+}
+legend {
+  padding: 0 0.4rem;
+  font-weight: bold;
+}
+.worksheet {
+  max-width: 780px;
+  margin-bottom: 2rem;
+}
+.worksheet label {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid #cadad5;
+  align-items: flex-start;
+  font-weight: 500;
+}
+.worksheet input {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+@media print {
+  body:has(.worksheet) :is(header, footer, .skip, .choices, button) {
+    display: none;
+  }
+  body:has(.worksheet) main {
+    padding: 0;
+    color: black;
+    font-size: 10pt;
+  }
+  .worksheet label {
+    padding: 6pt 0;
+    break-inside: avoid;
+  }
+  body:has(.worksheet) h1 {
+    font-size: 21pt;
+  }
+  body:has(.worksheet) h2 {
+    font-size: 14pt;
+    break-after: avoid;
+  }
+}
+.topic {
+  padding: 0.4em 0;
+  color: #125c57;
+  background: none;
+  text-decoration: underline;
+  text-align: left;
+}

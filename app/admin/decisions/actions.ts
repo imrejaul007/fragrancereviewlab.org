@@ -1,4 +1,5 @@
 'use server';
+import { disclosures } from '../../../lib/disclosures.mjs';
 import { redirect } from 'next/navigation';
 import { originOK, user } from '../../../lib/auth';
 import { transaction } from '../../../lib/db';
@@ -25,8 +26,7 @@ export async function change(f: FormData) {
     throw Error('Incomplete review');
   if (
     op === 'correct' &&
-    (process.env.PUBLICATION_ENABLED !== 'true' ||
-      process.env.GOVERNANCE_APPROVED !== 'true')
+    (!disclosures().governance || process.env.PUBLICATION_ENABLED !== 'true')
   )
     throw Error('Publication disabled');
   await transaction((c) =>

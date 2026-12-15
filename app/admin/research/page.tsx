@@ -3,7 +3,13 @@ import { redirect } from 'next/navigation';
 import { user } from '../../../lib/auth';
 import { query } from '../../../lib/db';
 import { weights } from '../../../lib/scoring.mjs';
-import { addSample, addCustody, proposeScore, reviewScore } from './actions';
+import {
+  addInvestigation,
+  addSample,
+  addCustody,
+  proposeScore,
+  reviewScore,
+} from './actions';
 export const dynamic = 'force-dynamic';
 export const metadata = {
   title: 'Research operations',
@@ -18,6 +24,14 @@ export default async function Page({
   if (!me || me.role === 'consumer') redirect('/account');
   const p = await searchParams;
   const path = '/admin/research';
+  const { items: drafts, nav: reportNav } = await queue(
+    path,
+    p,
+    'reports',
+    'reports',
+    "SELECT id,title,kind FROM records WHERE author_id=$1 AND status='draft' AND kind IN ('test','product') AND NOT EXISTS(SELECT 1 FROM investigation_reports i WHERE i.record_id=records.id) ORDER BY id DESC",
+    [me.id],
+  );
   const { items: samples, nav: sampleNav } = await queue(
     path,
     p,
@@ -86,7 +100,17 @@ export default async function Page({
             </label>
             <label>
               Batch
-              <input name="batch" />
+              <input name="batch" required maxLength={120} />
+            </label>
+            <label>
+              Private proof reference (opaque case code only, no personal data
+              or links)
+              <input
+                name="proof"
+                required
+                pattern="[A-Za-z0-9_\-]{6,64}"
+                maxLength={64}
+              />
             </label>
             <label>
               Acquisition
@@ -126,6 +150,93 @@ export default async function Page({
               <textarea name="event" required minLength={10} />
             </label>
             <button>Record event</button>
+          </form>
+          <h2 id="reports">Attach a sample report to a draft</h2>
+          <p>
+            For a product, use its own sample. For a laboratory report, use a
+            published product from the same company and set the company as the
+            report’s parent. Use a new draft if the original is rejected.
+          </p>
+          {reportNav}
+          <form action={addInvestigation}>
+            <label>
+              Your draft
+              <select name="record" required>
+                <option value="">Choose a draft</option>
+                {drafts.map((r) => (
+                  <option value={r.id} key={r.id}>
+                    {r.kind} · {r.title} (#{r.id})
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Sample
+              <select name="sample" required>
+                <option value="">Choose a sample</option>
+                {samples.map((s) => (
+                  <option value={s.id} key={s.id}>
+                    {s.sample_code} · {s.title} · {s.batch}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Public product code
+              <input name="sku" required maxLength={120} />
+            </label>
+            <label>
+              Testing provider or panel
+              <input name="provider" required minLength={2} maxLength={160} />
+            </label>
+            <label>
+              Evaluation date
+              <input type="date" name="date" required />
+            </label>
+            <label>
+              Method, controls and conditions
+              <textarea
+                name="method"
+                required
+                minLength={30}
+                maxLength={2000}
+              />
+            </label>
+            <label>
+              Observed results and measurements
+              <textarea
+                name="observations"
+                required
+                minLength={30}
+                maxLength={3000}
+              />
+            </label>
+            <label>
+              Limits and uncertainty
+              <textarea
+                name="limitations"
+                required
+                minLength={20}
+                maxLength={1500}
+              />
+            </label>
+            <label>
+              Funding and sample selection
+              <textarea
+                name="funding"
+                required
+                minLength={10}
+                maxLength={500}
+              />
+            </label>
+            <label>
+              <span>
+                <input type="checkbox" name="redacted" required /> I checked the
+                report and batch for confidential information. These fields may
+                be made public.
+              </span>
+            </label>
+            <button>Attach for review</button>
           </form>
           <h2 id="companies">Propose company credibility assessment</h2>
           {companyNav}

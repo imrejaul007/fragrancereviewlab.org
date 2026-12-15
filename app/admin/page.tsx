@@ -21,7 +21,7 @@ export default async function Admin({
     p,
     'drafts',
     'drafts',
-    "SELECT id,title,summary,body,affiliation,evidence,author_id,kind,slug,parent_id, (SELECT c.title || ' /companies/' || c.slug FROM records c WHERE c.id=records.parent_id AND c.kind='company' AND c.status='published') AS parent_company FROM records WHERE status='draft' ORDER BY created_at DESC,id DESC",
+    "SELECT id,title,summary,body,affiliation,evidence,author_id,kind,slug,parent_id, (SELECT to_jsonb(i)||jsonb_build_object('batch',s.batch,'proof',s.private_reference,'acquisition',s.acquisition,'sample_code',s.sample_code,'acquired',s.acquired_on,'product',p.title) FROM investigation_reports i JOIN samples s ON s.id=i.sample_id JOIN records p ON p.id=s.product_id WHERE i.record_id=records.id) AS sample_report, (SELECT c.title || ' /companies/' || c.slug FROM records c WHERE c.id=records.parent_id AND c.kind='company' AND c.status='published') AS parent_company FROM records WHERE status='draft' ORDER BY created_at DESC,id DESC",
   );
   const { items: pending, nav: pendingNav } =
     me.role === 'reviewer'
@@ -36,6 +36,9 @@ export default async function Admin({
   return (
     <>
       <h1>Editorial workspace</h1>
+      <p>
+        <a href="/admin/readiness">Launch readiness</a>
+      </p>
       <a href="/admin/metrics">Aggregate measurements</a> ·{' '}
       {me.role === 'reviewer' && (
         <a href="/admin/decisions">Corrections, withdrawals and verification</a>
@@ -102,7 +105,8 @@ export default async function Admin({
               />
             </label>
             For a product, enter the company slug instead of the numeric parent
-            ID. Check the association before approval.
+            ID. For a lab report, enter the numeric company ID. Both report
+            types require a sample in Research operations.
           </p>
           <label>
             Research findings
@@ -135,6 +139,15 @@ export default async function Admin({
               {r.parent_company ?? 'No published company. Embeds unavailable.'}
             </p>
           )}
+          {['product', 'test'].includes(r.kind) &&
+            (r.sample_report ? (
+              <details>
+                <summary>Sample, private proof reference and report</summary>
+                <pre>{JSON.stringify(r.sample_report, null, 2)}</pre>
+              </details>
+            ) : (
+              <p>Attach a report in Research operations before release.</p>
+            ))}
           <p>{r.summary}</p>
           <pre>{r.body}</pre>
           <p>{r.affiliation}</p>
@@ -143,6 +156,15 @@ export default async function Admin({
             <form action={moderate}>
               <input type="hidden" name="id" value={r.id} />
               <input type="hidden" name="type" value="record" />
+              {r.sample_report && (
+                <label>
+                  <span>
+                    <input type="checkbox" name="reportChecked" /> I checked the
+                    sample, acquisition evidence, custody, provider, results and
+                    public redactions.
+                  </span>
+                </label>
+              )}
               <label>
                 Public reviewer credit
                 <input name="reviewerCredit" />

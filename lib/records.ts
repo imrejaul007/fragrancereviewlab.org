@@ -1,3 +1,4 @@
+import { ratingsReady } from './editorial';
 import { sections } from './catalog';
 import { query } from './db';
 import { absolute, visible } from './site.mjs';
@@ -59,9 +60,9 @@ export async function credibility(slug: string) {
   if (!visible()) throw Error('Display paused');
   const [r] = await query(
     `SELECT r.slug,r.title,a.score,a.coverage,a.result_status,a.criteria,a.published_at FROM records r
- LEFT JOIN assessments a ON a.company_id=r.id AND a.status='published'
+ LEFT JOIN assessments a ON a.company_id=r.id AND a.status='published' AND $2::boolean AND a.result_status='rated' AND a.coverage>=80 AND NOT a.conflicts AND NOT a.safety_concern
  WHERE r.kind='company' AND r.status='published' AND r.slug=$1`,
-    [slug],
+    [slug, ratingsReady()],
   );
   if (!r) return null;
   const ids = Object.values(r.criteria ?? {}).map((c: any) => c.evidenceId);

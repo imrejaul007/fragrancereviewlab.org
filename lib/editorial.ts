@@ -1,7 +1,7 @@
+import { disclosures } from './disclosures.mjs';
 import type { PoolClient } from 'pg';
 export const ratingsReady = () =>
-  process.env.RATINGS_ENABLED === 'true' &&
-  process.env.GOVERNANCE_APPROVED === 'true';
+  process.env.RATINGS_ENABLED === 'true' && disclosures().governance;
 export async function eligible(
   c: PoolClient,
   reviewer: string,

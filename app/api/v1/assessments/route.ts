@@ -7,7 +7,7 @@ export async function GET(req: Request) {
   try {
     const r = await credibility(slug);
     return r
-      ? Response.json(r)
+      ? Response.json(r, { headers: { 'Cache-Control': 'no-store' } })
       : Response.json({ error: 'Not found' }, { status: 404 });
   } catch {
     return unavailable();

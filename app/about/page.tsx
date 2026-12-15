@@ -68,6 +68,17 @@ export default function About() {
           <Link href="/governance">governance disclosures</Link> before relying
           on any finding.
         </p>
+        <h2>Who makes the decisions?</h2>
+        <p>
+          Editors document the case. A separate reviewer must check the evidence
+          and disclose any conflict. Affiliated businesses and competitors
+          require independent decisions.
+        </p>
+        <p>
+          <Link href="/services">Research services</Link> ·{' '}
+          <Link href="/buyer-checklist">Build a buyer checklist</Link> ·{' '}
+          <Link href="/contact">Contact and appeal options</Link>
+        </p>
         <h2 id="contact">How can I flag an error?</h2>
         <p>
           Identify the page, quote the sentence in question and provide a public

@@ -1,7 +1,7 @@
 import { changes, validCursor } from '../../lib/changes';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { section } from '../../lib/catalog';
+import { categories, section } from '../../lib/catalog';
 import { search } from '../../lib/records';
 import { positivePage } from '../../lib/terms.mjs';
 import { cache } from 'react';
@@ -160,7 +160,12 @@ export default async function Directory(props: Props) {
           defaultValue={country}
           placeholder="Country code"
         />
-        {category && <input type="hidden" name="category" value={category} />}
+        <select name="category" aria-label="Category" defaultValue={category}>
+          <option value="">All categories</option>
+          {categories.map((c) => (
+            <option key={c}>{c}</option>
+          ))}
+        </select>
         <button>Search</button>
         <Link href={'/' + key}>Reset</Link>
       </form>

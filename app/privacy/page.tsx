@@ -1,3 +1,4 @@
+import { disclosures } from '../../lib/disclosures.mjs';
 import { contact } from '../../lib/accounts';
 export const dynamic = 'force-dynamic';
 export const metadata = {
@@ -6,13 +7,27 @@ export const metadata = {
   alternates: { canonical: '/privacy' },
 };
 export default function Page() {
+  const info = disclosures();
   return (
     <>
       <h1>Account privacy and deletion</h1>
       <p>
-        This prelaunch notice requires controller, jurisdiction and retention
-        review. Public registration and community submissions are disabled by
-        default.
+        {info.privacy
+          ? 'Account and community privacy notice'
+          : 'Prelaunch notice. Public registration and submissions require a reviewed privacy process.'}
+      </p>
+      <h2>Controller and retention</h2>
+      <p>
+        {info.operator || 'Operator pending confirmation'} ·{' '}
+        {info.jurisdiction || 'Jurisdiction pending confirmation'}
+      </p>
+      <p>
+        {info.retention ||
+          'Retention periods and backup deletion procedures are pending confirmation.'}
+      </p>
+      <p>
+        Signed-in sessions use an HTTP-only cookie with a seven-day lifetime.
+        Sign out to end your current session.
       </p>
       <h2>Optional analytics</h2>
       <p>

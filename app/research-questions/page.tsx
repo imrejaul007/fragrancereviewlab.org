@@ -69,7 +69,7 @@ export default async function Page({
           <strong>{name}</strong> ·{' '}
           {countryGuides[country] ? (
             <Link href={'/guides/' + countryGuides[country]}>
-              Country-specific draft checklist
+              Country checklist and review status
             </Link>
           ) : (
             <>
@@ -79,6 +79,9 @@ export default async function Page({
           )}
           <form action="/companies" className="inline">
             <input type="hidden" name="country" value={country} />
+            <button formAction="/buyer-checklist">
+              Build a buyer checklist
+            </button>
             <button>Companies</button>
             <button formAction="/products">Products</button>
             <button formAction="/research">Published research</button>

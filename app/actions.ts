@@ -1,4 +1,6 @@
 'use server';
+import { disclosures } from '../lib/disclosures.mjs';
+import { verifyReport } from '../lib/investigations';
 import { redirect } from 'next/navigation';
 import { query, transaction } from '../lib/db';
 import {
@@ -144,6 +146,8 @@ export async function draft(f: FormData) {
       ).length)
   )
     go('/admin', 'Parent must be a published company.');
+  if (['test', 'product'].includes(kind) && !parent)
+    go('/admin', 'A published parent company is required.');
   let evidence: any;
   try {
     evidence = JSON.parse(str(f, 'evidence', 20000));
@@ -218,7 +222,7 @@ export async function moderate(f: FormData) {
     go('/admin', 'Publication disabled pending governance launch gates.');
   await transaction(async (c) => {
     if (decision === 'publish') {
-      if (process.env.GOVERNANCE_APPROVED !== 'true')
+      if (!disclosures().governance)
         throw Error('Governance approval required');
       const result = await c.query(
         type === 'record'
@@ -242,6 +246,11 @@ export async function moderate(f: FormData) {
         (!str(f, 'reviewerCredit', 120) || f.get('independent') !== 'on')
       )
         throw Error('Independent credit required');
+      if (type === 'record' && ['test', 'product'].includes(target.kind)) {
+        if (f.get('reportChecked') !== 'on')
+          throw Error('Sample report check required');
+        await verifyReport(c, id, me.id);
+      }
       if (type === 'submission' && target.kind === 'response') {
         const ref = str(f, 'representative', 64);
         if (!/^[-A-Za-z0-9_]{6,64}$/.test(ref))

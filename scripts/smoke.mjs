@@ -13,8 +13,8 @@ for (let i = 0; i < 30; i++) {
 }
 assert.ok(ready, 'Server failed health readiness');
 const checks = [
-  ['/about','How can I flag an error'],
-  ['/','How to check a fragrance supplier'],
+  ['/about', 'How can I flag an error'],
+  ['/', 'How to check a fragrance supplier'],
   ['/companies', 'No published records'],
   ['/api/v1/records', '"records":[]'],
   ['/sitemap.xml', 'methodology'],
@@ -93,3 +93,27 @@ assert.ok(
   widget.headers.get('content-security-policy').includes("default-src 'none'"),
 );
 console.log('Business integration checks passed');
+for (const [path, text] of [
+  ['/about', 'Who makes the decisions?'],
+  ['/accessibility', 'Keyboard navigation'],
+  ['/services', 'Research services and tools'],
+  ['/terms', 'Use of research'],
+  ['/contact', 'Contact, replies and corrections'],
+  [
+    '/buyer-checklist?type=Hindi%20oud%20oil&country=IN',
+    '/guides/oud-agarwood-evaluation',
+  ],
+  ['/buyer-checklist?country=IN', 'References listed for'],
+  ['/buyer-checklist?country=BT', 'General guidance only'],
+  ['/buyer-checklist?country=ZZ&type=missing', 'unknown selection'],
+  ['/product-types?q=oudh', 'Hindi oud oil'],
+]) {
+  const r = await fetch(base + path);
+  const html = await r.text();
+  assert.equal(r.status, 200, path);
+  assert.ok(html.includes(text), path + ' missing ' + text);
+  if (path.includes('?')) assert.match(html, /name="robots"[^>]*noindex/);
+}
+const staff = await fetch(base + '/admin/readiness', { redirect: 'manual' });
+assert.ok([303, 307, 308].includes(staff.status));
+console.log('Portal, buyer checklist and private readiness checks passed');

@@ -1,4 +1,13 @@
 'use server';
+import { attachReport } from '../../../lib/investigations';
+function validDate(date: string) {
+  const d = new Date(date + 'T00:00:00Z');
+  return (
+    Number.isFinite(d.valueOf()) &&
+    d.toISOString().slice(0, 10) === date &&
+    d.valueOf() <= Date.now()
+  );
+}
 import { redirect } from 'next/navigation';
 import { user, originOK } from '../../../lib/auth';
 import { query, transaction } from '../../../lib/db';
@@ -27,6 +36,7 @@ export async function addSample(f: FormData) {
   const product = id(f, 'product'),
     code = val(f, 'code', 80),
     batch = val(f, 'batch', 120),
+    proof = val(f, 'proof', 64),
     acq = val(f, 'acquisition', 30),
     date = val(f, 'date', 10);
   if (
@@ -35,13 +45,15 @@ export async function addSample(f: FormData) {
       acq,
     ) ||
     !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
-    date > new Date().toISOString().slice(0, 10)
+    !validDate(date) ||
+    !batch ||
+    !/^[A-Za-z0-9_-]{6,64}$/.test(proof)
   )
     done('Invalid sample details.');
   await transaction(async (c) => {
     const r = await c.query(
-      "INSERT INTO samples(product_id,sample_code,batch,acquisition,acquired_on,custodian_id) SELECT id,$2,$3,$4,$5,$6 FROM records WHERE id=$1 AND kind='product' AND status<>'withdrawn' RETURNING id",
-      [product, code, batch || null, acq, date, me.id],
+      "INSERT INTO samples(product_id,sample_code,batch,acquisition,acquired_on,custodian_id,private_reference) SELECT id,$2,$3,$4,$5,$6,$7 FROM records WHERE id=$1 AND kind='product' AND status<>'withdrawn' RETURNING id",
+      [product, code, batch, acq, date, me.id, proof],
     );
     if (!r.rowCount) throw Error('Product not found');
     await c.query(
@@ -191,4 +203,36 @@ export async function reviewScore(f: FormData) {
     );
   });
   done('Assessment decision recorded.');
+}
+
+export async function addInvestigation(f: FormData) {
+  const me = await actor('editor');
+  const data = {
+    record: id(f, 'record'),
+    sample: id(f, 'sample'),
+    sku: val(f, 'sku', 120),
+    provider: val(f, 'provider', 160),
+    method: val(f, 'method', 2000),
+    observations: val(f, 'observations', 3000),
+    limitations: val(f, 'limitations', 1500),
+    funding: val(f, 'funding', 500),
+    date: val(f, 'date', 10),
+  };
+  if (
+    !data.sku ||
+    data.provider.length < 2 ||
+    data.method.length < 30 ||
+    data.observations.length < 30 ||
+    data.limitations.length < 20 ||
+    data.funding.length < 10 ||
+    !validDate(data.date) ||
+    f.get('redacted') !== 'on'
+  )
+    done('Complete the report and check the public fields.');
+  const saved = await transaction((c) => attachReport(c, me.id, data));
+  done(
+    saved
+      ? 'Report attached. Separate review is required.'
+      : 'Check sample, batch, acquisition date, draft owner, prior attachment and parent company.',
+  );
 }

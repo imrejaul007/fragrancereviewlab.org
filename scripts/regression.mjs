@@ -1,3 +1,4 @@
+import { checkInvestigations } from './check-investigations.mjs';
 // Only run after the baseline smoke suite in a disposable CI database.
 import { randomBytes, createHash } from 'node:crypto';
 import { spawn } from 'node:child_process';
@@ -104,6 +105,7 @@ try {
     `INSERT INTO records(kind,slug,title,summary,body,country,author_id,reviewer_id,status,published_at) SELECT 'company','test-'||i,'Sample '||i,'Vanilla in summary','Fixture data','IN',$1,$2,'published',now() FROM generate_series(1,10051) i`,
     [editor.id, reviewer.id],
   );
+  await checkInvestigations(db, editor.id, reviewer.id);
   const read = async (path) => JSON.parse(await get('/api/v1/records' + path));
   const penultimate = await read('?offset=10000');
   assert.equal(penultimate.nextOffset, 10050);

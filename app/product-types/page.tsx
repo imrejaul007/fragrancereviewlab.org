@@ -1,6 +1,10 @@
 import taxonomy from '../../content/industry-product-taxonomy.json';
 import Link from 'next/link';
-export const metadata = {
+import { matches } from '../../lib/terms.mjs';
+import topics from '../../content/buyer-topics.json';
+import methods from '../../content/product-research-types.json';
+type Props = { searchParams: Promise<{ q?: string }> };
+const meta = {
   title: 'Fragrance industry product types',
   description:
     'Explore fragrance materials, finished products, packaging and equipment research scope.',
@@ -20,7 +24,27 @@ const mapping: Record<string, string[]> = {
   ],
   'Kits and services': ['Professional services', 'Education'],
 };
-export default function Page() {
+export async function generateMetadata({ searchParams }: Props) {
+  return Object.keys(await searchParams).length
+    ? { ...meta, robots: { index: false, follow: true } }
+    : meta;
+}
+export default async function Page({ searchParams }: Props) {
+  const p = await searchParams;
+  const q = typeof p.q === 'string' ? p.q.slice(0, 100) : '';
+  const groups = taxonomy.groups
+    .map((g) => ({
+      ...g,
+      types: g.types.filter((t) => {
+        const topic = topics.topics[t.name as keyof typeof topics.topics];
+        const m = methods.find((x) => x.id === topic);
+        return matches(
+          [t.name, g.category, m?.title, ...(m?.aliases ?? [])].join(' '),
+          q,
+        );
+      }),
+    }))
+    .filter((g) => g.types.length);
   return (
     <>
       <h1>Fragrance industry product types</h1>
@@ -34,7 +58,20 @@ export default function Page() {
         <Link href="/products">Published product reviews</Link> ·{' '}
         <Link href="/methodology">Review methodology</Link>
       </p>
-      {taxonomy.groups.map((g) => (
+      <form className="inline">
+        <input
+          name="q"
+          aria-label="Find an industry type"
+          placeholder="Search materials, equipment or services"
+          defaultValue={q}
+        />
+        <button>Search types</button>
+        <Link href="/product-types">Reset</Link>
+      </form>
+      {!groups.length && (
+        <p data-empty="">No matching types. Try a broader search.</p>
+      )}
+      {groups.map((g) => (
         <section key={g.category}>
           <h2>{g.category}</h2>
           <div className="inline">
@@ -49,7 +86,13 @@ export default function Page() {
           </div>
           <ul>
             {g.types.map((t) => (
-              <li key={t.name}>{t.name}</li>
+              <li key={t.name}>
+                <form action="/buyer-checklist">
+                  <button className="topic" name="type" value={t.name}>
+                    {t.name}
+                  </button>
+                </form>
+              </li>
             ))}
           </ul>
         </section>

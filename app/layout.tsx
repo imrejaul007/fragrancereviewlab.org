@@ -28,6 +28,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </span>
           </Link>
           <nav aria-label="Main navigation">
+            <Link href="/services">Services</Link>
             <Link href="/companies">Companies</Link>
             <Link href="/products">Products</Link>
             <Link href="/lab-reports">Testing</Link>
@@ -51,7 +52,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </p>
           </div>
           <div>
-            <Link href="/about">About and contact</Link>
+            <Link href="/about">About FRL</Link>
+            <Link href="/contact">Contact and appeals</Link>
+            <Link href="/accessibility">Accessibility</Link>
+            <Link href="/terms">Usage guidelines</Link>
+            <Link href="/buyer-checklist">Buyer checklist</Link>
+          </div>
+          <div>
             <Link href="/governance">Governance &amp; funding</Link>
             <Link href="/privacy">Privacy</Link>
             <Link href="/review-policy">Review policy</Link>
