@@ -1,3 +1,4 @@
+import followup from '../../../content/source-followup.json';
 import { redirect } from 'next/navigation';
 import { translations } from '../../../lib/languages';
 import Link from 'next/link';
@@ -17,6 +18,10 @@ export default async function Page() {
   const rows = await query(
     'SELECT * FROM guide_reviews WHERE digest=ANY($1::text[])',
     [[...guides, ...translations].map((g) => guideDigest(g))],
+  );
+  const history = await query(
+    'SELECT review_id,decision,notes,credit,source_checks,decided_at FROM guide_decisions WHERE review_id=ANY($1::bigint[]) ORDER BY id DESC',
+    [rows.map(r => r.id)],
   );
   const current = [...guides, ...translations].map((g) => ({
     g,
@@ -40,6 +45,9 @@ export default async function Page() {
       {me.role === 'editor' && (
         <form action={submitGuide}>
           <h2>Submit guide for review</h2>
+          {current.filter(x => !x.r).map(({g}) => (
+            <input key={g.slug} type="hidden" name={'revision-' + g.slug} value={guideDigest(g)} />
+          ))}
           <label>
             Guide
             <select name="slug" required>
@@ -82,9 +90,23 @@ export default async function Page() {
           <button>Submit exact revision</button>
         </form>
       )}
+      <details>
+        <summary>References requiring a manual access check ({followup.urls.length})</summary>
+        <p>The retrieval check on {followup.checkedOn} could not read these references. Check each original and its scope before relying on it. An access error alone cannot establish that a source has moved.</p>
+        <ul>
+          {followup.urls.map(url => (
+            <li key={url}>
+              <a href={url} target="_blank" rel="noreferrer">{new URL(url).hostname} · {guides.find(g => g.sources.some(s => s.url === url))?.sources.find(s => s.url === url)?.title}</a>
+              <ul>{guides.filter(g => g.sources.some(s => s.url === url)).map(g => (
+                <li key={g.slug}><a href={'#guide-' + g.slug}>{g.title}</a></li>
+              ))}</ul>
+            </li>
+          ))}
+        </ul>
+      </details>
       <h2>Guide register</h2>
       {current.map(({ g, r }) => (
-        <article key={g.slug}>
+        <article id={'guide-' + g.slug} key={g.slug}>
           <h3>
             <Link
               href={
@@ -101,7 +123,16 @@ export default async function Page() {
           {r && (
             <>
               <p>{r.source_notes}</p>
-              <p>{r.review_notes}</p>
+              {history.filter(h => h.review_id === r.id).map(h => (
+                <details key={h.decision}>
+                  <summary>{h.decision} · {h.decided_at.toISOString().slice(0,10)} · {h.credit}</summary>
+                  <p>{h.notes}</p>
+                  {h.source_checks.map((s: {url:string;role:string;note:string}) => (
+                    <p key={s.url}>{s.role} · {s.url} · {s.note}</p>
+                  ))}
+                </details>
+              ))}
+              {!history.some(h => h.review_id === r.id) && <p>{r.review_notes}</p>}
               {me.role === 'reviewer' &&
                 String(r.editor_id) !== String(me.id) &&
                 ['pending', 'approved'].includes(r.status) && (
@@ -145,6 +176,29 @@ export default async function Page() {
                             reviewer verified the translation against the source
                             and the equivalent checklist in other languages.
                           </label>
+                        )}
+                        {'sources' in g && (
+                          <fieldset>
+                            <legend>Source checks for approval</legend>
+                            <p>Identify a supporting passage, product scope and jurisdiction. Label community discussions as anecdotes. Keep private details out of these notes. You can reject a draft without completing these fields.</p>
+                            {g.sources.map((s, i) => (
+                              <div key={s.url}>
+                                <a href={s.url} target="_blank" rel="noreferrer">{s.title}</a>
+                                {followup.urls.includes(s.url) && <strong> · Verify access manually</strong>}
+                                <label>Role of reference {i+1}
+                                  <select name={'role-' + i} defaultValue="">
+                                    <option value="">Select a role</option>
+                                    <option value="support">Direct support</option>
+                                    <option value="background">Background only</option>
+                                    <option value="anecdote">Anecdote only</option>
+                                  </select>
+                                </label>
+                                <label>Passage, claim and limits for reference {i+1} (30–800 characters)
+                                  <textarea name={'scope-' + i} maxLength={800} />
+                                </label>
+                              </div>
+                            ))}
+                          </fieldset>
                         )}
                         <button name="decision" value="approved">
                           Approve

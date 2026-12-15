@@ -1,4 +1,5 @@
 'use server';
+import { collectSourceChecks } from '../../../lib/source-checks.mjs';
 import { redirect } from 'next/navigation';
 import { user, originOK } from '../../../lib/auth';
 import { transaction } from '../../../lib/db';
@@ -26,6 +27,8 @@ export async function submitGuide(f: FormData) {
   )
     throw Error('Source and conflict checks required');
   const digest = guideDigest(guide);
+  if (f.get('revision-' + guide.slug) !== digest)
+    throw Error('The page is out of date. Review the latest revision before submitting.');
   await transaction(async (c) => {
     const r = await c.query(
       'INSERT INTO guide_reviews(slug,digest,editor_id,source_notes) VALUES($1,$2,$3,$4) ON CONFLICT(slug,digest) DO NOTHING RETURNING id',
@@ -85,6 +88,13 @@ export async function decideGuide(f: FormData) {
       throw Error('Native review required');
     if (decision === 'approved' && (!g || guideDigest(g) !== row.digest))
       throw Error('Guide revision changed');
+    const checks = decision === 'approved' && g && 'sources' in g
+      ? collectSourceChecks(g.sources, f)
+      : [];
+    await c.query(
+      'INSERT INTO guide_decisions(review_id,reviewer_id,decision,notes,credit,source_checks) VALUES($1,$2,$3,$4,$5,$6)',
+      [id, me.id, decision, notes, credit || null, JSON.stringify(checks)],
+    );
     await c.query(
       'UPDATE guide_reviews SET status=$1,reviewer_id=$2,review_notes=$3,reviewer_credit=$4,reviewed_at=now() WHERE id=$5',
       [decision, me.id, notes, credit || null, id],
