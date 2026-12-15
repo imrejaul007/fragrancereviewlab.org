@@ -1,6 +1,6 @@
 # Reference review · 15 December 2026
 
-The initial sample covered all 82 distinct links in the guide, authority and association registers. Retrieval returned a page for 62 links. Twenty were inaccessible to this check. These results measure access only.
+The initial sample covered all 82 distinct links in the guide, authority and association registers. Retrieval returned a page for 63 links. Nineteen were inaccessible to this check. These results measure access only.
 
 The Saudi authority directory used a beta host. The main [SFDA cosmetics list](https://www.sfda.gov.sa/en/cosmetics-list) returned the intended listing and now serves both the directory and the country checklist. The resulting inventory contains 81 distinct URLs. The remaining 18 unconfirmed references occur in 35 of 125 guides. The editorial workspace lists the affected titles under each link.
 
