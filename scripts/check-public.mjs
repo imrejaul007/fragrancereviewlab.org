@@ -17,7 +17,17 @@ async function get(path) {
 }
 const home = await get('/');
 assert.match(home, /Fragrance Review Lab/);
-assert.ok(home.includes('rel="canonical" href="' + siteOrigin + '/'));
+function checkCanonical(body, expected) {
+  const links = [...body.matchAll(/<link\b[^>]*>/gi)]
+    .map(([tag]) => tag)
+    .filter((tag) => /\brel="canonical"/i.test(tag));
+  assert.equal(links.length, 1, expected + ' requires one canonical');
+  const href = links[0].match(/\bhref="([^"]+)"/i)?.[1];
+  assert.ok(href, 'Missing href on ' + expected);
+  // URL serialization treats the bare origin and its root slash identically.
+  assert.equal(new URL(href).href, new URL(expected).href, expected);
+}
+checkCanonical(home, absolute('/'));
 const robots = await get('/robots.txt');
 assert.ok(robots.includes(absolute('/sitemap.xml')));
 assert.equal(JSON.parse(await get('/api/health')).status, 'ok');
@@ -40,10 +50,7 @@ for (const path of ['/about', '/methodology', '/governance', '/open-data']) {
   const url = absolute(path);
   assert.ok(pages.includes(url), path + ' missing from sitemap');
   const body = await get(path);
-  assert.ok(
-    body.includes('rel="canonical" href="' + url + '"'),
-    path + ' canonical',
-  );
+  checkCanonical(body, url);
   assert.doesNotMatch(body, /<meta [^>]*name="robots"[^>]*noindex/);
 }
 const recent = JSON.parse(await get('/api/v1/changes'));
