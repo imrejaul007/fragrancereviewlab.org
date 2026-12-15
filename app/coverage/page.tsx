@@ -1,5 +1,15 @@
-import Link from 'next/link';import regions from '../../content/country-coverage.json';
-export const metadata={title:'Global research coverage',description:'Navigate the proposed geographic scope of fragrance research. Country listings are not evidence of investigations.',alternates:{canonical:'/coverage'}};
-import {countryGuides as buyerGuides} from '../../lib/guides';
-const names=new Intl.DisplayNames(['en'],{type:'region'});
-export default function Page(){const count=Object.values(regions).flat().length;return <><h1>Global research coverage</h1><p>Browse {count} country research filters: 193 UN members plus the two UN observer states. This is geographic navigation, not a list of verified suppliers or completed country investigations. No ranking is implied.</p><div className="notice">Country filters show only published database records. Country buyer checklists are available for {Object.keys(buyerGuides).length} markets and are educational resources, not findings about local companies. Empty filters indicate no matching published research, not an adverse finding.</div>{Object.entries(regions).map(([region,codes])=><section key={region}><h2>{region} ({codes.length})</h2><div className="grid">{codes.map(code=><article key={code}><h3>{names.of(code)}</h3><Link href={'/companies?country='+code}>Companies</Link> · <Link href={'/products?country='+code}>Products</Link> · <Link href={'/research?country='+code}>Research</Link> · <Link href={'/research-questions?country='+code}>Buyer questions</Link> · <Link href={'/product-research?country='+code}>Product methods</Link>{buyerGuides[code]&&<p><Link href={'/guides/'+buyerGuides[code]}>Country buyer checklist</Link></p>}</article>)}</div></section>)}<p>Geographic reference: <a href="https://unstats.un.org/unsd/methodology/m49/overview/">UN M49</a>. Coverage policy excludes separate territories from this navigation list; grouping is for navigation only.</p><Link href="/guides/global-fragrance-research">How to research suppliers by country</Link></>}
+import Link from 'next/link';
+import regions from '../../content/country-coverage.json';
+import {countryGuides,guideCountryNames} from '../../lib/guides';
+export const metadata={title:'Global research coverage',description:'Select a market to explore buyer questions, research filters and supplier checklists.',alternates:{canonical:'/coverage'}};
+export default function Page(){
+ const codes=Object.values(regions).flat();
+ return <><h1>Global research coverage</h1>
+ <p>Choose from {codes.length} country filters. These are navigation options. Only a published investigation establishes evidence about a company or product.</p>
+ <form action="/research-questions"><label>Country<select name="country" required defaultValue=""><option value="">Select a country</option>{Object.entries(regions).map(([region,items])=><optgroup key={region} label={region}>{items.map(c=><option key={c} value={c}>{guideCountryNames.of(c)}</option>)}</optgroup>)}</select></label><button>Find questions and records</button>
+ <div className="inline">{[['companies','Companies'],['products','Products'],['research','Published research'],['product-research','Product methods']].map(([path,label])=><button key={path} formAction={'/'+path}>{label}</button>)}</div></form>
+ <h2>Country buyer checklists</h2><p>{Object.keys(countryGuides).length} educational checklists. Check the review status and scope before relying on a source.</p>
+ {Object.entries(regions).map(([region,items])=><section key={region}><h3>{region}</h3><div className="inline">{items.filter(c=>countryGuides[c]).map(c=><Link key={c} href={'/guides/'+countryGuides[c]}>{guideCountryNames.of(c)}</Link>)}</div></section>)}
+ <p><Link href="/guides/global-fragrance-research">How to research suppliers by country</Link> · <Link href="/sources">Authority directory</Link> · <Link href="/industry-associations">Industry associations</Link></p>
+ <p>Geographic reference: <a href="https://unstats.un.org/unsd/methodology/m49/overview/">UN M49</a>. This directory lists 193 UN members and two observer states.</p></>
+}

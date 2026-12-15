@@ -1,3 +1,4 @@
+import {pageMeta,jsonLd} from '../../../lib/metadata';import {absolute} from '../../../lib/site.mjs';
 import {communityOpen,contact} from '../../../lib/accounts';
 import {credibility} from '../../../lib/records';
 import {positivePage} from '../../../lib/terms.mjs';
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: Props) {
     const p = await params;
     const r = await record(p);
     return r
-      ? { title: r.title, description: r.summary, alternates:{canonical:'/'+p.section+'/'+r.slug} }
+      ? pageMeta('/'+p.section+'/'+r.slug,r.title,r.summary)
       : { title: 'Not found', robots: { index: false } };
   } catch {
     return { title: 'Research unavailable', robots: { index: false } };
@@ -47,7 +48,7 @@ export default async function Detail({ params, searchParams }: Props) {
   );
   return (
     <>
-      <Link href={'/' + p.section}>Back to directory</Link>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{name:'Home',item:absolute('/')},{name:section(p.section)?.title,item:absolute('/'+p.section)},{name:r.title,item:absolute('/'+p.section+'/'+r.slug)}].map((x,i)=>({...x,'@type':'ListItem',position:i+1}))})}}/><Link href="/">Home</Link> / <Link href={'/'+p.section}>{section(p.section)?.title}</Link> / {r.title}
       <h1>{r.title}</h1>
 {r.author_credit&&<p>By {r.author_credit} · Reviewed by {r.reviewer_credit}</p>}
 {changes.map((c,i)=><p className="notice" key={i}>Correction · {c.changed_at.toISOString().slice(0,10)} · {c.public_note}</p>)}

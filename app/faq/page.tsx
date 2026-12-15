@@ -1,1 +1,20 @@
-import Link from 'next/link';import {guides} from '../../lib/guides';export const metadata={title:'Fragrance testing and supplier FAQ',description:'Questions and answers about fragrance products, technical evidence and supplier due diligence.',robots:{index:false,follow:true},alternates:{canonical:'/faq'}};export default async function Page({searchParams}:{searchParams:Promise<{q?:string}>}){const p=await searchParams;const q=typeof p.q==='string'?p.q.slice(0,100).toLowerCase():'';const rows=guides.filter(g=>(g.question+' '+g.answer+' '+g.category).toLowerCase().includes(q));return <><h1>Fragrance testing and supplier FAQ</h1><p>{guides.length} draft questions and answers drawn from the research guides. Answers require qualified editorial review before indexing.</p><form className="inline"><input name="q" aria-label="Search questions" defaultValue={q}/><button>Search</button></form>{rows.map(g=><article key={g.slug}><h2>{g.question}</h2><p>{g.answer}</p><Link href={'/guides/'+g.slug}>Full guide and limitations</Link></article>)}</>}
+import Link from 'next/link';
+import {guides} from '../../lib/guides';
+import {approvedGuides} from '../../lib/guide-publication';
+import {matches} from '../../lib/terms.mjs';
+import {cache} from 'react';
+const approved=cache(approvedGuides);
+type Props={searchParams:Promise<{q?:string,drafts?:string}>};
+export async function generateMetadata({searchParams}:Props){
+ const p=await searchParams;
+ return {title:'Fragrance testing and supplier FAQ',description:'Answers on fragrance testing, technical documents and supplier checks, with sources and review status.',robots:{index:(await approved()).length>0&&!p.q&&!p.drafts,follow:true},alternates:{canonical:'/faq'}};
+}
+export default async function Page({searchParams}:Props){
+ const p=await searchParams,q=typeof p.q==='string'?p.q.slice(0,100):'';
+ const current=await approved(),ids=new Set(current.map(g=>g.slug)),draft=!current.length||p.drafts==='1';
+ const rows=guides.filter(g=>ids.has(g.slug)!==draft&&matches([g.title,g.question,g.answer,g.category,g.summary,g.slug].join(' '),q));
+ return <><h1>Fragrance product and supplier questions</h1><p>{draft?'Educational drafts awaiting technical review.':'Answers from approved guides.'} {rows.length} results.</p>
+ {current.length>0&&<Link href={draft?'/faq':'/faq?drafts=1'}>{draft?'Reviewed answers':'Browse pending drafts'}</Link>}
+ <form className="inline">{p.drafts==='1'&&<input type="hidden" name="drafts" value="1"/>}<input name="q" aria-label="Search questions" defaultValue={q}/><button>Search</button></form>
+ {rows.map(g=><article key={g.slug}><h2>{g.question}</h2><p>{g.answer}</p><Link href={'/guides/'+g.slug}>{g.title} · sources and limits</Link></article>)}</>
+}

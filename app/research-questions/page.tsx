@@ -6,7 +6,7 @@ export const metadata={title:'Fragrance buyer research questions by country',des
 const countries=Object.values(regions).flat().sort((a,b)=>(guideCountryNames.of(a)??a).localeCompare(guideCountryNames.of(b)??b));
 export default async function Page({searchParams}:{searchParams:Promise<{country?:string,intent?:string}>}){
  const p=await searchParams;
- const country=typeof p.country==='string'&&countries.includes(p.country)?p.country:'';
+ const country=typeof p.country==='string'&&countries.includes(p.country.toUpperCase())?p.country.toUpperCase():'';
  const intent=typeof p.intent==='string'&&intents.some(i=>i.id===p.intent)?p.intent:'';
  const rows=intents.filter(i=>!intent||i.id===intent);
  const name=country?guideCountryNames.of(country)??country:'your market';

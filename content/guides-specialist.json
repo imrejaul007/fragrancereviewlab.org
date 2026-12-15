@@ -123,13 +123,18 @@
     "category": "Home fragrance testing",
     "summary": "Bakhoor and incense evaluation should distinguish material identity, odor preference and combustion-related risk.",
     "method": "Record format, claimed ingredients, lot and intended heating method. Use qualified controlled testing with ventilation to document fragrance evolution and residue without uncontrolled exposure.",
-    "limits": "A pleasant smoke odor is not evidence of safe emissions. Avoid direct smoke exposure and unsupported health claims.",
+    "limits": "A pleasant smoke odor is not evidence of safe emissions. Avoid direct smoke exposure and unsupported health claims. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "Can cold fragrance intensity predict heated performance?",
-    "answer": "Not reliably.",
-    "sources": [],
+    "answer": "Cold bakhoor intensity alone cannot establish the scent profile during heating. Seek a documented assessment under comparable intended-use conditions.",
+    "sources": [
+      {
+        "title": "ISO 6658 · General sensory methodology, scope only",
+        "url": "https://www.iso.org/standard/65519.html"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "car-air-fresheners",
@@ -137,13 +142,18 @@
     "category": "Home fragrance testing",
     "summary": "Vehicle fragrances face changing temperature and material compatibility conditions.",
     "method": "Record mounting design, packaging, intended orientation, odor intensity, controlled mass loss and leakage under defined relevant conditions. Evaluate surface compatibility using representative materials.",
-    "limits": "Do not conduct uncontrolled tests in an occupied vehicle or generalize to every cabin material. Heat and flammability risks require appropriate assessment.",
+    "limits": "Do not conduct uncontrolled tests in an occupied vehicle or generalize to every cabin material. Heat and flammability risks require appropriate assessment. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "Does a product lasting longer necessarily smell stronger?",
-    "answer": "No; diffusion and duration differ.",
-    "sources": [],
+    "answer": "A longer-lasting air freshener may release a faint scent over a longer interval. Compare intensity at fixed times and report duration separately.",
+    "sources": [
+      {
+        "title": "ISO 6658 · General sensory methodology, scope only",
+        "url": "https://www.iso.org/standard/65519.html"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "cosmetic-fragrance-compatibility",
@@ -231,13 +241,18 @@
     "category": "Equipment and services",
     "summary": "Filling and crimping performance should be verified with representative packages and materials.",
     "method": "Predefine fill tolerance, closure compatibility, changeover time and throughput; observe repeated supervised acceptance trials. Record rejects, leakage, cleaning and service arrangements.",
-    "limits": "Use qualified machinery and electrical safety evaluation. Demonstration speed does not establish sustained production performance.",
+    "limits": "Use qualified machinery and electrical safety evaluation. Demonstration speed does not establish sustained production performance. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "What matters more than stated bottles per hour?",
     "answer": "Verified throughput at the required quality and operating conditions.",
-    "sources": [],
+    "sources": [
+      {
+        "title": "FDA · Cosmetic manufacturing, equipment and quality control checklist",
+        "url": "https://www.fda.gov/cosmetics/cosmetics-guidance-documents/good-manufacturing-practice-gmp-guidelinesinspection-checklist-cosmetics"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "contract-manufacturer-audit",
@@ -245,13 +260,22 @@
     "category": "Equipment and services",
     "summary": "Contract manufacture requires clarity on process, quality responsibilities and intellectual property.",
     "method": "Request facility identity, manufacturing agreement, batch traceability, change control, agreed release specifications, complaint handling and retained sample arrangements. Arrange an appropriate independent audit where needed.",
-    "limits": "Avoid publishing proprietary formulas and confidential audit records. A generic facility certificate does not establish every product claim.",
+    "limits": "Avoid publishing proprietary formulas and confidential audit records. A generic facility certificate does not establish every product claim. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "Can an outsourcing brand still be accountable for its products?",
     "answer": "Yes. Responsibilities depend on contracts and applicable law.",
-    "sources": [],
+    "sources": [
+      {
+        "title": "FDA · Cosmetic manufacturing, equipment and quality control checklist",
+        "url": "https://www.fda.gov/cosmetics/cosmetics-guidance-documents/good-manufacturing-practice-gmp-guidelinesinspection-checklist-cosmetics"
+      },
+      {
+        "title": "ISO 22716 · Cosmetic manufacturing practices, scope only",
+        "url": "https://www.iso.org/standard/36437.html"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "fragrance-training-evaluation",
@@ -259,13 +283,18 @@
     "category": "Equipment and services",
     "summary": "A training programme should be evaluated against its learning objectives and evidence of delivery.",
     "method": "Check curriculum, instructor qualifications, practical facilities, safety training, assessment and refund policy. Compare advertised hours and outcomes against actual programme documentation.",
-    "limits": "Do not assume a course completion certificate is a professional licence or accredited qualification.",
+    "limits": "Do not assume a course completion certificate is a professional licence or accredited qualification. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "Does a certificate guarantee employment or expertise?",
     "answer": "No. A training programme should be evaluated against its learning objectives and evidence of delivery.",
-    "sources": [],
+    "sources": [
+      {
+        "title": "FTC · Evaluating certificate programs",
+        "url": "https://consumer.ftc.gov/articles/choosing-vocational-school-or-certificate-program"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "fragrance-packaging-label-review",
@@ -311,12 +340,17 @@
     "category": "Research methods",
     "summary": "Compare products that address the same use case and disclose selection rules.",
     "method": "Choose comparable product forms, intended uses and sampling dates. Report delivered price, evidence status and controlled measurements with units. Show missing results explicitly and distinguish user preferences from technical observations.",
-    "limits": "Do not infer superiority from one unsupported metric or affiliate-funded selection. Disclose all commercial interests.",
+    "limits": "Do not infer superiority from one unsupported metric or affiliate-funded selection. Disclose all commercial interests. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "Can a comparison be published without a winner?",
     "answer": "Yes. Trade-offs may be more useful than a ranking.",
-    "sources": [],
+    "sources": [
+      {
+        "title": "ISO 6658 · General sensory methodology, scope only",
+        "url": "https://www.iso.org/standard/65519.html"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   }
 ]

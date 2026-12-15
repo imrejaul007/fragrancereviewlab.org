@@ -5,13 +5,18 @@
     "category": "Buyer due diligence",
     "summary": "Verify the legal seller, actual supply role and product evidence before placing a large order.",
     "method": "Match company registration, invoice entity, website and bank beneficiary. Request product-specific documents, a small paid sample, batch ID and written quotation. Record unresolved differences and ask the seller for clarification.",
-    "limits": "Registration proves legal identity, not product quality or financial reliability. Never classify a missing online profile as fraud.",
+    "limits": "Registration proves legal identity, not product quality or financial reliability. Never classify a missing online profile as fraud. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "Can a professional website establish supplier legitimacy?",
     "answer": "No. Corroborate identity and transaction evidence.",
-    "sources": [],
+    "sources": [
+      {
+        "title": "US International Trade Administration · Company due diligence service scope",
+        "url": "https://www.trade.gov/international-company-profile-0"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "manufacturer-vs-reseller",
@@ -19,13 +24,18 @@
     "category": "Buyer due diligence",
     "summary": "A manufacturer, brand owner and distributor may be separate entities.",
     "method": "Ask which legal entity formulates or produces the fragrance, which owns the brand, which performs QC and which issues invoices. Check facility and batch evidence rather than relying on labels.",
-    "limits": "Reselling is not inherently inferior. Evaluate transparency and service for the actual business role.",
+    "limits": "Reselling is not inherently inferior. Evaluate transparency and service for the actual business role. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "Does wholesaler status imply manufacturing?",
     "answer": "No. A manufacturer, brand owner and distributor may be separate entities.",
-    "sources": [],
+    "sources": [
+      {
+        "title": "US International Trade Administration · Company due diligence service scope",
+        "url": "https://www.trade.gov/international-company-profile-0"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "wholesale-buyer-checklist",
@@ -33,13 +43,18 @@
     "category": "Buyer due diligence",
     "summary": "A wholesale quotation needs a precise specification, not only a price per litre.",
     "method": "Record SKU, batch, intended use, net quantity, currency, MOQ, delivery basis, freight, duties, payment terms, lead time, documentation and replacement conditions. Approve a retained sample against agreed specifications before scaling.",
-    "limits": "Do not assume a 1 kg price is a 1 litre price. Compare actual net mass and density when needed.",
+    "limits": "Do not assume a 1 kg price is a 1 litre price. Compare actual net mass and density when needed. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "Should a bulk buyer skip samples for a discount?",
     "answer": "Not when product performance or batch identity remains unverified.",
-    "sources": [],
+    "sources": [
+      {
+        "title": "Trade.gov · Written quote and pro forma invoice fields",
+        "url": "https://www.trade.gov/pro-forma-invoice"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "price-per-kilogram",
@@ -47,13 +62,22 @@
     "category": "Buyer due diligence",
     "summary": "Normalize quantity, unit, grade and delivered costs before comparing price.",
     "method": "For volume-priced material, use documented density at the relevant temperature: mass in kg = volume in litres × density in kg/L. Divide delivered cost by net mass; identify included taxes and freight.",
-    "limits": "Density varies by formulation. Never substitute an assumed density to make a competitor appear cheaper.",
+    "limits": "Density varies by formulation. Never substitute an assumed density to make a competitor appear cheaper. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "Are 1 litre and 1 kilogram equivalent?",
     "answer": "Only when density is exactly 1 kg/L under the relevant conditions.",
-    "sources": [],
+    "sources": [
+      {
+        "title": "Trade.gov · Total export price components",
+        "url": "https://www.trade.gov/determine-total-export-price"
+      },
+      {
+        "title": "NIST · SI quantities and units",
+        "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-8"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "sample-vs-bulk",
@@ -61,13 +85,18 @@
     "category": "Buyer due diligence",
     "summary": "A sample approval should be linked to the subsequent commercial lot.",
     "method": "Keep a retained approved sample, confirm agreed product code and tolerance, record the bulk lot and compare controlled sensory and relevant analytical checks before use.",
-    "limits": "An approved sample is not a warranty of all future lots. Discuss discrepancies before processing large volumes.",
+    "limits": "An approved sample is not a warranty of all future lots. Discuss discrepancies before processing large volumes. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "What if a bulk batch differs?",
     "answer": "Document the difference, isolate the lot and follow agreed complaint procedures.",
-    "sources": [],
+    "sources": [
+      {
+        "title": "FDA · Cosmetic manufacturing, equipment and quality control checklist",
+        "url": "https://www.fda.gov/cosmetics/cosmetics-guidance-documents/good-manufacturing-practice-gmp-guidelinesinspection-checklist-cosmetics"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "international-fragrance-shipping",
@@ -94,13 +123,18 @@
     "category": "Buyer due diligence",
     "summary": "Payment risk is separate from product quality.",
     "method": "Verify beneficiary against the invoicing entity using independently confirmed contact details, especially after bank-account changes. Start with a manageable order and use documented, suitable payment arrangements.",
-    "limits": "A mismatch may have a legitimate explanation; ask for evidence and avoid unsupported accusations. Never publish private bank details.",
+    "limits": "A mismatch may have a legitimate explanation; ask for evidence and avoid unsupported accusations. Never publish private bank details. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "Can a bank transfer be reversed automatically?",
     "answer": "No; protections depend on payment method and institution.",
-    "sources": [],
+    "sources": [
+      {
+        "title": "Trade.gov · International payment terms and risks",
+        "url": "https://www.trade.gov/methods-payment"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "private-label-due-diligence",
@@ -127,13 +161,22 @@
     "category": "Buyer due diligence",
     "summary": "A useful comparison controls product specification and commercial assumptions.",
     "method": "Compare intended-use suitability, batch evidence, normalized landed price, MOQ, sample policy, lead time and remedy terms in a single table. Mark unavailable details as unknown.",
-    "limits": "Do not combine unsupported subjective quality tiers into an objective ranking. Keep currencies and quotation dates visible.",
+    "limits": "Do not combine unsupported subjective quality tiers into an objective ranking. Keep currencies and quotation dates visible. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "Is the cheapest quotation the best value?",
     "answer": "Not necessarily; quality evidence and landed costs matter.",
-    "sources": [],
+    "sources": [
+      {
+        "title": "Trade.gov · Written quote and pro forma invoice fields",
+        "url": "https://www.trade.gov/pro-forma-invoice"
+      },
+      {
+        "title": "Trade.gov · Total export price components",
+        "url": "https://www.trade.gov/determine-total-export-price"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "fragrance-supplier-red-flags",
@@ -141,13 +184,18 @@
     "category": "Buyer due diligence",
     "summary": "Warning signals justify additional checks, not automatic accusations.",
     "method": "Investigate changing legal identity, unexplained payment changes, inconsistent documents, unsupported absolute claims and refusal to identify the actual SKU. Request a reasonable explanation and corroboration.",
-    "limits": "Some legitimate small suppliers have limited digital presence. Distinguish a verified inconsistency from a missing record.",
+    "limits": "Some legitimate small suppliers have limited digital presence. Distinguish a verified inconsistency from a missing record. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "Does no Trustpilot profile mean a supplier is unsafe?",
     "answer": "No. Warning signals justify additional checks, not automatic accusations.",
-    "sources": [],
+    "sources": [
+      {
+        "title": "US International Trade Administration · Company due diligence service scope",
+        "url": "https://www.trade.gov/international-company-profile-0"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "genuine-review-checklist",
@@ -235,13 +283,18 @@
     "category": "Consumer review integrity",
     "summary": "A review expresses experience; a complaint asks for investigation or remedy.",
     "method": "Record the disputed transaction, issue, attempted resolution and evidence separately from star ratings. Give the business a fair opportunity to respond.",
-    "limits": "A complaint is not a confirmed violation. Avoid disclosing identities or private documents without permission.",
+    "limits": "A complaint is not a confirmed violation. Avoid disclosing identities or private documents without permission. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "Does an unresolved complaint prove misconduct?",
     "answer": "No; publish status and supporting facts accurately.",
-    "sources": [],
+    "sources": [
+      {
+        "title": "FTC · US reviews and testimonials guidance",
+        "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "company-right-of-reply",
@@ -306,13 +359,18 @@
     "category": "Product claims",
     "summary": "Fragrance notes describe perceived scent or marketing character, not necessarily the chemical formula.",
     "method": "Compare blind sensory descriptors against published notes using trained panel observations. Report disagreement and changes over time.",
-    "limits": "A rose note does not prove rose absolute is present; chemical composition and olfactory impressions are different evidence.",
+    "limits": "A rose note does not prove rose absolute is present; chemical composition and olfactory impressions are different evidence. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "Can a note pyramid prove natural ingredient content?",
     "answer": "No. Fragrance notes describe perceived scent or marketing character, not necessarily the chemical formula.",
-    "sources": [],
+    "sources": [
+      {
+        "title": "ISO 13299 · Sensory profiling methodology, scope only",
+        "url": "https://www.iso.org/standard/58042.html"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "inspired-fragrance-similarity",
@@ -320,13 +378,22 @@
     "category": "Product claims",
     "summary": "Similarity claims need a clearly identified reference and reproducible sensory comparison.",
     "method": "Acquire an authentic reference independently, document version and batch, match test medium and timing, blind-code samples and report panel similarity distribution.",
-    "limits": "Do not present a percentage match as chemical identity or affiliation. Avoid misleading trademark claims and assess safety separately.",
+    "limits": "Do not present a percentage match as chemical identity or affiliation. Avoid misleading trademark claims and assess safety separately. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "Does 99% similarity prove identical formulation?",
     "answer": "No. Similarity claims need a clearly identified reference and reproducible sensory comparison.",
-    "sources": [],
+    "sources": [
+      {
+        "title": "ISO 13299 · Sensory profiling methodology, scope only",
+        "url": "https://www.iso.org/standard/58042.html"
+      },
+      {
+        "title": "FTC · Supporting objective advertising claims in the US",
+        "url": "https://www.ftc.gov/legal-library/browse/ftc-policy-statement-regarding-advertising-substantiation"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "concentration-and-grade",
@@ -334,13 +401,18 @@
     "category": "Product claims",
     "summary": "Terms such as top, premium, pure and concentrated require context.",
     "method": "Ask the supplier to define grade, carrier content, specifications and intended use. Evaluate comparable formulations and repeat batches under controlled conditions.",
-    "limits": "Marketing grades are not a universal quality scale. Do not infer ingredient concentration or safety from a label.",
+    "limits": "Marketing grades are not a universal quality scale. Do not infer ingredient concentration or safety from a label. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "Does premium grade guarantee higher fragrance concentration?",
     "answer": "No. Terms such as top, premium, pure and concentrated require context.",
-    "sources": [],
+    "sources": [
+      {
+        "title": "FTC · Supporting objective advertising claims in the US",
+        "url": "https://www.ftc.gov/legal-library/browse/ftc-policy-statement-regarding-advertising-substantiation"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "long-lasting-claims",
@@ -348,13 +420,18 @@
     "category": "Product claims",
     "summary": "A duration claim is meaningful only with test conditions and endpoint.",
     "method": "Ask for application amount, substrate, observation intervals, panel and definition of detection. Compare against repeat tests in the actual intended use.",
-    "limits": "A claim measured on fabric cannot automatically be used for skin or candles. Report uncertainty instead of a universal guarantee.",
+    "limits": "A claim measured on fabric cannot automatically be used for skin or candles. Report uncertainty instead of a universal guarantee. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "Can a seller guarantee 24-hour longevity for everyone?",
     "answer": "Not on the basis of one uncontrolled test.",
-    "sources": [],
+    "sources": [
+      {
+        "title": "FTC · Supporting objective advertising claims in the US",
+        "url": "https://www.ftc.gov/legal-library/browse/ftc-policy-statement-regarding-advertising-substantiation"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "alcohol-free-claims",
@@ -400,13 +477,18 @@
     "category": "Product claims",
     "summary": "Environmental claims should identify the measured attribute and supply-chain boundary.",
     "method": "Request a defined metric, reporting period, product scope, assessment method and independent assurance where available. Distinguish recycled packaging, ingredient sourcing and carbon claims.",
-    "limits": "A single certified ingredient does not establish sustainability of an entire product. Avoid unqualified green claims.",
+    "limits": "A single certified ingredient does not establish sustainability of an entire product. Avoid unqualified green claims. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "Does recyclable packaging make a fragrance sustainable overall?",
-    "answer": "Not by itself.",
-    "sources": [],
+    "answer": "Recyclable packaging addresses a single material claim. Assess sourcing, manufacturing, transport and disposal separately before drawing a conclusion about the whole product.",
+    "sources": [
+      {
+        "title": "FTC · US Green Guides and the limits of environmental claims",
+        "url": "https://www.ftc.gov/business-guidance/resources/environmental-claims-summary-green-guides"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "fragrance-recall-alerts",
@@ -414,13 +496,18 @@
     "category": "Consumer protection",
     "summary": "Safety alerts require a specific product identity and reliable source.",
     "method": "Record issuing authority, date, affected lot or model, jurisdiction, reason and recommended action. Link the official notice and update it when the authority revises it.",
-    "limits": "Do not publish allegations as recalls or infer that all products from a brand are affected. For urgent concerns follow official local guidance.",
+    "limits": "Do not publish allegations as recalls or infer that all products from a brand are affected. For urgent concerns follow official local guidance. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "Does a recall in one batch apply to every batch?",
     "answer": "Only if the notice establishes that scope.",
-    "sources": [],
+    "sources": [
+      {
+        "title": "FDA · US cosmetics recall process",
+        "url": "https://www.fda.gov/cosmetics/cosmetics-compliance-enforcement/fda-recall-policy-cosmetics"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "documenting-product-problems",
@@ -428,13 +515,18 @@
     "category": "Consumer protection",
     "summary": "Good records help resolve product issues without speculation.",
     "method": "Retain packaging, lot code, receipt and safe photographs; record the observed issue and when it occurred. Contact the seller with a concise description and requested remedy.",
-    "limits": "Avoid unsafe repeat exposure or private personal data. Seek medical or emergency help for serious reactions or incidents.",
+    "limits": "Avoid unsafe repeat exposure or private personal data. Seek medical or emergency help for serious reactions or incidents. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "Should a consumer retest a product after a serious reaction?",
     "answer": "No. Stop use and seek appropriate professional advice.",
-    "sources": [],
+    "sources": [
+      {
+        "title": "FTC · Consumer complaint records and refund requests in the US",
+        "url": "https://consumer.ftc.gov/articles/solving-problems-business-returns-refunds-and-other-resolutions"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "fragrance-refund-disputes",
@@ -442,13 +534,18 @@
     "category": "Consumer protection",
     "summary": "Refund rights depend on the transaction, seller terms and applicable jurisdiction.",
     "method": "Save the order and terms as offered, identify the exact discrepancy, contact the seller through a documented channel and request a written response. Consult local consumer authorities if needed.",
-    "limits": "Do not assume identical return rights for opened cosmetics, customized orders and B2B transactions.",
+    "limits": "Do not assume identical return rights for opened cosmetics, customized orders and B2B transactions. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "Does a no-return label eliminate every legal remedy?",
-    "answer": "Not necessarily; applicable law controls.",
-    "sources": [],
+    "answer": "A no-return label describes the seller’s policy. Check the agreement, location and purchase type, and ask the relevant consumer authority about available remedies.",
+    "sources": [
+      {
+        "title": "FTC · Consumer complaint records and refund requests in the US",
+        "url": "https://consumer.ftc.gov/articles/solving-problems-business-returns-refunds-and-other-resolutions"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "read-frl-trust-index",
@@ -456,13 +553,18 @@
     "category": "Consumer protection",
     "summary": "The proposed FRL score is an evidence-weighted assessment, not a safety guarantee.",
     "method": "Read the dated criteria, coverage, source record IDs, affiliation disclosures and unresolved limitations. Compare only assessments with comparable scope and sufficiently current evidence.",
-    "limits": "No rating is displayed without the required coverage; missing evidence is not a negative score. A safety concern or unresolved conflict blocks scoring.",
+    "limits": "No rating is displayed without the required coverage; missing evidence is not a negative score. A safety concern or unresolved conflict blocks scoring. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "Can a high trust score replace supplier due diligence?",
     "answer": "No. The proposed FRL score is an evidence-weighted assessment, not a safety guarantee.",
-    "sources": [],
+    "sources": [
+      {
+        "title": "OECD · Composite indicator construction and weighting methodology",
+        "url": "https://www.oecd.org/en/publications/handbook-on-constructing-composite-indicators_533411815016.html"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "global-fragrance-research",

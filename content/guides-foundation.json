@@ -207,13 +207,18 @@
     "category": "Technical documentation",
     "summary": "A COA describes tested or reported batch characteristics against specifications.",
     "method": "Match batch number, product code, test date, units, method, specification limits and measured values. Check issuer and whether results are actual measurements or generic specification ranges.",
-    "limits": "Do not treat an undated template as batch-specific evidence. Confirm unusual values with the issuer.",
+    "limits": "Do not treat an undated template as batch-specific evidence. Confirm unusual values with the issuer. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "Does a COA prove product origin?",
     "answer": "Not by itself; independent supply-chain records are needed.",
-    "sources": [],
+    "sources": [
+      {
+        "title": "FDA · Cosmetic manufacturing, equipment and quality control checklist",
+        "url": "https://www.fda.gov/cosmetics/cosmetics-guidance-documents/good-manufacturing-practice-gmp-guidelinesinspection-checklist-cosmetics"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "technical-data-sheet",
@@ -263,13 +268,18 @@
     "category": "Technical documentation",
     "summary": "Dispatch location, brand nationality and actual manufacture are different claims.",
     "method": "Request legal manufacturer identity, facility address, batch records, invoices and applicable origin documents. Trace material origin separately when claimed.",
-    "limits": "A Swiss or French brand name, regional website or overseas warehouse is not proof of manufacture there.",
+    "limits": "A Swiss or French brand name, regional website or overseas warehouse is not proof of manufacture there. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "Does a certificate of origin prove all ingredients are local?",
     "answer": "No. It addresses origin under applicable rules, not necessarily every ingredient.",
-    "sources": [],
+    "sources": [
+      {
+        "title": "Trade.gov · Export documents and certificates of origin",
+        "url": "https://www.trade.gov/common-export-documents"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "organic-halal-vegan-claims",
@@ -277,13 +287,18 @@
     "category": "Technical documentation",
     "summary": "Certification and ingredient claims need their own definitions and supporting scope.",
     "method": "Check the certifier, certificate holder, product list, expiry and scheme; distinguish formulation statements from independently audited claims. Request supply-chain support where needed.",
-    "limits": "Do not extend a certificate from one facility or ingredient to an entire catalog. Vegan, halal and organic have different criteria.",
+    "limits": "Do not extend a certificate from one facility or ingredient to an entire catalog. Vegan, halal and organic have different criteria. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "Is a brand-wide badge sufficient?",
-    "answer": "No. Check product and scope.",
-    "sources": [],
+    "answer": "A brand badge alone cannot establish the status of every formula. Match the named product, issuer, certificate scope and validity period.",
+    "sources": [
+      {
+        "title": "FTC · Supporting objective advertising claims in the US",
+        "url": "https://www.ftc.gov/legal-library/browse/ftc-policy-statement-regarding-advertising-substantiation"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "document-authentication",
@@ -291,13 +306,18 @@
     "category": "Technical documentation",
     "summary": "Document existence and document authenticity are separate evidence levels.",
     "method": "Capture document type, issuer, product identifier, version, date, source and authorization. Contact issuer through independently located channels; log discrepancies and responses.",
-    "limits": "Keep originals private and publish only permitted redacted excerpts or links. Never generate missing signatures, dates or lab values.",
+    "limits": "Keep originals private and publish only permitted redacted excerpts or links. Never generate missing signatures, dates or lab values. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "Can a file hash prove authenticity?",
     "answer": "It proves a file has not changed relative to that hash, not that its statements are true.",
-    "sources": [],
+    "sources": [
+      {
+        "title": "NIST · Cryptographic hash functions and integrity",
+        "url": "https://csrc.nist.gov/projects/hash-functions"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "evaluate-fragrance-oils",
@@ -324,13 +344,18 @@
     "category": "Product testing",
     "summary": "Longevity and diffusion depend on the product, substrate, dose, environment and observer.",
     "method": "Use comparable sample delivery, blind codes, recorded temperature and observation intervals. Collect several panel observations and report the range rather than an unsupported hour guarantee.",
-    "limits": "Olfactory adaptation and individual perception affect results; distinguish scent detected nearby from diffusion at a defined distance.",
+    "limits": "Olfactory adaptation and individual perception affect results; distinguish scent detected nearby from diffusion at a defined distance. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "Does higher concentration guarantee longer wear?",
     "answer": "No; composition and test conditions matter.",
-    "sources": [],
+    "sources": [
+      {
+        "title": "ISO 6658 · General sensory methodology, scope only",
+        "url": "https://www.iso.org/standard/65519.html"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "candle-fragrance-testing",
@@ -363,7 +388,7 @@
     "method": "Compare matched vessels and reeds, track mass loss and scent intensity over time, and note separation, discoloration and clogging. Record room size and airflow.",
     "limits": "A fast evaporation rate is not necessarily better fragrance performance. Evaluate label and hazard requirements separately.",
     "question": "Can one reed diffuser test establish every room's performance?",
-    "answer": "No. Environmental conditions affect performance.",
+    "answer": "One room test describes that room and setup. Compare room volume, ventilation, temperature, reed count and elapsed time before generalizing.",
     "sources": [
       {
         "title": "IFRA Standards",
@@ -371,8 +396,8 @@
       }
     ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "soap-fragrance-testing",
@@ -382,7 +407,7 @@
     "method": "Record base type, batch, fragrance load approved for the intended use, cure interval and observations of discoloration, separation and odor retention. Compare against an unscented control.",
     "limits": "Use qualified formulation staff for reactive processes; do not generalize results across melt-and-pour and other soap systems.",
     "question": "Does good scent retention establish skin safety?",
-    "answer": "No. Safety assessment remains separate.",
+    "answer": "Scent remaining in soap tells you about fragrance performance. A separate qualified assessment is needed for the finished formulation and use.",
     "sources": [
       {
         "title": "IFRA Standards",
@@ -390,8 +415,8 @@
       }
     ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "laundry-fragrance-testing",
@@ -399,13 +424,22 @@
     "category": "Product testing",
     "summary": "Assess the actual detergent or fabric treatment, not only the concentrate.",
     "method": "Control textile type, wash cycle, water and detergent conditions; compare odor before wash, after drying and at defined later intervals. Record staining, residue and panel variation.",
-    "limits": "Do not promise retention for all fabrics, machines or climates from one test. Assess finished product hazards separately.",
+    "limits": "Do not promise retention for all fabrics, machines or climates from one test. Assess finished product hazards separately. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "Can a strong bottle scent predict post-wash retention?",
-    "answer": "Not reliably.",
-    "sources": [],
+    "answer": "Bottle intensity alone cannot establish post-wash retention. Compare the same fabric, detergent, dose and wash cycle, then record results after drying and at set intervals.",
+    "sources": [
+      {
+        "title": "ISO 6658 · General sensory methodology, scope only",
+        "url": "https://www.iso.org/standard/65519.html"
+      },
+      {
+        "title": "ISO 6330 · Domestic washing and drying procedures for textile testing, scope only",
+        "url": "https://www.iso.org/standard/75934.html"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "room-spray-testing",
@@ -457,7 +491,7 @@
     "method": "Record seller, claimed species, cultivation or collection status, batch and processing. Assess sensory character without inferring origin from scent alone; request traceability and applicable trade documents.",
     "limits": "Check current CITES listings, annotations and local rules with authorities for the exact product and transaction. Do not equate price with authenticity.",
     "question": "Can smell alone verify geographic origin?",
-    "answer": "No; provenance needs corroboration.",
+    "answer": "Smell alone cannot establish where oud originated. Match the batch to supply records and document any gaps in the chain of custody.",
     "sources": [
       {
         "title": "CITES decisions",
@@ -465,8 +499,8 @@
       }
     ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "perfume-bottle-testing",
@@ -474,13 +508,18 @@
     "category": "Product testing",
     "summary": "Packaging performance includes compatibility, leakage and repeatable dispensing.",
     "method": "Compare filled samples under intended storage and transport conditions. Record closure fit, actuation, spray pattern, dose variation and visible changes.",
-    "limits": "Do not extrapolate a packaging test to different formulations or neck specifications; qualified testing is needed for transport and pressure requirements.",
+    "limits": "Do not extrapolate a packaging test to different formulations or neck specifications; qualified testing is needed for transport and pressure requirements. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "Is premium glass enough to guarantee a leak-free bottle?",
-    "answer": "No. Closure and assembly matter.",
-    "sources": [],
+    "answer": "Glass quality alone cannot establish leak resistance. Evaluate the assembled bottle, pump and closure together under documented conditions.",
+    "sources": [
+      {
+        "title": "FDA · Cosmetic manufacturing, equipment and quality control checklist",
+        "url": "https://www.fda.gov/cosmetics/cosmetics-guidance-documents/good-manufacturing-practice-gmp-guidelinesinspection-checklist-cosmetics"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   },
   {
     "slug": "equipment-evaluation",
@@ -488,12 +527,17 @@
     "category": "Product testing",
     "summary": "Equipment suitability depends on the material, throughput and process specification.",
     "method": "Request technical specifications, wetted materials, documentation, service support, calibration and a supervised acceptance test using representative materials.",
-    "limits": "Separate rated throughput from demonstrated throughput. Evaluate electrical and machinery safety with qualified professionals.",
+    "limits": "Separate rated throughput from demonstrated throughput. Evaluate electrical and machinery safety with qualified professionals. These references provide background for the proposed checklist. They do not validate an FRL test, a specific supplier or a local legal conclusion.",
     "question": "Does a supplier demonstration prove production capacity?",
     "answer": "Only for the documented test conditions.",
-    "sources": [],
+    "sources": [
+      {
+        "title": "FDA · Cosmetic manufacturing, equipment and quality control checklist",
+        "url": "https://www.fda.gov/cosmetics/cosmetics-guidance-documents/good-manufacturing-practice-gmp-guidelinesinspection-checklist-cosmetics"
+      }
+    ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.2",
+    "updated": "2026-12-15"
   }
 ]

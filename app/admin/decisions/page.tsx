@@ -11,7 +11,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{id?:str
  const items=r?await query("SELECT id,kind,body,purchase_status FROM submissions WHERE record_id=$1 AND status='published' ORDER BY id DESC",[r.id]):[];
  return <><h1>Publication decisions</h1><a href="/admin">Editorial workspace</a>
  {p.done&&<p role="status">Decision saved.</p>}
- <form><label>Published record ID<input name="id" required defaultValue={id}/></label><button>Inspect</button></form>
+ <form><label>Published record ID<input name="id" required defaultValue={id??''}/></label><button>Inspect</button></form>
  {r&&<><h2>{r.title}</h2><form action={change}><input type="hidden" name="record" value={r.id}/>
  <label>Corrected body<textarea name="body" defaultValue={r.body}/></label><label>Public reason, without personal information<textarea name="note" minLength={20} required/></label>
  <label><input type="checkbox" name="checked" required/>I independently checked this change and have no conflict. Associated assessments will be superseded.</label>
