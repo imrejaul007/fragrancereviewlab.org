@@ -26,7 +26,7 @@ export default async function Admin({
       : [];
   return (
     <>
-      <h1>Editorial workspace</h1>{me.role==="reviewer"&&<a href="/admin/decisions">Corrections, withdrawals and verification</a>}
+      <h1>Editorial workspace</h1><a href="/admin/metrics">Aggregate measurements</a> · {me.role==="reviewer"&&<a href="/admin/decisions">Corrections, withdrawals and verification</a>}
       <p>
         <a href="/admin/content">Educational content approval</a> ·{' '}
         <a href="/admin/leads">Company research leads</a>

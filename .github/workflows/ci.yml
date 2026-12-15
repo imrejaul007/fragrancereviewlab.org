@@ -38,4 +38,5 @@ jobs:
         run: |
           npm start > /tmp/frl.log 2>&1 &
           node scripts/smoke.mjs || { cat /tmp/frl.log; exit 1; }
+          node scripts/check-graph.mjs
           FRL_TEST_DB=isolated node --experimental-strip-types scripts/regression.mjs

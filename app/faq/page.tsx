@@ -16,5 +16,5 @@ export default async function Page({searchParams}:Props){
  return <><h1>Fragrance product and supplier questions</h1><p>{draft?'Educational drafts awaiting technical review.':'Answers from approved guides.'} {rows.length} results.</p>
  {current.length>0&&<Link href={draft?'/faq':'/faq?drafts=1'}>{draft?'Reviewed answers':'Browse pending drafts'}</Link>}
  <form className="inline">{p.drafts==='1'&&<input type="hidden" name="drafts" value="1"/>}<input name="q" aria-label="Search questions" defaultValue={q}/><button>Search</button></form>
- {rows.map(g=><article key={g.slug}><h2>{g.question}</h2><p>{g.answer}</p><Link href={'/guides/'+g.slug}>{g.title} · sources and limits</Link></article>)}</>
+ {!rows.length&&<p data-empty="">No matching questions. Try a shorter phrase.</p>}{rows.map(g=><article key={g.slug}><h2>{g.question}</h2><p>{g.answer}</p><Link href={'/guides/'+g.slug}>{g.title} · sources and limits</Link></article>)}</>
 }
