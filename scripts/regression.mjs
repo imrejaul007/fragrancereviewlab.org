@@ -304,7 +304,9 @@ try {
   assert.match(await reviewPage('/admin?drafts=5'), /draft-1\b/);
   assert.match(await reviewPage('/admin/decisions?directory=402'), /Sample 1</);
   assert.match(
-    await reviewPage('/admin/decisions?q=test-10050&id=' + penultimate.nextAfter),
+    await reviewPage(
+      '/admin/decisions?q=test-10050&id=' + penultimate.nextAfter,
+    ),
     /Corrected summary/,
   );
   assert.match(
@@ -317,10 +319,30 @@ try {
   );
   assert.match(await reviewPage('/admin/content'), /Fixture only/);
   console.log('Passed staff queue, record finder and exact revision tests');
+  await get('/api/health');
+  const changed = await db.query(
+    'SELECT name,checksum FROM frl_migrations ORDER BY name DESC LIMIT 1',
+  );
+  const { name, checksum } = changed.rows[0];
+  await db.query("UPDATE frl_migrations SET checksum='fixture' WHERE name=$1", [
+    name,
+  ]);
+  try {
+    assert.deepEqual(JSON.parse(await get('/api/health', 503)), {
+      status: 'unavailable',
+    });
+  } finally {
+    await db.query('UPDATE frl_migrations SET checksum=$1 WHERE name=$2', [
+      checksum,
+      name,
+    ]);
+  }
+  await get('/api/health');
   await start(3092, {
     DATABASE_URL: 'postgresql://invalid@127.0.0.1:1/absent',
   });
   for (const path of [
+    '/api/health',
     '/companies',
     '/companies/test-1',
     '/sitemap.xml',

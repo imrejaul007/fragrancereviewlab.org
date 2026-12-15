@@ -29,3 +29,11 @@ METRICS_ENABLED is off by default. Use the same value at build and runtime. When
 ## Language review
 
 The language checklists have separate revision records in the editorial workspace. Their digest includes the source revision, translated checklist, introduction and notice. A native reviewer checks equivalence and applicability. Both the source guide and the translation require distinct editor and reviewer decisions before indexing. Only reviewed checklist equivalents receive reciprocal language links. Full English articles are not represented as exact equivalents of a short checklist. Recheck country-specific claims and links with the appropriate local expert. Run node scripts/check-sources.mjs for a dated reference inspection list. A 200 response alone does not establish suitability.
+
+## Release verification and recovery
+
+Deploy the db directory with the application and start it from the repository root. Run npm run migrate before routing traffic to the new release. The health endpoint now checks the ordered migration names, checksums and core columns. A stale release can return 503 after a schema change. For an upgrade, drain the previous version and keep its matching snapshot until the new build passes verification. An intentional display pause can leave health green while research endpoints return 503.
+
+The validation workflow creates a synthetic catalog, dumps the isolated service, restores into a fresh database, compares table contents and sequence values and reruns migrations. This exercise covers the disposable service only. Keep encrypted production backups off the host, monitor job completion and periodically restore a real backup on an isolated system with mail and outbound integrations disabled. Record the date, restore duration, last recovered transaction and operator sign-off. Never point the regression or restore drill at production.
+
+Use /admin/decisions to look up published entries. Correct the title, summary and body together. A stale form requires a fresh review. A withdrawal removes the record and prior corrections from public display. Its public notice, kind and numeric record ID remain in /corrections and /api/v1/changes. Do not put protected details in a reason. External consumers should reconcile their stored IDs against the current feed as well as reading changes.

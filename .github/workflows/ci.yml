@@ -25,8 +25,8 @@ jobs:
       PUBLIC_ORIGIN: http://localhost:3000
       PUBLICATION_ENABLED: 'false'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
       - run: npm ci --no-audit --no-fund
@@ -38,5 +38,12 @@ jobs:
         run: |
           npm start > /tmp/frl.log 2>&1 &
           node scripts/smoke.mjs || { cat /tmp/frl.log; exit 1; }
+          node scripts/check-public.mjs
           node scripts/check-graph.mjs
           FRL_TEST_DB=isolated node --experimental-strip-types scripts/regression.mjs
+      - name: Restore disposable PostgreSQL backup and compare data
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          docker exec -i -e FRL_TEST_DB=isolated "$PG_CONTAINER" sh < scripts/restore-drill.sh
+          DATABASE_URL=postgresql://frl:test-only@localhost:5432/frl_restore_test npm run migrate

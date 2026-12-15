@@ -1,1 +1,27 @@
-import {query} from '../../../lib/db';export const dynamic='force-dynamic';export async function GET(){try{await query('SELECT 1 FROM records LIMIT 1');return Response.json({status:'ok'});}catch{return Response.json({status:'unavailable'},{status:503});}}
+import { query } from '../../../lib/db';
+import { outageHeaders } from '../../../lib/site.mjs';
+import { migrationManifest, schemaMatches } from '../../../lib/schema.mjs';
+
+export const dynamic = 'force-dynamic';
+let expected: ReturnType<typeof migrationManifest> | undefined;
+export async function GET() {
+  try {
+    expected ??= migrationManifest();
+    const applied = await query(
+      'SELECT name,checksum FROM frl_migrations ORDER BY name',
+    );
+    if (!schemaMatches(expected, applied)) throw Error('Migration mismatch');
+    // Validate critical columns even when the database has no published data.
+    await query(`SELECT r.author_credit,c.previous_summary,g.digest,a.verified_at,s.share_text
+     FROM records r, record_changes c, guide_reviews g, accounts a, submissions s LIMIT 0`);
+    return Response.json(
+      { status: 'ok' },
+      { headers: { 'Cache-Control': 'no-store' } },
+    );
+  } catch {
+    return Response.json(
+      { status: 'unavailable' },
+      { status: 503, headers: outageHeaders },
+    );
+  }
+}

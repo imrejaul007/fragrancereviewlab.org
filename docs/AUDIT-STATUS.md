@@ -44,3 +44,12 @@ The original audit used an empty database. Always compare the link crawl in that
 | 36 | Shared validated site origin | Set the correct value at both build and runtime. |
 | 37 | Smaller mobile header, skip link and focus styling | Manual keyboard and screen reader review remains pending. |
 | 38 | Open Graph metadata for core pages and evidence records | Verify social previews after deployment. |
+
+## Follow-up on 15 December 2026
+
+- Phase 9 added buyer-first navigation, project and contact disclosures, multilingual search checks and a sitemap entry for About.
+- Phase 10 added a dated correction register, withdrawal feed, stale revision checks and private title and summary history. Deploy migration 009 before serving this release.
+- Phase 11 removed fixed cutoffs in staff queues, made published records searchable by reviewers and restricted new parent links to published companies.
+- Phase 12 added migration-aware readiness, public checks against the built application and a disposable PostgreSQL restore drill. Production restoration, mail delivery and public monitoring remain unverified.
+
+The target domain did not resolve in the public DNS check and the registry lookup returned no matching object. The Hostinger portfolio search also returned no match. Confirm the registered domain before setting canonical URLs or connecting production data. No ownership, registration, governance, translation or technical approval is implied by CI.
