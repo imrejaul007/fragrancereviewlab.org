@@ -1,3 +1,4 @@
+import { queue, type Filters } from '../queue';
 import { redirect } from 'next/navigation';
 import { user } from '../../../lib/auth';
 import { query } from '../../../lib/db';
@@ -11,27 +12,50 @@ export const metadata = {
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ message?: string }>;
+  searchParams: Promise<Filters>;
 }) {
   const me = await user();
   if (!me || me.role === 'consumer') redirect('/account');
-  const samples = await query(
-    'SELECT s.id,s.sample_code,s.batch,s.acquisition,s.acquired_on,r.title FROM samples s JOIN records r ON r.id=s.product_id ORDER BY s.id DESC LIMIT 100',
+  const p = await searchParams;
+  const path = '/admin/research';
+  const { items: samples, nav: sampleNav } = await queue(
+    path,
+    p,
+    'samples',
+    'samples',
+    'SELECT s.id,s.sample_code,s.batch,s.acquisition,s.acquired_on,r.title FROM samples s JOIN records r ON r.id=s.product_id ORDER BY s.id DESC',
   );
   const events = await query(
-    'SELECT sample_id,event,occurred_at FROM custody_events ORDER BY id DESC LIMIT 200',
+    'SELECT sample_id,event,occurred_at FROM custody_events WHERE sample_id=ANY($1::bigint[]) ORDER BY occurred_at DESC,id DESC',
+    [samples.map((r) => r.id)],
   );
-  const companies = await query(
-    "SELECT id,title,affiliation FROM records WHERE kind='company' AND status='published' ORDER BY title LIMIT 100",
+  const { items: companies, nav: companyNav } = await queue(
+    path,
+    p,
+    'companies',
+    'companies',
+    "SELECT id,title,affiliation FROM records WHERE kind='company' AND status='published' ORDER BY title,id",
   );
-  const products = await query(
-    "SELECT id,title FROM records WHERE kind='product' ORDER BY title LIMIT 100",
+  const { items: products, nav: productNav } = await queue(
+    path,
+    p,
+    'products',
+    'products',
+    "SELECT id,title FROM records WHERE kind='product' AND status<>'withdrawn' ORDER BY title,id",
   );
-  const evidence = await query(
-    "SELECT id,title,parent_id FROM records WHERE status='published' AND kind IN ('test','document','research') AND parent_id IS NOT NULL ORDER BY id DESC LIMIT 200",
+  const { items: evidence, nav: evidenceNav } = await queue(
+    path,
+    p,
+    'evidence',
+    'linked sources',
+    `SELECT id,title,parent_id FROM records WHERE status='published' AND kind IN ('test','document','research') AND parent_id IS NOT NULL AND EXISTS (SELECT 1 FROM jsonb_array_elements(evidence) item WHERE item->>'status' IN ('independent','issuer-verified')) ORDER BY id DESC`,
   );
-  const assessments = await query(
-    "SELECT a.*,r.title FROM assessments a JOIN records r ON r.id=a.company_id WHERE a.status='draft' ORDER BY a.id DESC LIMIT 100",
+  const { items: assessments, nav: assessmentNav } = await queue(
+    path,
+    p,
+    'assessments',
+    'assessments',
+    "SELECT a.*,r.title FROM assessments a JOIN records r ON r.id=a.company_id WHERE a.status='draft' ORDER BY a.id DESC",
   );
   return (
     <>
@@ -39,12 +63,11 @@ export default async function Page({
       <p>
         <a href="/admin">Back to editorial workspace</a>
       </p>
-      {(await searchParams).message && (
-        <p role="status">{(await searchParams).message}</p>
-      )}
+      {p.message && <p role="status">{p.message}</p>}
       {me.role === 'editor' && (
         <>
-          <h2>Register a purchased or donated sample</h2>
+          <h2 id="products">Register a purchased or donated sample</h2>
+          {productNav}
           <form action={addSample}>
             <label>
               Product
@@ -84,7 +107,8 @@ export default async function Page({
             </label>
             <button>Register sample</button>
           </form>
-          <h2>Append custody event</h2>
+          <h2 id="samples">Append custody event</h2>
+          {sampleNav}
           <form action={addCustody}>
             <label>
               Sample
@@ -103,11 +127,14 @@ export default async function Page({
             </label>
             <button>Record event</button>
           </form>
-          <h2>Propose company credibility assessment</h2>
+          <h2 id="companies">Propose company credibility assessment</h2>
+          {companyNav}
           <p>
             Only linked published evidence is eligible. Unknown criteria must
             remain blank. Editors must not infer verification from a URL alone.
           </p>
+          <h3 id="evidence">Linked evidence</h3>
+          {evidenceNav}
           <p className="muted">
             {evidence
               .map(
@@ -122,7 +149,7 @@ export default async function Page({
                 <option value="">Select</option>
                 {companies.map((r) => (
                   <option key={r.id} value={r.id}>
-                    {r.title} — {r.affiliation}
+                    #{r.id} · {r.title} — {r.affiliation}
                   </option>
                 ))}
               </select>
@@ -170,7 +197,8 @@ export default async function Page({
           </form>
         </>
       )}
-      <h2>Sample register</h2>
+      <h2 id={me.role === 'editor' ? undefined : 'samples'}>Sample register</h2>
+      {me.role !== 'editor' && sampleNav}
       {samples.map((r) => (
         <article key={r.id}>
           <h3>
@@ -191,7 +219,8 @@ export default async function Page({
           </ul>
         </article>
       ))}
-      <h2>Assessment review queue</h2>
+      <h2 id="assessments">Assessment review queue</h2>
+      {assessmentNav}
       {assessments.map((r) => (
         <article key={r.id}>
           <h3>{r.title}</h3>

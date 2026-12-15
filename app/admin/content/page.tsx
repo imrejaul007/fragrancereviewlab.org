@@ -15,7 +15,8 @@ export default async function Page() {
   const me = await user();
   if (!me || me.role === 'consumer') redirect('/account');
   const rows = await query(
-    'SELECT * FROM guide_reviews ORDER BY id DESC LIMIT 500',
+    'SELECT * FROM guide_reviews WHERE digest=ANY($1::text[])',
+    [[...guides, ...translations].map((g) => guideDigest(g))],
   );
   const current = [...guides, ...translations].map((g) => ({
     g,

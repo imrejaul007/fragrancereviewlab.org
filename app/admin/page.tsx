@@ -1,6 +1,6 @@
+import { queue, type Filters } from './queue';
 import { redirect } from 'next/navigation';
 import { user } from '../../lib/auth';
-import { query } from '../../lib/db';
 import { sections, categories } from '../../lib/catalog';
 import { draft, moderate } from '../actions';
 export const dynamic = 'force-dynamic';
@@ -11,19 +11,28 @@ export const metadata = {
 export default async function Admin({
   searchParams,
 }: {
-  searchParams: Promise<{ message?: string }>;
+  searchParams: Promise<Filters>;
 }) {
   const me = await user();
   if (!me || me.role === 'consumer') redirect('/account');
-  const rows = await query(
-    "SELECT id,title,summary,body,affiliation,evidence,author_id,kind,slug,parent_id, (SELECT c.title || ' /companies/' || c.slug FROM records c WHERE c.id=records.parent_id AND c.kind='company' AND c.status='published') AS parent_company FROM records WHERE status='draft' ORDER BY created_at DESC LIMIT 100",
+  const p = await searchParams;
+  const { items: rows, nav: draftNav } = await queue(
+    '/admin',
+    p,
+    'drafts',
+    'drafts',
+    "SELECT id,title,summary,body,affiliation,evidence,author_id,kind,slug,parent_id, (SELECT c.title || ' /companies/' || c.slug FROM records c WHERE c.id=records.parent_id AND c.kind='company' AND c.status='published') AS parent_company FROM records WHERE status='draft' ORDER BY created_at DESC,id DESC",
   );
-  const pending =
+  const { items: pending, nav: pendingNav } =
     me.role === 'reviewer'
-      ? await query(
-          "SELECT s.id,s.kind,s.rating,s.body,s.share_text,s.account_id,r.title FROM submissions s JOIN records r ON r.id=s.record_id WHERE s.status='pending' ORDER BY s.created_at LIMIT 100",
+      ? await queue(
+          '/admin',
+          p,
+          'submissions',
+          'submissions',
+          "SELECT s.id,s.kind,s.rating,s.body,s.share_text,s.account_id,r.title FROM submissions s JOIN records r ON r.id=s.record_id WHERE s.status='pending' ORDER BY s.created_at,s.id",
         )
-      : [];
+      : { items: [], nav: null };
   return (
     <>
       <h1>Editorial workspace</h1>
@@ -48,9 +57,7 @@ export default async function Admin({
           : 'disabled pending governance review'}
         .
       </p>
-      {(await searchParams).message && (
-        <p role="status">{(await searchParams).message}</p>
-      )}
+      {p.message && <p role="status">{p.message}</p>}
       {me.role === 'editor' && (
         <form action={draft}>
           <h2>Create research draft</h2>
@@ -114,12 +121,13 @@ export default async function Admin({
           <button>Save draft</button>
         </form>
       )}
-      <h2>Draft queue</h2>
+      <h2 id="drafts">Draft queue</h2>
+      {draftNav}
       {rows.map((r) => (
         <article key={r.id}>
           <h3>{r.title}</h3>
           <p>
-            {r.kind} · {r.slug}
+            #{r.id} · {r.kind} · {r.slug}
           </p>
           {r.kind === 'product' && (
             <p>
@@ -155,7 +163,8 @@ export default async function Admin({
       ))}
       {me.role === 'reviewer' && (
         <>
-          <h2>Pending submissions</h2>
+          <h2 id="submissions">Pending submissions</h2>
+          {pendingNav}
           {pending.map((r) => (
             <article key={r.id}>
               <h3>

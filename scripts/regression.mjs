@@ -1,4 +1,5 @@
 // Only run after the baseline smoke suite in a disposable CI database.
+import { randomBytes, createHash } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
@@ -278,6 +279,44 @@ try {
   assert.match(await get('/corrections?before=' + first.nextBefore), /noindex/);
 
   assert.equal((await read('?offset=10000')).nextOffset, null);
+  // Real HTTP reads with temporary staff sessions in the disposable test database.
+  async function staff(account) {
+    const token = randomBytes(32).toString('hex');
+    await db.query(
+      "INSERT INTO sessions(token_hash,account_id,expires_at) VALUES($1,$2,now()+interval '5 minutes')",
+      [createHash('sha256').update(token).digest('hex'), account.id],
+    );
+    return async (path) => {
+      const response = await fetch(base + path, {
+        headers: { Cookie: 'frl_session=' + token },
+        redirect: 'manual',
+      });
+      assert.equal(response.status, 200, path);
+      return (await response.text()).replace(/<!--[^]*?-->/g, '');
+    };
+  }
+  const reviewPage = await staff(reviewer),
+    editPage = await staff(editor);
+  await db.query(
+    `INSERT INTO records(kind,slug,title,summary,body,author_id) SELECT 'product','draft-'||i,'Item number '||i,'Synthetic','Draft fixture',$1 FROM generate_series(1,101) i`,
+    [editor.id],
+  );
+  assert.match(await reviewPage('/admin?drafts=5'), /draft-1\b/);
+  assert.match(await reviewPage('/admin/decisions?directory=402'), /Sample 1</);
+  assert.match(
+    await reviewPage('/admin/decisions?q=test-10050&id=' + penultimate.nextAfter),
+    /Corrected summary/,
+  );
+  assert.match(
+    await editPage('/admin/research?companies=5&products=5'),
+    /Previous companies/,
+  );
+  await db.query(
+    `INSERT INTO guide_reviews(slug,digest,editor_id,source_notes) SELECT 'old-'||i,repeat('0',64),$1,'Historical' FROM generate_series(1,501) i`,
+    [editor.id],
+  );
+  assert.match(await reviewPage('/admin/content'), /Fixture only/);
+  console.log('Passed staff queue, record finder and exact revision tests');
   await start(3092, {
     DATABASE_URL: 'postgresql://invalid@127.0.0.1:1/absent',
   });

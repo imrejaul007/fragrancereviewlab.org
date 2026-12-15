@@ -132,7 +132,18 @@ export async function draft(f: FormData) {
     if (!company) go('/admin', 'No published company found for this product.');
     parent = company.id;
   }
-  if (parent && !/^\d+$/.test(parent)) go('/admin', 'Invalid parent ID.');
+  if (
+    parent &&
+    (kind === 'company' ||
+      !/^[1-9]\d{0,17}$/.test(parent) ||
+      !(
+        await query(
+          "SELECT id FROM records WHERE id=$1 AND status='published' AND kind='company'",
+          [parent],
+        )
+      ).length)
+  )
+    go('/admin', 'Parent must be a published company.');
   let evidence: any;
   try {
     evidence = JSON.parse(str(f, 'evidence', 20000));
@@ -211,12 +222,20 @@ export async function moderate(f: FormData) {
         throw Error('Governance approval required');
       const result = await c.query(
         type === 'record'
-          ? 'SELECT kind,COALESCE(parent_id,id) AS company FROM records WHERE id=$1 FOR UPDATE'
-          : "SELECT s.kind,COALESCE(r.parent_id,r.id) AS company FROM submissions s JOIN records r ON r.id=s.record_id WHERE s.id=$1 AND r.status='published' FOR UPDATE",
+          ? 'SELECT kind,parent_id,COALESCE(parent_id,id) AS company FROM records WHERE id=$1 FOR UPDATE'
+          : "SELECT s.kind,r.parent_id,COALESCE(r.parent_id,r.id) AS company FROM submissions s JOIN records r ON r.id=s.record_id WHERE s.id=$1 AND r.status='published' FOR UPDATE",
         [id],
       );
       const target = result.rows[0];
       if (!target) throw Error('Missing record');
+      if (target.parent_id) {
+        const parent = await c.query(
+          "SELECT id FROM records WHERE id=$1 AND status='published' AND kind='company' FOR SHARE",
+          [target.parent_id],
+        );
+        if (!parent.rowCount)
+          throw Error('A published parent company is required');
+      }
       await eligible(c, me.id, target.company);
       if (
         type === 'record' &&

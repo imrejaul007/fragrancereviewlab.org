@@ -1,3 +1,4 @@
+import { queue, type Filters } from '../queue';
 import { user } from '../../../lib/auth';
 import { query } from '../../../lib/db';
 import { redirect } from 'next/navigation';
@@ -9,11 +10,20 @@ export const metadata = {
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ id?: string; done?: string }>;
+  searchParams: Promise<Filters>;
 }) {
   const me = await user();
   if (me?.role !== 'reviewer') redirect('/account');
   const p = await searchParams;
+  const q = typeof p.q === 'string' ? p.q.trim().slice(0, 100) : '';
+  const directory = await queue(
+    '/admin/decisions',
+    p,
+    'directory',
+    'published records',
+    `SELECT id,title,slug,kind,parent_id FROM records WHERE status='published' AND ($1='' OR id::text=$1 OR strpos(lower(title || ' ' || slug),lower($1))>0) ORDER BY id DESC`,
+    [q],
+  );
   const id = /^[1-9]\d{0,17}$/.test(p.id ?? '') ? p.id : null;
   const [r] = id
     ? await query(
@@ -21,12 +31,16 @@ export default async function Page({
         [id],
       )
     : [];
-  const items = r
-    ? await query(
+  const replies = r
+    ? await queue(
+        '/admin/decisions',
+        p,
+        'replies',
+        'responses',
         "SELECT id,kind,body,purchase_status FROM submissions WHERE record_id=$1 AND status='published' ORDER BY id DESC",
         [r.id],
       )
-    : [];
+    : { items: [], nav: null };
   return (
     <>
       <h1>Publication decisions</h1>
@@ -39,9 +53,42 @@ export default async function Page({
         </label>
         <button>Inspect</button>
       </form>
+      <h2 id="directory">Find a published record</h2>
+      <form>
+        <label>
+          Title, slug or ID
+          <input name="q" defaultValue={q} maxLength={100} />
+        </label>
+        <button>Search published records</button>
+      </form>
+      {directory.nav}
+      <ul>
+        {directory.items.map((row) => (
+          <li key={row.id}>
+            <a
+              href={
+                '/admin/decisions?id=' +
+                row.id +
+                '&q=' +
+                encodeURIComponent(q) +
+                '&directory=' +
+                encodeURIComponent(p.directory || '1') +
+                '#inspect'
+              }
+            >
+              #{row.id} · {row.kind} · {row.title}
+            </a>
+            {row.parent_id && <> · Parent #{row.parent_id}</>}
+          </li>
+        ))}
+      </ul>
+      {!directory.items.length && <p>No matching records.</p>}
+      {id && !r && <p>Record unavailable or withdrawn.</p>}
       {r && (
         <>
-          <h2>{r.title}</h2>
+          <h2 id="inspect">
+            {r.title} · #{r.id}
+          </h2>
           <form action={change}>
             <input type="hidden" name="record" value={r.id} />
             <input type="hidden" name="version" value={r.version} />
@@ -77,7 +124,9 @@ export default async function Page({
               Withdraw record
             </button>
           </form>
-          {items.map((s) => (
+          <h2 id="replies">Published submissions</h2>
+          {replies.nav}
+          {replies.items.map((s) => (
             <article key={s.id}>
               <h3>
                 {s.kind} · {s.purchase_status}

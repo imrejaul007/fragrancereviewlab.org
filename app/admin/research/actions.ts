@@ -40,7 +40,7 @@ export async function addSample(f: FormData) {
     done('Invalid sample details.');
   await transaction(async (c) => {
     const r = await c.query(
-      "INSERT INTO samples(product_id,sample_code,batch,acquisition,acquired_on,custodian_id) SELECT id,$2,$3,$4,$5,$6 FROM records WHERE id=$1 AND kind='product' RETURNING id",
+      "INSERT INTO samples(product_id,sample_code,batch,acquisition,acquired_on,custodian_id) SELECT id,$2,$3,$4,$5,$6 FROM records WHERE id=$1 AND kind='product' AND status<>'withdrawn' RETURNING id",
       [product, code, batch || null, acq, date, me.id],
     );
     if (!r.rowCount) throw Error('Product not found');
