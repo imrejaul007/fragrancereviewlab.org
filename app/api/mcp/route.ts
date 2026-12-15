@@ -1,3 +1,4 @@
+import { changes, validCursor } from '../../../lib/changes';
 import { siteOrigin, visible } from '../../../lib/site.mjs';
 import { publicRecord, search, credibility } from '../../../lib/records';
 import { publishedGuidance, publishedChecklists } from '../../../lib/education';
@@ -22,6 +23,15 @@ const tools = [
     inputSchema: {
       type: 'object',
       properties: { q: { type: 'string' }, locale: { type: 'string' } },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'get_changes',
+    description: 'Get public corrections and withdrawals. Remove withdrawn record IDs. Pass nextBefore as before for older notices.',
+    inputSchema: {
+      type: 'object',
+      properties: { before: { type: 'string', pattern: '^[1-9][0-9]{0,18}$' } },
       additionalProperties: false,
     },
   },
@@ -148,6 +158,10 @@ export async function POST(req: Request) {
       data = await publishedGuidance(s('q'), s('category'), s('country'), s('slug'));
     } else if (name === 'search_approved_checklists') {
       data = await publishedChecklists(s('locale'), s('q'));
+    } else if (name === 'get_changes') {
+      if (Object.hasOwn(args, 'before') && !validCursor(args.before))
+        return error(m.id, -32602, 'Invalid cursor');
+      data = await changes(args.before);
     } else if (name === 'search_records') {
       if (
         s('after') &&

@@ -27,6 +27,7 @@ export default function Page() {
         JSON-RPC. Client interoperability testing is ongoing.
       </p>
       <h2>Search reviewed education</h2>
+      <p><Link href="/reviewed-guides">Browse and filter reviewed guides</Link> by keyword, topic and destination.</p>
       <p>Use <code>/api/v1/guides</code> or <code>search_approved_guides</code> with a query, slug, category or two-letter country code. A country filter returns dedicated guides only. Search methods, questions, answers and source titles using <code>q</code>.</p>
       <p>Use <code>/api/v1/checklists?locale=fr</code> or <code>search_approved_checklists</code> for short translated checklists. Each entry links to the English source and its translated checklist. Both revisions require approval.</p>
       <h2>Find and cite a record</h2>
@@ -39,7 +40,7 @@ export default function Page() {
       </p>
       <p>
         Call initialize and tools/list, then search_records, get_record,
-        get_company_credibility or search_approved_guides. Read
+        get_company_credibility, get_changes, search_approved_checklists or search_approved_guides. Read
         structuredContent.data and nextAfter. A missing company, an unrated
         company and a service error have different meanings. Never infer a
         negative rating from missing data.
@@ -49,7 +50,7 @@ export default function Page() {
       <h2>Track corrections and withdrawals</h2>
       <p>
         <a href="/api/v1/changes">Recent changes JSON</a> returns the latest 25
-        public notices. For older entries pass <code>before</code> with the
+        public notices. The MCP tool <code>get_changes</code> returns the same page in <code>structuredContent.data</code>. For older entries pass <code>before</code> with the
         returned <code>nextBefore</code> until it is null. Match{' '}
         <code>record_id</code> to the research feed. Refresh corrected entries
         and remove withdrawn ones. Withdrawal notices omit the original title

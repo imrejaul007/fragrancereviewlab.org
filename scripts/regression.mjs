@@ -114,6 +114,11 @@ try {
   assert.doesNotMatch(await get('/guides?country=DZ'), /href="\/guides\/ifra-certificate"/);
   const fullText = JSON.parse(await get('/api/v1/guides?q=universal%20suitability')).guides;
   assert.equal(fullText.length, 1);
+  const reviewed = await get('/reviewed-guides?q=universal%20suitability');
+  assert.match(reviewed, /href="\/guides\/ifra-certificate"/);
+  assert.match(reviewed, /noindex/);
+  assert.match(await get('/reviewed-guides?country=dz'), /No approved guides match/);
+  await get('/reviewed-guides?page=2', 404);
   assert.deepEqual((await tool('search_approved_guides', { q: 'universal suitability' })).structuredContent.data, fullText);
   assert.deepEqual(JSON.parse(await get('/api/v1/guides?country=dz')).guides, []);
   await get('/api/v1/guides?country=zz&country=dz', 400);
@@ -218,6 +223,7 @@ try {
 
   await db.query("UPDATE records SET title='Café Oudh' WHERE slug='test-2'");
   for (const q of ['cafe زيت العود', 'Café عود']) {
+    assert.match(await get('/compare?q=' + encodeURIComponent(q)), /Café Oudh/);
     assert.equal(
       (await read('?q=' + encodeURIComponent(q))).records[0].slug,
       'test-2',
@@ -254,6 +260,9 @@ try {
   assert.doesNotMatch(await get('/corrections'), /noindex/);
   assert.match(await get('/sitemaps/base.xml'), /corrections</);
   const change = (await feed()).items[0];
+  const changesPage = (await tool('get_changes')).structuredContent.data;
+  assert.deepEqual(changesPage.items, [change]);
+  assert.deepEqual((await tool('get_changes', {before: change.id})).structuredContent.data.items, []);
   assert.equal(change.url, corrected.url);
   assert.deepEqual(Object.keys(change).sort(), [
     'changed_at',
@@ -279,6 +288,7 @@ try {
   await db.query('COMMIT');
   await get('/companies/test-10051', 404);
   const notices = await feed();
+  assert.deepEqual((await tool('get_changes')).structuredContent.data.items, notices.items);
   assert.equal(notices.items.length, 1);
   assert.equal(notices.items[0].operation, 'withdraw');
   assert.equal(notices.items[0].url, null);
@@ -381,6 +391,7 @@ try {
   ])
     await get(path, 503);
   assert.equal((await tool('search_approved_guides')).isError, true);
+  assert.equal((await tool('get_changes')).isError, true);
   await get('/methodology');
   await start(3093, { PUBLIC_DISPLAY_ENABLED: 'false' });
   for (const path of [

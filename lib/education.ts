@@ -1,6 +1,6 @@
-import { approvedGuides } from './guide-publication';
+import { approvedGuides, filterApproved } from './guide-publication';
 import { approvedTranslations } from './languages';
-import { countryForGuide, searchGuides } from './guides';
+import { countryForGuide } from './guides';
 import { absolute } from './site.mjs';
 import { matches } from './terms.mjs';
 
@@ -8,10 +8,7 @@ export async function publishedGuidance(
   q = '', category = '', country = '', slug = '',
 ) {
   const approved = await approvedGuides();
-  if (!approved.length) return [];
-  const hits = new Set(searchGuides(q, category, country.toUpperCase()).map(g => g.slug));
-  return approved
-    .filter(g => (!slug || g.slug === slug) && hits.has(g.slug))
+  return filterApproved(approved, q, category, country, slug)
     .map(g => ({
       ...g,
       country: countryForGuide(g.slug) ?? null,

@@ -1,6 +1,7 @@
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { query } from '../../lib/db';
-import { positivePage } from '../../lib/terms.mjs';
+import { positivePage, searchPattern } from '../../lib/terms.mjs';
 export const dynamic = 'force-dynamic';
 export const metadata = {
   title: 'Compare research records',
@@ -29,9 +30,12 @@ export default async function Compare({
   const list = await query(
     'SELECT id,title,kind ' +
       base +
-      "AND title ILIKE '%'||$1||'%' ORDER BY title,id LIMIT 21 OFFSET $2",
-    [q, (page - 1) * 20],
+      `AND normalize(regexp_replace(normalize(title || ' ' || summary, NFKD),
+       U&'[\\0300-\\036f]', '', 'g'), NFC) ~* ALL($1::text[])
+       ORDER BY title,id LIMIT 21 OFFSET $2`,
+    [searchPattern(q), (page - 1) * 20],
   );
+  if (page > 1 && !list.length) notFound();
   const selected = ids.length
     ? await query(
         'SELECT id,title,kind,summary,country,category,affiliation,evidence ' +

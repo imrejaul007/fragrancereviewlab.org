@@ -1,6 +1,6 @@
 import { visible } from './site.mjs';
 import { query } from './db';
-import { guides } from './guides';
+import { guides, searchGuides } from './guides';
 import { eligibleGuide, guideDigest } from './guide-policy.mjs';
 export { guideDigest };
 export async function approvedGuides() {
@@ -26,4 +26,14 @@ export async function approvedGuides() {
 }
 export async function approvedGuide(slug: string) {
   return (await approvedGuides()).find((g) => g.slug === slug);
+}
+
+export function filterApproved(
+  approved: Awaited<ReturnType<typeof approvedGuides>>,
+  q = '', category = '', country = '', slug = '',
+) {
+  const matches = new Set(
+    searchGuides(q, category, country.toUpperCase()).map(g => g.slug),
+  );
+  return approved.filter(g => matches.has(g.slug) && (!slug || g.slug === slug));
 }
