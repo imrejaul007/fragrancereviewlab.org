@@ -2,23 +2,13 @@ import {
   randomBytes,
   createHash,
   createHmac,
-  scryptSync,
-  timingSafeEqual,
 } from 'node:crypto';
 import { cookies, headers } from 'next/headers';
 import { query } from './db';
 export function hash(v: string) {
   return createHash('sha256').update(v).digest('hex');
 }
-export function password(v: string) {
-  const salt = randomBytes(16).toString('hex');
-  return salt + ':' + scryptSync(v, salt, 64).toString('hex');
-}
-export function verify(v: string, h: string) {
-  const [salt, key] = h.split(':');
-  if (!salt || !key || key.length !== 128) return false;
-  return timingSafeEqual(Buffer.from(key, 'hex'), scryptSync(v, salt, 64));
-}
+export { password, verify } from './password.mjs';
 export async function user() {
   const t = (await cookies()).get('frl_session')?.value;
   if (!t) return null;

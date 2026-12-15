@@ -1,3 +1,4 @@
+import { checkOperations } from './check-operations.mjs';
 import { checkDistribution } from './check-distribution.mjs';
 import { checkInvestigations } from './check-investigations.mjs';
 // Only run after the baseline smoke suite in a disposable CI database.
@@ -84,6 +85,7 @@ try {
     (await db.query('SELECT count(*) AS n FROM records')).rows[0].n,
     '0',
   );
+  await checkOperations(db);
   await start(3091, {});
   assert.match(await get('/companies'), /noindex/);
   assert.doesNotMatch(await get('/sitemap.xml'), /companies</);

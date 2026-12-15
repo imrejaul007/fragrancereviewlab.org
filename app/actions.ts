@@ -28,12 +28,12 @@ async function origin() {
 export async function authenticate(f: FormData) {
   await origin();
   const email = str(f, 'email', 254).toLowerCase(),
-    pass = str(f, 'password', 128),
+    pass = str(f, 'password', 129),
     name = str(f, 'name', 80);
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || pass.length < 12)
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || pass.length < 12 || pass.length > 128)
     go(
       '/account',
-      'Use a valid email and a password with at least 12 characters.',
+      'Use a valid email and a password with 12 to 128 characters.',
     );
   if (
     !(await throttle('auth', email, 8)) ||
