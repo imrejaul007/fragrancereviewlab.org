@@ -36,7 +36,7 @@ export async function search({
   const rows = await query(
     `SELECT ${recordFields} FROM records
  WHERE status='published' AND ($1='' OR kind=$1) AND ($2='' OR country=$2)
- AND ($3='' OR category=$3) AND (title || ' ' || summary) ~* ALL($4::text[])
+ AND ($3='' OR category=$3) AND normalize(regexp_replace(normalize(title || ' ' || summary, NFKD), U&'[\\0300-\\036f]', '', 'g'), NFC) ~* ALL($4::text[])
  AND id > $5::bigint ORDER BY id LIMIT $6 OFFSET $7`,
     [
       kind,

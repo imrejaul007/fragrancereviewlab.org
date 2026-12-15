@@ -26,3 +26,11 @@ test('origin rejects non-HTTPS public sites and path fragments', () => {
   ])
     assert.throws(() => validateOrigin(bad));
 });
+test('guide and directory queries normalize multi-word Arabic and accents before tokenizing', () => {
+  for (const phrase of ['زيت   العود', 'عود', 'oudh']) {
+    assert.deepEqual(searchPattern(phrase), searchPattern('oud'));
+    assert.ok(matches('oud', phrase));
+  }
+  assert.deepEqual(searchPattern('Café بخور'), searchPattern('cafe bakhoor'));
+  assert.equal(matches('وعود', 'oud'), false);
+});

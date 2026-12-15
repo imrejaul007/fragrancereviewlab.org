@@ -51,6 +51,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </p>
           </div>
           <div>
+            <Link href="/about">About and contact</Link>
             <Link href="/governance">Governance &amp; funding</Link>
             <Link href="/privacy">Privacy</Link>
             <Link href="/review-policy">Review policy</Link>

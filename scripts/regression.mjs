@@ -174,6 +174,13 @@ try {
   assert.match(await get('/languages/fr'), /noindex/);
   assert.doesNotMatch(await get('/sitemaps/base.xml'), /languages\/fr/);
   const r = last.records[0];
+  await db.query("UPDATE records SET title='Café Oudh' WHERE slug='test-2'");
+  for (const q of ['cafe زيت العود', 'Café عود']) {
+    assert.equal(
+      (await read('?q=' + encodeURIComponent(q))).records[0].slug,
+      'test-2',
+    );
+  }
   await db.query('BEGIN');
   await updateRecord(
     db,

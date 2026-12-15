@@ -36,6 +36,7 @@ export async function sitemap(file?: string) {
     );
     const paths = [
       '/',
+      '/about',
       '/methodology',
       '/governance',
       '/review-policy',

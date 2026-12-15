@@ -13,6 +13,8 @@ for (let i = 0; i < 30; i++) {
 }
 assert.ok(ready, 'Server failed health readiness');
 const checks = [
+  ['/about','How can I flag an error'],
+  ['/','How to check a fragrance supplier'],
   ['/companies', 'No published records'],
   ['/api/v1/records', '"records":[]'],
   ['/sitemap.xml', 'methodology'],

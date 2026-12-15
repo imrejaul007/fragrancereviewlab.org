@@ -1,4 +1,5 @@
 import { contact } from '../../lib/accounts';
+export const dynamic = 'force-dynamic';
 export const metadata = {
   title: 'Account privacy and deletion',
   robots: { index: false, follow: true },

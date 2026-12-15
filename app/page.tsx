@@ -18,34 +18,23 @@ export default function Home() {
       />
       <section className="hero">
         <div className="eyebrow">A global research initiative in formation</div>
-        <h1>Trust should be earned through evidence.</h1>
+        <h1>How to check a fragrance supplier</h1>
         <p>
-          Explore fragrance companies, product reviews, scientific testing,
-          safety documentation and consumer experiences. We distinguish verified
-          findings from claims and unanswered questions.
+          Before you order, check the seller’s identity, compare batch documents
+          and decide what a sample can tell you. Fragrance Review Lab explains
+          each step and the evidence behind it.
         </p>
-        <form className="inline" action="/companies">
-          <input
-            aria-label="Search companies"
-            name="q"
-            placeholder="Search fragrance companies"
-          />
-          <button>Explore directory</button>
-        </form>
+        <div className="inline">
+          <Link className="button" href="/methodology">
+            See how we review evidence
+          </Link>
+          <Link href="/about">About the project</Link>
+        </div>
       </section>
       <div className="notice">
         <strong>Research status:</strong> No product or company is rated until
         supporting evidence is reviewed. This platform does not claim accredited
         laboratory or registered nonprofit status.
-      </div>
-      <h2>Explore the research platform</h2>
-      <div className="grid">
-        {Object.entries(sections).map(([key, s]) => (
-          <Link className="panel" key={key} href={'/' + key}>
-            <h2>{s.title}</h2>
-            <p>{s.description}</p>
-          </Link>
-        ))}
       </div>
       <h2>How to verify a fragrance supplier before buying</h2>
       <p>
@@ -123,6 +112,23 @@ export default function Home() {
             href={{ pathname: '/products', query: { category: c } }}
           >
             {c}
+          </Link>
+        ))}
+      </div>
+      <h2>Explore the research platform</h2>
+      <form className="inline" action="/companies">
+        <input
+          aria-label="Search companies"
+          name="q"
+          placeholder="Search fragrance companies"
+        />
+        <button>Explore directory</button>
+      </form>
+      <div className="grid">
+        {Object.entries(sections).map(([key, s]) => (
+          <Link className="panel" key={key} href={'/' + key}>
+            <h2>{s.title}</h2>
+            <p>{s.description}</p>
           </Link>
         ))}
       </div>
