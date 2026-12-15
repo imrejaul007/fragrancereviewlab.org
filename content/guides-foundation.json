@@ -29,13 +29,13 @@
     "answer": "Limit the conclusion or repeat sampling; do not claim authenticated identity.",
     "sources": [
       {
-        "title": "ISO/IEC 17025",
-        "url": "https://www.iso.org/standard/17025"
+        "title": "ISO/IEC 17025:2017 · Laboratory competence, scope only",
+        "url": "https://committee.iso.org/standard/17025"
       }
     ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.1",
+    "updated": "2026-12-15"
   },
   {
     "slug": "blind-sensory-testing",
@@ -48,13 +48,13 @@
     "answer": "No. Report panel preference, agreement and testing conditions separately.",
     "sources": [
       {
-        "title": "ISO/IEC 17025",
-        "url": "https://www.iso.org/standard/17025"
+        "title": "ISO/IEC 17025:2017 · Laboratory competence, scope only",
+        "url": "https://committee.iso.org/standard/17025"
       }
     ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.1",
+    "updated": "2026-12-15"
   },
   {
     "slug": "lab-accreditation",
@@ -67,17 +67,17 @@
     "answer": "No. Check the applicable scope and report designation.",
     "sources": [
       {
-        "title": "ISO/IEC 17025",
-        "url": "https://www.iso.org/standard/17025"
+        "title": "ISO/IEC 17025:2017 · Laboratory competence, scope only",
+        "url": "https://committee.iso.org/standard/17025"
       },
       {
-        "title": "ILAC accreditation body directory",
-        "url": "https://ilac.org/signatory-search/"
+        "title": "ILAC · How to locate an accreditation body",
+        "url": "https://ilac.org/contact-us/"
       }
     ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.1",
+    "updated": "2026-12-15"
   },
   {
     "slug": "gc-ms-report",
@@ -90,13 +90,13 @@
     "answer": "Not alone. It must be interpreted alongside identity, exposure, reference and other evidence.",
     "sources": [
       {
-        "title": "ISO/IEC 17025",
-        "url": "https://www.iso.org/standard/17025"
+        "title": "ISO/IEC 17025:2017 · Laboratory competence, scope only",
+        "url": "https://committee.iso.org/standard/17025"
       }
     ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.1",
+    "updated": "2026-12-15"
   },
   {
     "slug": "batch-consistency",
@@ -109,13 +109,13 @@
     "answer": "There is no universal number; define sampling by intended inference and risk.",
     "sources": [
       {
-        "title": "ISO/IEC 17025",
-        "url": "https://www.iso.org/standard/17025"
+        "title": "ISO/IEC 17025:2017 · Laboratory competence, scope only",
+        "url": "https://committee.iso.org/standard/17025"
       }
     ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.1",
+    "updated": "2026-12-15"
   },
   {
     "slug": "stability-testing",
@@ -128,13 +128,13 @@
     "answer": "No. A time-bound stability study is needed.",
     "sources": [
       {
-        "title": "ISO/IEC 17025",
-        "url": "https://www.iso.org/standard/17025"
+        "title": "ISO/IEC 17025:2017 · Laboratory competence, scope only",
+        "url": "https://committee.iso.org/standard/17025"
       }
     ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.1",
+    "updated": "2026-12-15"
   },
   {
     "slug": "measurement-uncertainty",
@@ -147,13 +147,13 @@
     "answer": "The method did not detect the analyte under stated conditions; it is not proof of absence.",
     "sources": [
       {
-        "title": "ISO/IEC 17025",
-        "url": "https://www.iso.org/standard/17025"
+        "title": "ISO/IEC 17025:2017 · Laboratory competence, scope only",
+        "url": "https://committee.iso.org/standard/17025"
       }
     ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.1",
+    "updated": "2026-12-15"
   },
   {
     "slug": "ifra-certificate",
@@ -189,17 +189,17 @@
     "answer": "No. Their purposes and information differ.",
     "sources": [
       {
-        "title": "OSHA Hazard Communication FAQ",
-        "url": "https://www.osha.gov/hazcom/faq"
+        "title": "OSHA · Safety data sheet briefing (PDF)",
+        "url": "https://www.osha.gov/sites/default/files/publications/OSHA3514.pdf"
       },
       {
-        "title": "ECHA safety data sheets",
-        "url": "https://echa.europa.eu/safety-data-sheets"
+        "title": "ECHA · Safety data sheet compilation, version 4.0 (2020)",
+        "url": "https://echa.europa.eu/documents/10162/2324906/sds_en.pdf/01c29e23-2cbe-49c0-aca7-72f22e101e20#page=21"
       }
     ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.1",
+    "updated": "2026-12-15"
   },
   {
     "slug": "certificate-of-analysis",
@@ -231,13 +231,13 @@
     "answer": "No; technical performance guidance and hazard communication serve different functions.",
     "sources": [
       {
-        "title": "ECHA safety data sheets",
-        "url": "https://echa.europa.eu/safety-data-sheets"
+        "title": "ECHA · Safety data sheet compilation, version 4.0 (2020)",
+        "url": "https://echa.europa.eu/documents/10162/2324906/sds_en.pdf/01c29e23-2cbe-49c0-aca7-72f22e101e20#page=21"
       }
     ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.1",
+    "updated": "2026-12-15"
   },
   {
     "slug": "allergen-declarations",
@@ -456,13 +456,13 @@
         "url": "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
       },
       {
-        "title": "ECHA safety data sheets",
-        "url": "https://echa.europa.eu/safety-data-sheets"
+        "title": "ECHA · Safety data sheet compilation, version 4.0 (2020)",
+        "url": "https://echa.europa.eu/documents/10162/2324906/sds_en.pdf/01c29e23-2cbe-49c0-aca7-72f22e101e20#page=21"
       }
     ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.1",
+    "updated": "2026-12-15"
   },
   {
     "slug": "essential-oil-authenticity",
@@ -494,12 +494,12 @@
     "answer": "Smell alone cannot establish where oud originated. Match the batch to supply records and document any gaps in the chain of custody.",
     "sources": [
       {
-        "title": "CITES decisions",
-        "url": "https://cites.org/eng/dec/index.php"
+        "title": "CITES · Agarwood species working group, PC27 document 25 (2024)",
+        "url": "https://cites.org/sites/default/files/documents/E-PC27-25.pdf#page=1"
       }
     ],
     "status": "draft educational guidance",
-    "version": "1.2",
+    "version": "1.3",
     "updated": "2026-12-15"
   },
   {

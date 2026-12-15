@@ -91,12 +91,13 @@ export default async function Page() {
         </form>
       )}
       <details>
-        <summary>References requiring a manual access check ({followup.urls.length})</summary>
-        <p>The retrieval check on {followup.checkedOn} could not read these references. Check each original and its scope before relying on it. An access error alone cannot establish that a source has moved.</p>
+        <summary>References for independent scope review ({followup.urls.length})</summary>
+        <p>On {followup.checkedOn} the original access flags were revisited using publisher pages and specific documents. Check each source, edition and claim independently before approval.</p>
         <ul>
           {followup.urls.map(url => (
             <li key={url}>
               <a href={url} target="_blank" rel="noreferrer">{new URL(url).hostname} · {guides.find(g => g.sources.some(s => s.url === url))?.sources.find(s => s.url === url)?.title}</a>
+              <p>{followup.checks.find(item => item.url === url)?.note}</p>
               <ul>{guides.filter(g => g.sources.some(s => s.url === url)).map(g => (
                 <li key={g.slug}><a href={'#guide-' + g.slug}>{g.title}</a></li>
               ))}</ul>

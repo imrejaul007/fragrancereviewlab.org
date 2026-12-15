@@ -109,13 +109,13 @@
     "answer": "No; classification depends on the composition and properties.",
     "sources": [
       {
-        "title": "ECHA SDS guidance",
-        "url": "https://echa.europa.eu/safety-data-sheets"
+        "title": "ECHA · Safety data sheet compilation, version 4.0 (2020)",
+        "url": "https://echa.europa.eu/documents/10162/2324906/sds_en.pdf/01c29e23-2cbe-49c0-aca7-72f22e101e20#page=21"
       }
     ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.1",
+    "updated": "2026-12-15"
   },
   {
     "slug": "supplier-payment-risk",
@@ -907,13 +907,13 @@
     "answer": "Confirm the applicable permit route and verify product-specific shipment documents with the importer.",
     "sources": [
       {
-        "title": "Oman Customs import permit",
-        "url": "https://customs.gov.om/en/business-services/permit/permit-to-import-chemical-and-cosmetic-products"
+        "title": "Oman Customs · Chemical and cosmetic import permit",
+        "url": "https://www.customs.gov.om/en/business-services/permit/permit-to-import-chemical-and-cosmetic-products"
       }
     ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.1",
+    "updated": "2026-12-15"
   },
   {
     "slug": "qatar-fragrance-supplier-verification",
@@ -968,32 +968,32 @@
     "answer": "No; check certificate scope and compare retained samples against the delivered lot.",
     "sources": [
       {
-        "title": "Bahrain Ministry of Health FAQs",
-        "url": "https://www.moh.gov.bh/OtherPages/Faq/10?lang=en"
+        "title": "Bahrain Ministry of Health · Customs clearance guidance (2021, PDF)",
+        "url": "https://www.moh.gov.bh/Content/Upload/File/637912388590927493-%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%95%D9%81%D8%B3%D8%A7%D8%AD-%D8%A7%D9%84%D8%AC%D9%85%D8%B1%D9%83%D9%8A-%D8%B9%D9%86-%D9%85%D8%B3%D8%AA%D8%AD%D8%B6%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D9%8A%D9%84-%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%B8%D9%81%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%85%D8%B7%D9%87%D8%B1%D8%A7%D8%AA.pdf#page=3"
       }
     ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.1",
+    "updated": "2026-12-15"
   },
   {
     "slug": "nigeria-fragrance-supplier-verification",
     "title": "How to verify fragrance suppliers in Nigeria",
     "category": "Country buyer research",
     "summary": "Nigerian perfume oil and imported cosmetic suppliers. Suggested local-language inquiry: how to verify perfume oil wholesalers in Lagos",
-    "method": "Use NAFDAC cosmetic guidance to check applicable product registration and responsible importer; obtain a sample, invoice and batch identifier. Compare leakage, packaging and scent performance before ordering resale stock.",
-    "limits": "Registration and online popularity are not independent proof of purity or longevity. Confirm classification of bulk concentrates separately.",
+    "method": "Ask for the product registration reference, registered business and local importer. Compare them with the invoice, product label and batch number. Use the NAFDAC registration portal to identify the process and request confirmation of the current registration directly. Compare the sealed sample with the proposed resale stock.",
+    "limits": "The registration portal describes applications. Confirm the status of a specific product separately. Bulk concentrates can have a different classification.",
     "question": "Is a NAFDAC number enough to trust a seller?",
     "answer": "No; corroborate product and importer identity and assess the actual batch.",
     "sources": [
       {
-        "title": "NAFDAC cosmetics guidelines",
-        "url": "https://nafdac.gov.ng/cosmetics-medical-devices/cosmetics-guidelines/"
+        "title": "NAFDAC · Product registration portal",
+        "url": "https://registration.nafdac.gov.ng/Home/"
       }
     ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.1",
+    "updated": "2026-12-15"
   },
   {
     "slug": "south-africa-fragrance-supplier-verification",
@@ -1120,13 +1120,13 @@
     "answer": "Compruebe su identidad, su función real, los documentos del lote y las muestras antes de comprar.",
     "sources": [
       {
-        "title": "COFEPRIS cosmetic products",
-        "url": "https://www.gob.mx/cofepris/acciones-y-programas/productos-cosmeticos-404020"
+        "title": "COFEPRIS · Cosmetics facility self-assessment guide (Spanish, PDF)",
+        "url": "https://www.gob.mx/cms/uploads/attachment/file/965369/GU_A_AUTOVERIFICACI_N_COSMETICOS.pdf#page=12"
       }
     ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.1",
+    "updated": "2026-12-15"
   },
   {
     "slug": "indonesia-fragrance-supplier-verification",
@@ -1504,13 +1504,13 @@
     "answer": "No. Verifique la identidad y las pruebas del lote de la esencia por separado.",
     "sources": [
       {
-        "title": "ISP Chile — registered and notified cosmetics",
-        "url": "https://www.ispch.gob.cl/anamed/cosmeticos/base-de-datos-cosmeticos-registrados-y-notificados/"
+        "title": "ISP Chile · Cosmetics registration and notification lookup links (page 21)",
+        "url": "https://www.ispch.gob.cl/wp-content/uploads/2025/04/PPT-Cosmeticos.pdf#page=21"
       }
     ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.1",
+    "updated": "2026-12-15"
   },
   {
     "slug": "tanzania-fragrance-supplier-verification",
@@ -1542,13 +1542,13 @@
     "answer": "Not unless the specific certification scope and supporting evidence establish that claim.",
     "sources": [
       {
-        "title": "UNBS — product certification",
-        "url": "https://www.unbs.go.ug/content.php?src=product-certification"
+        "title": "UNBS · Certification marks policy, CERT/POL/04",
+        "url": "https://www.unbs.go.ug/attachments/menus/45/CERT-POL-%2004%20Policy%20on%20Use%20of%20Marks%20and%20Reference%20to%20Certification%20and-or%20Accreditation.pdf#page=3"
       }
     ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.1",
+    "updated": "2026-12-15"
   },
   {
     "slug": "philippines-fragrance-supplier-verification",
@@ -1561,13 +1561,13 @@
     "answer": "No. Verify the specific material and its provenance and application evidence.",
     "sources": [
       {
-        "title": "Department of Health — FDA Verification Portal",
-        "url": "https://caro.doh.gov.ph/the-fda-verification-portal/"
+        "title": "Philippines FDA · Verification portal advisory 2023-2238",
+        "url": "https://www.fda.gov.ph/fda-advisory-no-2023-2238-utilization-of-the-food-and-drug-administration-fda-verification-portal/"
       }
     ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.1",
+    "updated": "2026-12-15"
   },
   {
     "slug": "jordan-fragrance-supplier-verification",

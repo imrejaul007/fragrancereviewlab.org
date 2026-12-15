@@ -29,17 +29,17 @@
     "answer": "No. Trace impurities and isomer composition can affect sensory characteristics.",
     "sources": [
       {
-        "title": "ECHA SDS guidance",
-        "url": "https://echa.europa.eu/safety-data-sheets"
+        "title": "ECHA · Safety data sheet compilation, version 4.0 (2020)",
+        "url": "https://echa.europa.eu/documents/10162/2324906/sds_en.pdf/01c29e23-2cbe-49c0-aca7-72f22e101e20#page=21"
       },
       {
-        "title": "ISO/IEC 17025",
-        "url": "https://www.iso.org/standard/17025"
+        "title": "ISO/IEC 17025:2017 · Laboratory competence, scope only",
+        "url": "https://committee.iso.org/standard/17025"
       }
     ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.1",
+    "updated": "2026-12-15"
   },
   {
     "slug": "botanical-extracts",
@@ -90,13 +90,13 @@
     "answer": "No. Composition, stability and intended-use requirements must be evaluated.",
     "sources": [
       {
-        "title": "ECHA SDS guidance",
-        "url": "https://echa.europa.eu/safety-data-sheets"
+        "title": "ECHA · Safety data sheet compilation, version 4.0 (2020)",
+        "url": "https://echa.europa.eu/documents/10162/2324906/sds_en.pdf/01c29e23-2cbe-49c0-aca7-72f22e101e20#page=21"
       }
     ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.1",
+    "updated": "2026-12-15"
   },
   {
     "slug": "candle-wax-wicks",
@@ -189,13 +189,13 @@
     "answer": "No. Cleaning-product performance depends on the formulation environment and intended task.",
     "sources": [
       {
-        "title": "ECHA SDS guidance",
-        "url": "https://echa.europa.eu/safety-data-sheets"
+        "title": "ECHA · Safety data sheet compilation, version 4.0 (2020)",
+        "url": "https://echa.europa.eu/documents/10162/2324906/sds_en.pdf/01c29e23-2cbe-49c0-aca7-72f22e101e20#page=21"
       }
     ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.1",
+    "updated": "2026-12-15"
   },
   {
     "slug": "emulsions-and-solubilizers",
@@ -208,13 +208,13 @@
     "answer": "No. The complete formulation must be evaluated.",
     "sources": [
       {
-        "title": "ECHA SDS guidance",
-        "url": "https://echa.europa.eu/safety-data-sheets"
+        "title": "ECHA · Safety data sheet compilation, version 4.0 (2020)",
+        "url": "https://echa.europa.eu/documents/10162/2324906/sds_en.pdf/01c29e23-2cbe-49c0-aca7-72f22e101e20#page=21"
       }
     ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.1",
+    "updated": "2026-12-15"
   },
   {
     "slug": "lab-instrument-evaluation",
@@ -227,13 +227,13 @@
     "answer": "No. Competence, quality systems and scope accreditation require separate work.",
     "sources": [
       {
-        "title": "ISO/IEC 17025",
-        "url": "https://www.iso.org/standard/17025"
+        "title": "ISO/IEC 17025:2017 · Laboratory competence, scope only",
+        "url": "https://committee.iso.org/standard/17025"
       }
     ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.1",
+    "updated": "2026-12-15"
   },
   {
     "slug": "filling-crimping-equipment",
@@ -326,13 +326,13 @@
     "answer": "No, if the purpose is to isolate sensory impressions.",
     "sources": [
       {
-        "title": "ISO/IEC 17025",
-        "url": "https://www.iso.org/standard/17025"
+        "title": "ISO/IEC 17025:2017 · Laboratory competence, scope only",
+        "url": "https://committee.iso.org/standard/17025"
       }
     ],
     "status": "draft educational guidance",
-    "version": "1.0",
-    "updated": "2026-12-14"
+    "version": "1.1",
+    "updated": "2026-12-15"
   },
   {
     "slug": "fragrance-performance-comparison",

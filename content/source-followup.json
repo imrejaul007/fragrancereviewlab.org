@@ -1,23 +1,97 @@
 {
   "checkedOn": "2026-12-15",
   "urls": [
-    "https://echa.europa.eu/safety-data-sheets",
+    "https://echa.europa.eu/documents/10162/2324906/sds_en.pdf/01c29e23-2cbe-49c0-aca7-72f22e101e20#page=21",
     "https://www.iso.org/standard/58042.html",
-    "https://customs.gov.om/en/business-services/permit/permit-to-import-chemical-and-cosmetic-products",
-    "https://www.moh.gov.bh/OtherPages/Faq/10?lang=en",
-    "https://nafdac.gov.ng/cosmetics-medical-devices/cosmetics-guidelines/",
+    "https://www.customs.gov.om/en/business-services/permit/permit-to-import-chemical-and-cosmetic-products",
+    "https://www.moh.gov.bh/Content/Upload/File/637912388590927493-%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%95%D9%81%D8%B3%D8%A7%D8%AD-%D8%A7%D9%84%D8%AC%D9%85%D8%B1%D9%83%D9%8A-%D8%B9%D9%86-%D9%85%D8%B3%D8%AA%D8%AD%D8%B6%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D9%8A%D9%84-%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%B8%D9%81%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%85%D8%B7%D9%87%D8%B1%D8%A7%D8%AA.pdf#page=3",
+    "https://registration.nafdac.gov.ng/Home/",
     "https://www.health.gov.za/eh-prog-chemical-safety/",
-    "https://www.gob.mx/cofepris/acciones-y-programas/productos-cosmeticos-404020",
-    "https://www.ispch.gob.cl/anamed/cosmeticos/base-de-datos-cosmeticos-registrados-y-notificados/",
-    "https://www.unbs.go.ug/content.php?src=product-certification",
-    "https://caro.doh.gov.ph/the-fda-verification-portal/",
-    "https://www.iso.org/standard/17025",
-    "https://ilac.org/signatory-search/",
-    "https://www.osha.gov/hazcom/faq",
+    "https://www.gob.mx/cms/uploads/attachment/file/965369/GU_A_AUTOVERIFICACI_N_COSMETICOS.pdf#page=12",
+    "https://www.ispch.gob.cl/wp-content/uploads/2025/04/PPT-Cosmeticos.pdf#page=21",
+    "https://www.unbs.go.ug/attachments/menus/45/CERT-POL-%2004%20Policy%20on%20Use%20of%20Marks%20and%20Reference%20to%20Certification%20and-or%20Accreditation.pdf#page=3",
+    "https://www.fda.gov.ph/fda-advisory-no-2023-2238-utilization-of-the-food-and-drug-administration-fda-verification-portal/",
+    "https://committee.iso.org/standard/17025",
+    "https://ilac.org/contact-us/",
+    "https://www.osha.gov/sites/default/files/publications/OSHA3514.pdf",
     "https://csrc.nist.gov/projects/hash-functions",
     "https://www.iso.org/standard/65519.html",
     "https://www.iso.org/standard/75934.html",
-    "https://cites.org/eng/dec/index.php",
+    "https://cites.org/sites/default/files/documents/E-PC27-25.pdf#page=1",
     "https://www.iso.org/standard/36437.html"
+  ],
+  "checks": [
+    {
+      "url": "https://echa.europa.eu/documents/10162/2324906/sds_en.pdf/01c29e23-2cbe-49c0-aca7-72f22e101e20#page=21",
+      "note": "Check the edition and applicable jurisdiction. This document explains how to prepare a sheet. It cannot verify a batch."
+    },
+    {
+      "url": "https://www.iso.org/standard/58042.html",
+      "note": "Check that the cited passage concerns a sensory profile. The public abstract gives scope only."
+    },
+    {
+      "url": "https://www.customs.gov.om/en/business-services/permit/permit-to-import-chemical-and-cosmetic-products",
+      "note": "Confirm product classification and current shipment documentation with the responsible importer."
+    },
+    {
+      "url": "https://www.moh.gov.bh/Content/Upload/File/637912388590927493-%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%95%D9%81%D8%B3%D8%A7%D8%AD-%D8%A7%D9%84%D8%AC%D9%85%D8%B1%D9%83%D9%8A-%D8%B9%D9%86-%D9%85%D8%B3%D8%AA%D8%AD%D8%B6%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D9%8A%D9%84-%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%B8%D9%81%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%85%D8%B7%D9%87%D8%B1%D8%A7%D8%AA.pdf#page=3",
+      "note": "Use the historical cosmetic section on page 3. Ask for current requirements and distinguish detergents."
+    },
+    {
+      "url": "https://registration.nafdac.gov.ng/Home/",
+      "note": "The portal describes the workflow. Ask NAFDAC to confirm the product and registration before reliance."
+    },
+    {
+      "url": "https://www.health.gov.za/eh-prog-chemical-safety/",
+      "note": "Use the chemical safety programme to locate relevant publications. Confirm the correct product class."
+    },
+    {
+      "url": "https://www.gob.mx/cms/uploads/attachment/file/965369/GU_A_AUTOVERIFICACI_N_COSMETICOS.pdf#page=12",
+      "note": "Check the sections on labels and business identity. The checklist itself cannot establish compliance."
+    },
+    {
+      "url": "https://www.ispch.gob.cl/wp-content/uploads/2025/04/PPT-Cosmeticos.pdf#page=21",
+      "note": "Follow the registry link on page 21 and match the current product identifier and presentation."
+    },
+    {
+      "url": "https://www.unbs.go.ug/attachments/menus/45/CERT-POL-%2004%20Policy%20on%20Use%20of%20Marks%20and%20Reference%20to%20Certification%20and-or%20Accreditation.pdf#page=3",
+      "note": "Check the scope of the specific mark and verify the permit holder separately."
+    },
+    {
+      "url": "https://www.fda.gov.ph/fda-advisory-no-2023-2238-utilization-of-the-food-and-drug-administration-fda-verification-portal/",
+      "note": "Check the current FDA record. An advisory explains where to look."
+    },
+    {
+      "url": "https://committee.iso.org/standard/17025",
+      "note": "A catalogue description cannot confirm a particular laboratory or method. Request the current accreditation scope."
+    },
+    {
+      "url": "https://ilac.org/contact-us/",
+      "note": "Follow the signatory directory instructions and confirm the applicable body and current scope."
+    },
+    {
+      "url": "https://www.osha.gov/sites/default/files/publications/OSHA3514.pdf",
+      "note": "Check the applicable US edition and intended use. This is a background briefing."
+    },
+    {
+      "url": "https://csrc.nist.gov/projects/hash-functions",
+      "note": "A matching digest establishes file consistency against a trusted copy. Verify the origin separately."
+    },
+    {
+      "url": "https://www.iso.org/standard/65519.html",
+      "note": "Check the sensory method and study design. The catalogue contains scope information only."
+    },
+    {
+      "url": "https://www.iso.org/standard/75934.html",
+      "note": "Check the wash and dry procedures used. This reference cannot substantiate a fragrance retention claim."
+    },
+    {
+      "url": "https://cites.org/sites/default/files/documents/E-PC27-25.pdf#page=1",
+      "note": "Historical species background only. Check current trade rules and shipment documents separately."
+    },
+    {
+      "url": "https://www.iso.org/standard/36437.html",
+      "note": "Check the scope and edition against the facility and service. Verify certification separately."
+    }
   ]
 }

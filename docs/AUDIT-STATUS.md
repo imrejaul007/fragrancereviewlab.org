@@ -60,8 +60,13 @@ The target domain did not resolve in the public DNS check and the registry looku
 |---|---|---|
 | 13 | Shared public record and dependency checks. HTML, JSON and MCP return matching public findings and correction history. | Check withdrawal handling in real partner caches. |
 | 14 | Shared full-text guide search, country filters, reviewed FAQ markup and a separate translated checklist feed. | Technical and native approvals are still required. |
-| 15 | Durable decision history, private reference-specific notes, an access review of 82 distinct original URLs and a corrected Saudi directory link. | [18 references across 35 guides](SOURCE-REVIEW.md) require manual access checks. Every substantive claim still needs scope review. |
+| 15 | Durable decision history, private reference-specific notes, an access review of 82 distinct original URLs and a corrected Saudi directory link. | [18 publisher references across 35 guides](SOURCE-REVIEW.md) were retrieved or replaced. Verify live access and claim scope with the designated reviewer. |
 | 16 | JavaScript and Python MCP clients, Chrome checks of 12 routes at four widths, axe checks, keyboard controls and print layout in CI. | Verify on the public origin, representative physical devices and with screen readers. |
 | 17 | Structured report identity, updated sitemap, certificate and inventory checks with a disabled-by-default public workflow. | Confirm domain control, production database, email delivery, published operator details and monitoring recipients. |
+| 18 | Reviewer impact confirmation, removal events for dependent records and automatic retirement of superseded assessment drafts. Public scores recheck source type, sample, recusal and weighted result. | Assess actual evidence with independent reviewers. |
+| 19 | Searchable reviewed guides, multilingual comparison terms and a paged changes tool for partners. | Confirm cache refreshes in production. |
+| 20 | Private staff provisioning and previewable expiry cleanup with isolated database tests. | Verify each staff identity, provision actual accounts and schedule cleanup. |
+| 21 | [Identity directories for 195 destinations and historical import links for 160](MARKET-REFERENCES.md). | 145 dedicated guides still require local research. |
+| 22 | Revisited all 18 flagged sources, replaced 12 references in 25 drafts and added scope prompts to the editorial workspace. | Verify access from deployment and review each exact revision. |
 
 Migration 011 supplies the public visibility views. Migration 012 preserves guide decisions. The CI fixtures never constitute publication approval. The complete release requires an actual deployment, real case evidence and verified editorial oversight. Search indexing, citation and field experience can be measured only after launch.

@@ -30,7 +30,9 @@ test('every reference flagged for follow-up still maps to a guide', async () => 
   const { readFile } = await import('node:fs/promises');
   const read = async key => JSON.parse(await readFile('content/' + key + '.json', 'utf8'));
   const guides = (await Promise.all(['buyers','foundation','specialist'].map(k => read('guides-' + k)))).flat();
-  const flagged = (await read('source-followup')).urls;
+  const { urls: flagged, checks } = await read('source-followup');
+  assert.deepEqual(checks.map(check => check.url), flagged);
+  for (const check of checks) assert.ok(check.note.trim().length >= 30);
   assert.equal(flagged.length,new Set(flagged).size);
   for (const url of flagged) assert.ok(guides.some(g => g.sources.some(s => s.url === url)),url);
 });
