@@ -6,6 +6,7 @@ import methods from '../../content/product-research-types.json';
 import { findGuide, countryGuides, guideCountryNames } from '../../lib/guides';
 import { pageMeta } from '../../lib/metadata';
 import Worksheet from './worksheet';
+import MarketReferences from './market-references';
 type Props = { searchParams: Promise<{ country?: string; type?: string }> };
 const codes = Object.values(regions).flat();
 const groups = taxonomy.groups;
@@ -146,6 +147,7 @@ export default async function Page({ searchParams }: Props) {
           </ul>
         </>
       )}
+      {code && place && <MarketReferences code={code} place={place} />}
       <div className="inline">
         <Link href="/sources">Authority directory</Link>
         <Link href="/product-types">Explore the catalogue</Link>

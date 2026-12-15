@@ -105,6 +105,10 @@ for (const [path, text] of [
   ],
   ['/buyer-checklist?country=IN', 'References listed for'],
   ['/buyer-checklist?country=BT', 'General guidance only'],
+  ['/buyer-checklist?country=BT', '/country/BTN/year/2023/tradeflow/Imports/partner/ALL/product/330300'],
+  ['/buyer-checklist?country=IN', '/country/IND/year/2024/tradeflow/Imports/partner/ALL/product/330290'],
+  ['/buyer-checklist?country=SS', 'https://brs.eservices.gov.ss/'],
+  ['/buyer-checklist?country=BD', 'Trade volume remains unknown'],
   ['/buyer-checklist?country=ZZ&type=missing', 'unknown selection'],
   ['/product-types?q=oudh', 'Hindi oud oil'],
 ]) {
