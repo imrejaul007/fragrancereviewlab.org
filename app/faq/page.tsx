@@ -1,8 +1,9 @@
 import { paginate } from '../../lib/paginate';
 import Link from 'next/link';
-import { guides } from '../../lib/guides';
+import { searchGuides } from '../../lib/guides';
 import { approvedGuides } from '../../lib/guide-publication';
-import { matches } from '../../lib/terms.mjs';
+import { jsonLd } from '../../lib/metadata';
+import { absolute } from '../../lib/site.mjs';
 import { cache } from 'react';
 const approved = cache(approvedGuides);
 type Props = {
@@ -27,22 +28,29 @@ export default async function Page({ searchParams }: Props) {
   const current = await approved(),
     ids = new Set(current.map((g) => g.slug)),
     draft = !current.length || p.drafts === '1';
-  const rows = guides.filter(
-    (g) =>
-      ids.has(g.slug) !== draft &&
-      matches(
-        [g.title, g.question, g.answer, g.category, g.summary, g.slug].join(
-          ' ',
-        ),
-        q,
-      ),
-  );
+  const rows = searchGuides(q).filter(g => ids.has(g.slug) !== draft);
   const { items, nav } = paginate(rows, p.page, '/faq', {
     q,
     drafts: p.drafts === '1' ? '1' : '',
   });
   return (
     <>
+      {!draft && !q && !p.page && !p.drafts && items.length > 0 && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{
+          __html: jsonLd({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            url: absolute('/faq'),
+            mainEntity: items.map(g => ({
+              '@type': 'Question', name: g.question,
+              acceptedAnswer: {
+                '@type': 'Answer', text: g.answer,
+                url: absolute('/guides/' + g.slug),
+              },
+            })),
+          }),
+        }} />
+      )}
       <h1>Fragrance product and supplier questions</h1>
       <p>
         {draft

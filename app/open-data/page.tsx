@@ -19,12 +19,16 @@ export default function Page() {
         <Link href="/api/v1/records">Research records JSON</Link> ·{' '}
         <Link href="/api/health">Service health</Link> ·{' '}
         <Link href="/api/v1/sources">Official source registry JSON</Link> ·{' '}
-        <Link href="/api/v1/guides">Approved educational guides JSON</Link>
+        <Link href="/api/v1/guides">Approved educational guides JSON</Link> ·{' '}
+        <a href="/api/v1/checklists">Reviewed translations JSON</a>
       </p>
       <p>
         Use the read-only MCP endpoint <code>/api/mcp</code> with POST and
         JSON-RPC. Client interoperability testing is ongoing.
       </p>
+      <h2>Search reviewed education</h2>
+      <p>Use <code>/api/v1/guides</code> or <code>search_approved_guides</code> with a query, slug, category or two-letter country code. A country filter returns dedicated guides only. Search methods, questions, answers and source titles using <code>q</code>.</p>
+      <p>Use <code>/api/v1/checklists?locale=fr</code> or <code>search_approved_checklists</code> for short translated checklists. Each entry links to the English source and its translated checklist. Both revisions require approval.</p>
       <h2>Find and cite a record</h2>
       <p>
         Search <code>/api/v1/records?q=oud&amp;country=IN</code>. Filter by kind

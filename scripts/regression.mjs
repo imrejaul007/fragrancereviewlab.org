@@ -106,6 +106,17 @@ try {
     `INSERT INTO records(kind,slug,title,summary,body,country,author_id,reviewer_id,status,published_at) SELECT 'company','test-'||i,'Sample '||i,'Vanilla in summary','Fixture data','IN',$1,$2,'published',now() FROM generate_series(1,10051) i`,
     [editor.id, reviewer.id],
   );
+  assert.doesNotMatch(await get('/faq?drafts=1'), /FAQPage/);
+  const faq = await get('/faq');
+  assert.match(faq, /FAQPage/);
+  assert.ok(faq.includes(guide.question));
+  assert.match(await get('/guides?country=DZ'), /No dedicated guide/);
+  assert.doesNotMatch(await get('/guides?country=DZ'), /href="\/guides\/ifra-certificate"/);
+  const fullText = JSON.parse(await get('/api/v1/guides?q=universal%20suitability')).guides;
+  assert.equal(fullText.length, 1);
+  assert.deepEqual((await tool('search_approved_guides', { q: 'universal suitability' })).structuredContent.data, fullText);
+  assert.deepEqual(JSON.parse(await get('/api/v1/guides?country=dz')).guides, []);
+  await get('/api/v1/guides?country=zz&country=dz', 400);
   await checkInvestigations(db, editor.id, reviewer.id);
   const read = async (path) => JSON.parse(await get('/api/v1/records' + path));
   const penultimate = await read('?offset=10000');
@@ -168,7 +179,14 @@ try {
     });
   }
   assert.match(await get('/languages/fr'), /noindex/);
+  const checklists = async () => JSON.parse(await get('/api/v1/checklists?locale=fr')).checklists;
+  assert.deepEqual(await checklists(), []);
   await approve(source);
+  const french = await checklists();
+  assert.equal(french.length, 1);
+  assert.deepEqual((await tool('search_approved_checklists',{ locale: 'fr' })).structuredContent.data, french);
+  assert.equal(french[0].checks.length, lists.find(l => l.locale==='fr').checks.length);
+  assert.doesNotMatch(JSON.stringify(french),/sourceDigest|review_notes|editor_id|translation draft/);
   assert.match(await get('/languages/fr'), /hreflang="ar"/i);
   assert.match(await get('/languages/ar'), /hreflang="fr"/i);
   assert.match(await get('/sitemaps/base.xml'), /languages\/fr/);
@@ -177,6 +195,9 @@ try {
   ]);
   assert.match(await get('/languages/fr'), /noindex/);
   assert.doesNotMatch(await get('/sitemaps/base.xml'), /languages\/fr/);
+  assert.deepEqual(await checklists(), []);
+  assert.deepEqual((await tool('search_approved_checklists')).structuredContent.data, []);
+  console.log('Passed guide search, FAQ and translated checklist approval checks');
   const r = last.records[0];
   const feed = async (suffix = '') =>
     JSON.parse(await get('/api/v1/changes' + suffix));
@@ -352,6 +373,7 @@ try {
     '/sitemap.xml',
     '/reviewed-guides',
     '/api/v1/guides',
+    '/api/v1/checklists',
     '/api/v1/records',
     '/api/v1/records/company/test-1',
     '/corrections',
@@ -369,6 +391,7 @@ try {
     '/corrections',
     '/api/v1/changes',
     '/api/v1/guides',
+    '/api/v1/checklists',
     '/api/v1/reviews?company=test-1',
   ])
     await get(path, 503);

@@ -1,8 +1,7 @@
-import { absolute, siteOrigin, visible } from '../../../lib/site.mjs';
+import { siteOrigin, visible } from '../../../lib/site.mjs';
 import { publicRecord, search, credibility } from '../../../lib/records';
-import { matches } from '../../../lib/terms.mjs';
+import { publishedGuidance, publishedChecklists } from '../../../lib/education';
 export const dynamic = 'force-dynamic';
-import { approvedGuides } from '../../../lib/guide-publication';
 const tools = [
   {
     name: 'search_approved_guides',
@@ -10,7 +9,19 @@ const tools = [
       'Search independently approved educational guides, not laboratory findings.',
     inputSchema: {
       type: 'object',
-      properties: { q: { type: 'string' } },
+      properties: {
+        q: { type: 'string' }, slug: { type: 'string' },
+        category: { type: 'string' }, country: { type: 'string', pattern: '^[A-Za-z]{2}$' },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'search_approved_checklists',
+    description: 'Find translated buyer checklists with current source and translation approvals.',
+    inputSchema: {
+      type: 'object',
+      properties: { q: { type: 'string' }, locale: { type: 'string' } },
       additionalProperties: false,
     },
   },
@@ -132,11 +143,11 @@ export async function POST(req: Request) {
     let data: any,
       nextAfter: string | null = null;
     if (name === 'search_approved_guides') {
-      data = (await approvedGuides())
-        .filter((g) =>
-          matches([g.title, g.summary, g.category].join(' '), s('q')),
-        )
-        .map((g) => ({ ...g, url: absolute('/guides/' + g.slug) }));
+      if ('country' in args && !/^[a-z]{2}$/i.test(s('country')))
+        return error(m.id, -32602, 'Expected a two-letter country code');
+      data = await publishedGuidance(s('q'), s('category'), s('country'), s('slug'));
+    } else if (name === 'search_approved_checklists') {
+      data = await publishedChecklists(s('locale'), s('q'));
     } else if (name === 'search_records') {
       if (
         s('after') &&

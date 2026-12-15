@@ -1,3 +1,5 @@
+import regions from '../../content/country-coverage.json';
+const markets = Object.values(regions).flat();
 import { paginate } from '../../lib/paginate';
 import Link from 'next/link';
 import {
@@ -31,7 +33,7 @@ export default async function Page({
   const c = typeof p.category === 'string' ? p.category.slice(0, 100) : '';
   const country =
     typeof p.country === 'string' &&
-    Object.hasOwn(countryGuides, p.country.toUpperCase())
+    /^[a-z]{2}$/i.test(p.country)
       ? p.country.toUpperCase()
       : '';
   const rows = searchGuides(q, c, country);
@@ -63,7 +65,7 @@ export default async function Page({
         </select>
         <select name="country" aria-label="Country" defaultValue={country}>
           <option value="">All countries</option>
-          {Object.keys(countryGuides)
+          {[...markets]
             .sort((a, b) =>
               (guideCountryNames.of(a) ?? a).localeCompare(
                 guideCountryNames.of(b) ?? b,
@@ -79,6 +81,14 @@ export default async function Page({
         <Link href="/guides">Reset</Link>
       </form>
       <p>{rows.length} guides</p>
+      {country && !Object.hasOwn(countryGuides, country) && (
+        <p className="notice">
+          No dedicated guide is available for {guideCountryNames.of(country) ?? country}.{' '}
+          {markets.includes(country) && (
+            <Link href={'/buyer-checklist?country=' + country}>Prepare a purchase checklist for this market</Link>
+          )}
+        </p>
+      )}
       {rows.length === 0 && (
         <p data-empty="">
           No matching guide. Try fewer words or browse the{' '}
