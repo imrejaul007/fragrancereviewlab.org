@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import pg from 'pg';
 import {recordObservation,decideObservation} from '../lib/evidence-register.mjs';
+import {parseLeads,enqueueLeads} from '../lib/lead-import.mjs';
 const url=new URL(process.env.DATABASE_URL??'');
 if(process.env.FRL_TEST_DB!=='isolated'||!['localhost','127.0.0.1'].includes(url.hostname)||
   url.pathname!=='/fragrance_review_lab'||url.username!=='fragrance_review_lab_app')
@@ -45,6 +46,13 @@ try{
   assert.equal((await db.query('SELECT count(*) n FROM source_decisions')).rows[0].n,'2');
   assert.equal((await db.query('SELECT count(*) n FROM visible_records')).rows[0].n,'0');
   assert.equal((await db.query('SELECT count(*) n FROM visible_assessments')).rows[0].n,'0');
+  const candidates=parseLeads(JSON.stringify([{name:'Fixture candidate',country:'IN',role:'wholesaler',website:'https://example.org',source:'https://example.org/listing',observed:'2025-01-01',scope:'Synthetic candidate observation for isolated test only.'}]),['IN']);
+  await assert.rejects(enqueueLeads(db,reviewer.id,candidates),/Editor required/);
+  assert.deepEqual(await enqueueLeads(db,editor.id,[...candidates,...candidates]),{inserted:1,duplicates:1});
+  assert.deepEqual(await enqueueLeads(db,editor.id,candidates),{inserted:0,duplicates:1});
+  assert.equal((await db.query('SELECT count(*) n FROM research_tasks')).rows[0].n,'1');
+  assert.equal((await db.query('SELECT count(*) n FROM visible_records')).rows[0].n,'0');
+  console.log('Restricted-role candidate batch import, duplicate handling and non-public state passed.');
   console.log('Restricted-role private source intake, procurement matching, review, recusal and withdrawal passed.');
 }finally{
   await db.query('ROLLBACK');
