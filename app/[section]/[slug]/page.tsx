@@ -1,3 +1,6 @@
+import {communityOpen,contact} from '../../../lib/accounts';
+import {credibility} from '../../../lib/records';
+import {positivePage} from '../../../lib/terms.mjs';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { section } from '../../../lib/catalog';
@@ -7,14 +10,14 @@ import { submitExperience } from '../../actions';
 export const dynamic = 'force-dynamic';
 type Props = {
   params: Promise<{ section: string; slug: string }>;
-  searchParams: Promise<{ message?: string }>;
+  searchParams: Promise<{ message?: string,page?:string }>;
 };
 async function record(p: Awaited<Props['params']>) {
   const s = section(p.section);
   if (!s) notFound();
   return (
     await query(
-      "SELECT id,slug,title,summary,body,country,category,affiliation,evidence,published_at, (SELECT c.slug FROM records c WHERE c.id=records.parent_id AND c.kind='company' AND c.status='published') AS company_slug FROM records WHERE kind=$1 AND slug=$2 AND status='published'",
+      "SELECT id,slug,title,author_credit,reviewer_credit,summary,body,country,category,affiliation,evidence,published_at, (SELECT c.slug FROM records c WHERE c.id=records.parent_id AND c.kind='company' AND c.status='published') AS company_slug FROM records WHERE kind=$1 AND slug=$2 AND status='published'",
       [s.kind, p.slug],
     )
   )[0];
@@ -34,24 +37,20 @@ export default async function Detail({ params, searchParams }: Props) {
   const p = await params;
   const r = await record(p);
   if (!r) notFound();
-  const assessment =
-    p.section === 'companies'
-      ? (
-          await query(
-            "SELECT score,coverage,result_status,published_at FROM assessments WHERE company_id=$1 AND status='published'",
-            [r.id],
-          )
-        )[0]
-      : null;
+  const assessment=p.section==='companies'?await credibility(r.slug):null;
+  const changes=await query("SELECT operation,public_note,changed_at FROM record_changes WHERE record_id=$1 ORDER BY id DESC",[r.id]);
+  const page=positivePage((await searchParams).page);
   const me = await user();
   const messages = await query(
-    "SELECT s.kind,s.rating,s.body,s.purchase_status,s.created_at,a.display_name FROM submissions s JOIN accounts a ON a.id=s.account_id WHERE s.record_id=$1 AND s.status='published' ORDER BY s.created_at DESC LIMIT 100",
-    [r.id],
+    "SELECT s.kind,s.rating,s.body,s.purchase_status,s.created_at,a.display_name FROM submissions s JOIN accounts a ON a.id=s.account_id WHERE s.record_id=$1 AND s.status='published' ORDER BY s.id DESC LIMIT 21 OFFSET $2",
+    [r.id,(page-1)*20],
   );
   return (
     <>
       <Link href={'/' + p.section}>Back to directory</Link>
       <h1>{r.title}</h1>
+{r.author_credit&&<p>By {r.author_credit} · Reviewed by {r.reviewer_credit}</p>}
+{changes.map((c,i)=><p className="notice" key={i}>Correction · {c.changed_at.toISOString().slice(0,10)} · {c.public_note}</p>)}
       <p>{r.summary}</p>
       <p className="muted">
         Published {new Date(r.published_at).toISOString().slice(0, 10)} ·{' '}
@@ -59,9 +58,11 @@ export default async function Detail({ params, searchParams }: Props) {
       </p>
       {p.section === 'companies' && (
         <div className="notice">
+{assessment?.criteria&&<details><summary>Decision and supporting evidence · {assessment.published_at.toISOString().slice(0,10)}</summary>
+{Object.entries(assessment.criteria).map(([name,item]:[string,any])=>{const doc=assessment.sources.find((x:any)=>x.id===item.evidenceId);return <p key={name}>{name} · {item.score}/100 · {item.rationale} {doc&&<a href={doc.url}>{doc.title}</a>}</p>})}</details>}
           <strong>FRL Trust Index: {assessment?.score ?? 'Not rated'}</strong>
           <p>
-            {assessment
+            {assessment?.published_at
               ? 'Evidence coverage: ' +
                 assessment.coverage +
                 '% · ' +
@@ -104,14 +105,14 @@ export default async function Detail({ params, searchParams }: Props) {
         </Link>
       )}
       {messages.length ? (
-        messages.map((m, i) => (
+        messages.slice(0,20).map((m, i) => (
           <article key={i}>
             <strong>
               {m.display_name} · {m.kind}
             </strong>
             <p>
               {m.rating ? m.rating + '/5 · ' : ''}
-              {m.purchase_status === 'verified'
+              {m.kind==='response'?'Representative verified':m.kind!=='review'?'':m.purchase_status === 'verified'
                 ? 'Purchase verified'
                 : 'Purchase not verified'}
             </p>
@@ -121,11 +122,13 @@ export default async function Detail({ params, searchParams }: Props) {
       ) : (
         <p>No moderated submissions yet.</p>
       )}
-      <h2>Share your experience or request a correction</h2>
+      <nav aria-label="Community pages">{page>1&&<Link href={'?page='+(page-1)}>Previous</Link>}{messages.length>20&&<Link href={'?page='+(page+1)}>Next</Link>}</nav>
+<h2>Share your experience or request a correction</h2>
       {(await searchParams).message && (
         <p role="status">{(await searchParams).message}</p>
       )}
-      {me ? (
+      {contact()&&<p><a href={'mailto:'+contact()}>Request a correction or right of reply</a></p>}
+{!communityOpen()?<p>Online submissions are currently closed.</p>:me?.verified_at ? (
         <form action={submitExperience}>
           <input type="hidden" name="id" value={r.id} />
           <input
@@ -137,7 +140,7 @@ export default async function Detail({ params, searchParams }: Props) {
             Submission type
             <select name="kind">
               <option value="review">Firsthand review</option>
-              <option value="complaint">Complaint</option>
+              <option value="response">Company reply requiring representative verification</option><option value="complaint">Complaint</option>
               <option value="correction">Correction request</option>
             </select>
           </label>
@@ -188,7 +191,7 @@ export default async function Detail({ params, searchParams }: Props) {
           <button>Submit for moderation</button>
         </form>
       ) : (
-        <Link href="/account">Create an account or sign in</Link>
+        <Link href="/account">Sign in and verify your account</Link>
       )}
     </>
   );

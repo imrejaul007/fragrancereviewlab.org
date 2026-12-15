@@ -1,3 +1,5 @@
+import {mailReady,registrationOpen} from '../../lib/accounts';
+import {redeem,sendCode,closeAccount} from './lifecycle';
 import Link from 'next/link';
 import { user } from '../../lib/auth';
 import { query } from '../../lib/db';
@@ -51,7 +53,7 @@ export default async function Account({
           ) : (
             <p>No shared review text.</p>
           )}
-          <form action={signout}>
+          {me.role==='consumer'&&<details><summary>Close account</summary><form action={closeAccount}><label>Current password<input name="password" type="password" required/></label><label><input type="checkbox" name="confirm" required/> Permanently remove my submissions, email and display name. This cannot remove copies already downloaded by others.</label><button>Close my account</button></form></details>}<form action={signout}>
             <button>Sign out</button>
           </form>
         </>
@@ -61,13 +63,13 @@ export default async function Account({
             Action
             <select name="mode">
               <option value="login">Sign in</option>
-              <option value="register">Create account</option>
+              {registrationOpen()&&<option value='register'>Create account</option>}
             </select>
           </label>
-          <label>
+          {registrationOpen()&&<label>
             Display name (registration only)
             <input name="name" maxLength={80} />
-          </label>
+          </label>}
           <label>
             Email
             <input name="email" type="email" required maxLength={254} />
@@ -83,12 +85,15 @@ export default async function Account({
             />
           </label>
           <p className="muted">
-            Email ownership is not yet verified. Do not include private
+            {registrationOpen()?'Verify your email before submitting reviews.':'Registration is closed.'} Do not include private
             documents in reviews. <Link href="/privacy">Privacy policy</Link>
           </p>
           <button>Continue</button>
         </form>
       )}
+{mailReady()&&(!me||!me.verified_at)&&<details><summary>{me?'Verify email':'Recover consumer account'}</summary>
+ <form action={sendCode}><input type="hidden" name="purpose" value={me?'verify':'recover'}/>{!me&&<label>Verified email<input type="email" name="email" required/></label>}<button>Send code</button></form>
+ <form action={redeem}><label>Single-use code<input name="code" required/></label>{!me&&<label>New password<input type="password" name="password" minLength={12} maxLength={128} required/></label>}<button>{me?'Verify':'Change password'}</button></form></details>}
     </>
   );
 }
