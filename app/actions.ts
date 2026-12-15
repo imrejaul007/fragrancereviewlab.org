@@ -93,7 +93,7 @@ export async function submitExperience(f: FormData) {
   if (!(await throttle('submission', String(me.id), 5)))
     go(path, 'Submission limit reached.');
   const rows = await query(
-    "INSERT INTO submissions(account_id,record_id,kind,rating,body,share_text) SELECT $1,id,$3,$4,$5,($6 AND kind IN (\'company\',\'product\')) FROM records WHERE id=$2 AND status='published' ON CONFLICT DO NOTHING RETURNING id",
+    "INSERT INTO submissions(account_id,record_id,kind,rating,body,share_text) SELECT $1,id,$3,$4,$5,($6 AND kind IN (\'company\',\'product\')) FROM visible_records WHERE id=$2 AND status='published' ON CONFLICT DO NOTHING RETURNING id",
     [
       me.id,
       id,
@@ -227,7 +227,7 @@ export async function moderate(f: FormData) {
       const result = await c.query(
         type === 'record'
           ? 'SELECT kind,parent_id,COALESCE(parent_id,id) AS company FROM records WHERE id=$1 FOR UPDATE'
-          : "SELECT s.kind,r.parent_id,COALESCE(r.parent_id,r.id) AS company FROM submissions s JOIN records r ON r.id=s.record_id WHERE s.id=$1 AND r.status='published' FOR UPDATE",
+          : "SELECT s.kind,r.parent_id,COALESCE(r.parent_id,r.id) AS company FROM submissions s JOIN records r ON r.id=s.record_id WHERE s.id=$1 AND r.status='published' AND EXISTS(SELECT 1 FROM visible_records v WHERE v.id=r.id) FOR UPDATE",
         [id],
       );
       const target = result.rows[0];

@@ -108,7 +108,7 @@ export async function proposeScore(f: FormData) {
         'Provide a separate evidence record and a public rationale for each criterion.',
       );
     const [source] = await query(
-      "SELECT id FROM records WHERE id=$1 AND parent_id=$2 AND status='published' AND kind IN ('test','document','research') AND EXISTS (SELECT 1 FROM jsonb_array_elements(evidence) e WHERE e->>'status' IN ('independent','issuer-verified'))",
+      "SELECT id FROM visible_records WHERE id=$1 AND parent_id=$2 AND status='published' AND kind IN ('test','document','research') AND EXISTS (SELECT 1 FROM jsonb_array_elements(evidence) e WHERE e->>'status' IN ('independent','issuer-verified'))",
       [ev, company],
     );
     if (!source)
@@ -180,7 +180,7 @@ export async function reviewScore(f: FormData) {
         throw Error('Reassess evidence before publication');
       for (const v of Object.values(row.criteria) as { evidenceId: string }[]) {
         const e = await c.query(
-          "SELECT id FROM records WHERE id=$1 AND parent_id=$2 AND status='published' AND kind IN ('test','document','research') AND EXISTS (SELECT 1 FROM jsonb_array_elements(evidence) item WHERE item->>'status' IN ('independent','issuer-verified')) AND updated_at<=$3 FOR SHARE",
+          "SELECT id FROM visible_records WHERE id=$1 AND parent_id=$2 AND status='published' AND kind IN ('test','document','research') AND EXISTS (SELECT 1 FROM jsonb_array_elements(evidence) item WHERE item->>'status' IN ('independent','issuer-verified')) AND updated_at<=$3 FOR SHARE",
           [v.evidenceId, row.company_id, row.created_at],
         );
         if (!e.rowCount) throw Error('Evidence is no longer eligible');

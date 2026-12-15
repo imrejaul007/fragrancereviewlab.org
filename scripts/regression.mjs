@@ -1,3 +1,4 @@
+import { checkDistribution } from './check-distribution.mjs';
 import { checkInvestigations } from './check-investigations.mjs';
 // Only run after the baseline smoke suite in a disposable CI database.
 import { randomBytes, createHash } from 'node:crypto';
@@ -321,6 +322,7 @@ try {
   );
   assert.match(await reviewPage('/admin/content'), /Fixture only/);
   console.log('Passed staff queue, record finder and exact revision tests');
+  await checkDistribution(db, editor.id, reviewer.id, get, tool);
   await get('/api/health');
   const changed = await db.query(
     'SELECT name,checksum FROM frl_migrations ORDER BY name DESC LIMIT 1',
@@ -351,6 +353,7 @@ try {
     '/reviewed-guides',
     '/api/v1/guides',
     '/api/v1/records',
+    '/api/v1/records/company/test-1',
     '/corrections',
     '/api/v1/changes',
   ])
@@ -362,6 +365,7 @@ try {
     '/companies',
     '/sitemap.xml',
     '/api/v1/records',
+    '/api/v1/records/company/test-1',
     '/corrections',
     '/api/v1/changes',
     '/api/v1/guides',

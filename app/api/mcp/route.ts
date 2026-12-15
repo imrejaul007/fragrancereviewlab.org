@@ -1,7 +1,6 @@
 import { absolute, siteOrigin, visible } from '../../../lib/site.mjs';
-import { cite, search, credibility, recordFields } from '../../../lib/records';
+import { publicRecord, search, credibility } from '../../../lib/records';
 import { matches } from '../../../lib/terms.mjs';
-import { query } from '../../../lib/db';
 export const dynamic = 'force-dynamic';
 import { approvedGuides } from '../../../lib/guide-publication';
 const tools = [
@@ -157,13 +156,7 @@ export async function POST(req: Request) {
     } else if (name === 'get_record') {
       if (!s('kind') || !s('slug'))
         return error(m.id, -32602, 'kind and slug required');
-      const [r] = await query(
-        'SELECT ' +
-          recordFields +
-          ",body FROM records WHERE status='published' AND kind=$1 AND slug=$2",
-        [s('kind'), s('slug')],
-      );
-      data = r ? cite(r) : null;
+      data = await publicRecord(s('kind'), s('slug'));
     } else {
       if (!s('slug')) return error(m.id, -32602, 'slug required');
       data = await credibility(s('slug'));

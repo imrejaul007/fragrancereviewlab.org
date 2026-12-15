@@ -40,6 +40,8 @@ export default function Page() {
         company and a service error have different meanings. Never infer a
         negative rating from missing data.
       </p>
+      <h2>Read the evidence behind a finding</h2>
+      <p>Follow <code>dataUrl</code> in a search result to read the public corrections and, where available, the sample, method, observations, limitations and funding. Cite the human-readable URL and update date. Remove a cached finding when its detail endpoint returns 404. Retry a temporary 503 response.</p>
       <h2>Track corrections and withdrawals</h2>
       <p>
         <a href="/api/v1/changes">Recent changes JSON</a> returns the latest 25

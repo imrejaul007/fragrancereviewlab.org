@@ -20,7 +20,7 @@ export async function changes(before?: string) {
    CASE WHEN r.status='published' THEN r.slug END AS slug,r.kind
    FROM record_changes c JOIN records r ON r.id=c.record_id
    WHERE ($1::bigint IS NULL OR c.id<$1)
-   AND ((r.status='published' AND c.operation='correct') OR (r.status='withdrawn' AND c.operation='withdraw'))
+   AND ((r.status='published' AND c.operation='correct' AND EXISTS (SELECT 1 FROM visible_records v WHERE v.id=r.id)) OR (r.status='withdrawn' AND c.operation='withdraw'))
    ORDER BY c.id DESC LIMIT 26`,
     [before ?? null],
   );

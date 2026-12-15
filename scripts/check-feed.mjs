@@ -36,6 +36,14 @@ export async function check(client) {
       "INSERT INTO assessments(company_id,author_id,reviewer_id,criteria,coverage,score,result_status,conflicts,safety_concern,status,published_at) VALUES ($1,$2,$3,'{}',95,81,'rated',false,false,'published',now())",
       [company, editor, reviewer],
     );
+    assert.equal((await feed('')).trustIndex, null);
+    const criteria = {};
+    for (const key of ['testing','documentation','identity','reputation','origin','traceability','service','listing','pricing','delivery']) {
+      const evidenceId = await profile('document', key, company);
+      criteria[key] = { evidenceId, score: 81, verified: true,
+        rationale: 'Isolated test of independently verified evidence.' };
+    }
+    await query('UPDATE assessments SET criteria=$1 WHERE company_id=$2', [JSON.stringify(criteria),company]);
     async function submit(
       record,
       user,
@@ -87,6 +95,8 @@ export async function check(client) {
     const home = await feed('');
     assert.equal(home.trustIndex.score, 81);
     assert.equal(home.community.average, 4);
+    await query("UPDATE records SET status='withdrawn' WHERE id=$1", [criteria.identity.evidenceId]);
+    assert.equal((await feed('')).trustIndex, null);
     await query('UPDATE submissions SET share_text=false WHERE account_id=$1', [
       a,
     ]);

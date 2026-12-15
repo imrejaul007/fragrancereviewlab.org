@@ -62,7 +62,7 @@ export default async function Page({
     p,
     'evidence',
     'linked sources',
-    `SELECT id,title,parent_id FROM records WHERE status='published' AND kind IN ('test','document','research') AND parent_id IS NOT NULL AND EXISTS (SELECT 1 FROM jsonb_array_elements(evidence) item WHERE item->>'status' IN ('independent','issuer-verified')) ORDER BY id DESC`,
+    `SELECT id,title,parent_id FROM visible_records WHERE status='published' AND kind IN ('test','document','research') AND parent_id IS NOT NULL AND EXISTS (SELECT 1 FROM jsonb_array_elements(evidence) item WHERE item->>'status' IN ('independent','issuer-verified')) ORDER BY id DESC`,
   );
   const { items: assessments, nav: assessmentNav } = await queue(
     path,

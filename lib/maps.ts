@@ -32,7 +32,7 @@ export async function sitemap(file?: string) {
   const urls: string[] = [];
   if (!file || file === 'base.xml') {
     const kinds = await query(
-      "SELECT DISTINCT kind FROM records WHERE status='published'",
+      "SELECT DISTINCT kind FROM visible_records WHERE status='published'",
     );
     const paths = [
       '/',
@@ -55,7 +55,7 @@ export async function sitemap(file?: string) {
       !paths.includes('/corrections') &&
       (
         await query(
-          "SELECT 1 FROM record_changes c JOIN records r ON r.id=c.record_id WHERE (r.status='published' AND c.operation='correct') OR (r.status='withdrawn' AND c.operation='withdraw') LIMIT 1",
+          "SELECT 1 FROM record_changes c JOIN records r ON r.id=c.record_id WHERE (r.status='published' AND c.operation='correct' AND EXISTS (SELECT 1 FROM visible_records v WHERE v.id=r.id)) OR (r.status='withdrawn' AND c.operation='withdraw') LIMIT 1",
         )
       ).length
     )
@@ -77,7 +77,7 @@ export async function sitemap(file?: string) {
   }
   if (!file) {
     const buckets = await query(
-      "SELECT DISTINCT ((id-1)/10000) AS n FROM records WHERE status='published' ORDER BY n",
+      "SELECT DISTINCT ((id-1)/10000) AS n FROM visible_records WHERE status='published' ORDER BY n",
     );
     if (buckets.length > 1 || buckets[0]?.n > '0') {
       const names = ['base', ...buckets.map((b) => b.n)];
@@ -103,7 +103,7 @@ export async function sitemap(file?: string) {
       return new Response(null, { status: 404 });
     const end = start + BigInt(batch);
     const rows = await query(
-      "SELECT kind,slug,updated_at FROM records WHERE status='published' AND id>$1 AND id<=$2 ORDER BY id",
+      "SELECT kind,slug,updated_at FROM visible_records WHERE status='published' AND id>$1 AND id<=$2 ORDER BY id",
       [
         String(start),
         String(end > 9223372036854775807n ? 9223372036854775807n : end),

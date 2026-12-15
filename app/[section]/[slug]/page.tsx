@@ -1,7 +1,8 @@
 import { pageMeta, jsonLd } from '../../../lib/metadata';
 import { absolute } from '../../../lib/site.mjs';
 import { communityOpen, contact } from '../../../lib/accounts';
-import { credibility } from '../../../lib/records';
+import { cache } from 'react';
+import { credibility, publicRecord } from '../../../lib/records';
 import { positivePage } from '../../../lib/terms.mjs';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -14,22 +15,20 @@ type Props = {
   params: Promise<{ section: string; slug: string }>;
   searchParams: Promise<{ message?: string; page?: string }>;
 };
-async function record(p: Awaited<Props['params']>) {
-  const s = section(p.section);
-  if (!s) notFound();
-  return (
-    await query(
-      "SELECT id,slug,title,author_credit,reviewer_credit,summary,body,country,category,affiliation,evidence,published_at, (SELECT c.slug FROM records c WHERE c.id=records.parent_id AND c.kind='company' AND c.status='published') AS company_slug FROM records WHERE kind=$1 AND slug=$2 AND status='published'",
-      [s.kind, p.slug],
-    )
-  )[0];
-}
-export async function generateMetadata({ params }: Props) {
+const record = cache(async (key: string, slug: string) => {
+  const s = section(key);
+  return s ? publicRecord(s.kind, slug) : null;
+});
+export async function generateMetadata({ params, searchParams }: Props) {
   try {
     const p = await params;
-    const r = await record(p);
+    const r = await record(p.section, p.slug);
     return r
-      ? pageMeta('/' + p.section + '/' + r.slug, r.title, r.summary)
+      ? {
+          ...pageMeta('/' + p.section + '/' + r.slug, r.title, r.summary),
+          ...((await searchParams).message || (await searchParams).page
+            ? { robots: { index: false, follow: true } } : {}),
+        }
       : { title: 'Not found', robots: { index: false } };
   } catch {
     return { title: 'Research unavailable', robots: { index: false } };
@@ -37,26 +36,18 @@ export async function generateMetadata({ params }: Props) {
 }
 export default async function Detail({ params, searchParams }: Props) {
   const p = await params;
-  const r = await record(p);
+  const r = await record(p.section, p.slug);
   if (!r) notFound();
   const assessment =
     p.section === 'companies' ? await credibility(r.slug) : null;
-  const [report] = ['products', 'lab-reports'].includes(p.section)
-    ? await query(
-        "SELECT i.sku,i.provider,i.method,i.observations,i.limitations,i.funding,i.performed_on::text,s.batch,s.acquisition,s.acquired_on::text FROM investigation_reports i JOIN samples s ON s.id=i.sample_id JOIN records r ON r.id=i.record_id AND r.status='published' WHERE i.record_id=$1",
-        [r.id],
-      )
-    : [];
-  const changes = await query(
-    'SELECT operation,public_note,changed_at FROM record_changes WHERE record_id=$1 ORDER BY id DESC',
-    [r.id],
-  );
+  const { report, changes } = r;
   const page = positivePage((await searchParams).page);
   const me = await user();
   const messages = await query(
     "SELECT s.kind,s.rating,s.body,s.purchase_status,s.created_at,a.display_name FROM submissions s JOIN accounts a ON a.id=s.account_id WHERE s.record_id=$1 AND s.status='published' ORDER BY s.id DESC LIMIT 21 OFFSET $2",
     [r.id, (page - 1) * 20],
   );
+  if (page > 1 && !messages.length) notFound();
   return (
     <>
       <script
@@ -85,9 +76,9 @@ export default async function Detail({ params, searchParams }: Props) {
           By {r.author_credit} · Reviewed by {r.reviewer_credit}
         </p>
       )}
-      {changes.map((c, i) => (
+      {changes.map((c: { changed_at: string; public_note: string }, i: number) => (
         <p className="notice" key={i}>
-          Correction · {c.changed_at.toISOString().slice(0, 10)} ·{' '}
+          Correction · {c.changed_at.slice(0, 10)} ·{' '}
           {c.public_note}
         </p>
       ))}
@@ -158,6 +149,8 @@ export default async function Detail({ params, searchParams }: Props) {
         <h2>Affiliations and conflicts</h2>
         <p>{r.affiliation}</p>
         <h2>Evidence references</h2>
+        <p><a href={r.dataUrl}>Read this record as JSON</a> · <Link href="/corrections">Correction history</Link></p>
+        {r.company_slug && <p><Link href={'/companies/'+r.company_slug}>View the related company</Link></p>}
         <ul>
           {r.evidence.map((e: any, i: number) => (
             <li key={i}>

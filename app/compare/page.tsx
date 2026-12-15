@@ -25,7 +25,7 @@ export default async function Compare({
   const q = String(p.q ?? '').slice(0, 100),
     page = positivePage(p.page);
   const base =
-    "FROM records WHERE status='published' AND kind IN ('company','product') ";
+    "FROM visible_records WHERE status='published' AND kind IN ('company','product') ";
   const list = await query(
     'SELECT id,title,kind ' +
       base +
