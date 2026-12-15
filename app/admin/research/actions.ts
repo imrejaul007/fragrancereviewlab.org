@@ -12,7 +12,7 @@ import { redirect } from 'next/navigation';
 import { user, originOK } from '../../../lib/auth';
 import { query, transaction } from '../../../lib/db';
 import { eligible, ratingsReady } from '../../../lib/editorial';
-import { eligibleSource } from '../../../lib/assessment-policy.mjs';
+import { eligibleSource, reviewSource } from '../../../lib/assessment-policy.mjs';
 import { score, weights } from '../../../lib/scoring.mjs';
 const val = (f: FormData, k: string, max = 500) =>
   String(f.get(k) ?? '')
@@ -180,10 +180,7 @@ export async function reviewScore(f: FormData) {
         throw Error('Reassess evidence before publication');
       for (const [key, v] of Object.entries(row.criteria) as [string, { evidenceId: string }][]) {
         const e = await c.query(
-          eligibleSource + ` AND NOT EXISTS (
-            SELECT 1 FROM record_changes ch JOIN assessments a ON a.id=$4
-            WHERE ch.record_id IN (e.id,e.parent_id) AND ch.changed_at>a.created_at)
-            FOR SHARE OF e`,
+          reviewSource,
           [v.evidenceId, row.company_id, key, assessment],
         );
         if (!e.rowCount) throw Error('Evidence is no longer eligible');

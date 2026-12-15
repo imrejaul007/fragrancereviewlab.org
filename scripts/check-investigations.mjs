@@ -1,5 +1,5 @@
 import { updateRecord } from '../lib/editorial.ts';
-import { eligibleSource } from '../lib/assessment-policy.mjs';
+import { eligibleSource, reviewSource, sourceDirectory } from '../lib/assessment-policy.mjs';
 import { readFeed } from '../lib/review-feed.mjs';
 import assert from 'node:assert/strict';
 import { attachReport, verifyReport } from '../lib/investigations.ts';
@@ -91,9 +91,22 @@ export async function checkInvestigations(db, editor, reviewer) {
        SELECT $1,$2,$3,$4,80,81,'rated',false,false,state,now() FROM (VALUES ('draft'),('published')) AS fixture(state)`,
       [company.id, editor, reviewer, JSON.stringify(criteria)],
     );
+    const [{ id: draft }] = await query(
+      "SELECT id FROM assessments WHERE company_id=$1 AND status='draft'", [company.id],
+    );
+    assert.equal((await query(reviewSource, [test, company.id, 'testing', draft])).length, 1);
+    assert.equal((await query(sourceDirectory)).length, 7);
     const rating = async () => (await readFeed(
       {company: parent.slug, limit: 1}, query, 'https://example.org',
     )).trustIndex;
+    assert.equal((await rating()).score, 81);
+    await query('SAVEPOINT check_rating');
+    await query('INSERT INTO reviewer_recusals(reviewer_id,company_id) VALUES($1,$2)', [reviewer,company.id]);
+    assert.equal(await rating(), null);
+    await query('ROLLBACK TO SAVEPOINT check_rating');
+    await query('UPDATE assessments SET score=100 WHERE company_id=$1', [company.id]);
+    assert.equal(await rating(), null);
+    await query('ROLLBACK TO SAVEPOINT check_rating');
     assert.equal((await rating()).score, 81);
     const withdraw = id => updateRecord(
       db, id, reviewer, 'withdraw', 'This synthetic evidence was withdrawn.', '',

@@ -354,6 +354,8 @@ try {
     [editor.id],
   );
   assert.match(await reviewPage('/admin/content'), /Fixture only/);
+  assert.match(await reviewPage('/admin/readiness'), /Assessment visibility/);
+  assert.match(await editPage('/admin/readiness'), /Editor and reviewer accounts present/);
   console.log('Passed staff queue, record finder and exact revision tests');
   await checkDistribution(db, editor.id, reviewer.id, get, tool);
   await get('/api/health');

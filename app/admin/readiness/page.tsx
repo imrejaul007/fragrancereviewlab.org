@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { user } from '../../../lib/auth';
 import { query } from '../../../lib/db';
 import { guides, countryGuides } from '../../../lib/guides';
-import { guideDigest, eligibleGuide } from '../../../lib/guide-policy.mjs';
+import { eligibleGuide } from '../../../lib/guide-policy.mjs';
 import {
   registrationOpen,
   communityOpen,
@@ -13,13 +13,15 @@ import { disclosures } from '../../../lib/disclosures.mjs';
 import { ratingsReady } from '../../../lib/editorial';
 import { visible } from '../../../lib/site.mjs';
 import regions from '../../../content/country-coverage.json';
+import { assessmentSnapshot, currentAssessment } from '../../../lib/assessment-policy.mjs';
+import { queue, type Filters } from '../queue';
 import { translations } from '../../../lib/languages';
 export const dynamic = 'force-dynamic';
 export const metadata = {
   title: 'Release checks',
   robots: { index: false, follow: false },
 };
-export default async function Page() {
+export default async function Page({ searchParams }: { searchParams: Promise<Filters> }) {
   const actor = await user();
   if (!actor || actor.role === 'consumer') redirect('/account');
   const rows = await query(
@@ -34,11 +36,21 @@ export default async function Page() {
     (SELECT count(*) FROM records r WHERE r.status='published' AND NOT EXISTS(SELECT 1 FROM visible_records v WHERE v.id=r.id)) suppressed,
     (SELECT count(*) FROM records WHERE status='draft') drafts,
     (SELECT count(*) FROM submissions WHERE status='pending') submissions,
-    (SELECT count(*) FROM visible_assessments) scores`);
+    (SELECT count(*) FROM accounts WHERE closed_at IS NULL AND role='editor') editors,
+    (SELECT count(*) FROM accounts WHERE closed_at IS NULL AND role='reviewer') reviewers,
+    (SELECT count(*) FROM assessments WHERE status='published') scores`);
+  const ratings = await queue(
+    '/admin/readiness', await searchParams, 'ratings', 'assessment checks',
+    `SELECT r.id,r.title,${assessmentSnapshot} AS snapshot
+     FROM assessments a JOIN records r ON r.id=a.company_id
+     WHERE a.status='published' ORDER BY a.id DESC`,
+  );
+  const displayRatings = visible() && ratingsReady();
   const info = disclosures();
   const publication = process.env.PUBLICATION_ENABLED === 'true';
   const checks: [string, boolean][] = [
     ['Public display', visible()],
+    ['Editor and reviewer accounts present', Number(counts.editors) > 0 && Number(counts.reviewers) > 0],
     ['New publication switch', publication],
     ['Public contact configured', !!info.contact],
     ['Mail adapter configured', mailReady()],
@@ -76,7 +88,7 @@ export default async function Page() {
           <p>
             {counts.samples} samples · {counts.reports} attached reports ·{' '}
             {counts.drafts} drafts · {counts.published} published records ·{' '}
-            {counts.suppressed} records hidden by unavailable dependencies · {counts.scores} eligible assessments · {counts.submissions} pending
+            {counts.suppressed} records hidden by unavailable dependencies · {counts.scores} assessments marked published · {counts.submissions} pending
             submissions
           </p>
           <Link href="/admin/research">Review samples</Link>
@@ -92,6 +104,22 @@ export default async function Page() {
           <Link href="/admin/content">Review content</Link>
         </article>
       </div>
+      <section id="ratings">
+        <h2>Assessment visibility</h2>
+        <p>These checks use the same evidence, scoring and disclosure rules as the public feeds. Account roles alone cannot establish independence.</p>
+        {ratings.nav}
+        {!ratings.items.length && <p>No assessments on this page.</p>}
+        <ul>
+          {ratings.items.map(row => (
+            <li key={row.id}>
+              {row.title} · {currentAssessment(row.snapshot)
+                ? displayRatings ? 'Visible' : 'Withheld by release controls'
+                : 'Withheld pending evidence or conflict review'}
+            </li>
+          ))}
+        </ul>
+        <Link href="/admin/research#assessments">Open assessment review</Link>
+      </section>
       <details>
         <summary>{missing.length} markets without a dedicated draft</summary>
         <p>{missing.join(' · ')}</p>

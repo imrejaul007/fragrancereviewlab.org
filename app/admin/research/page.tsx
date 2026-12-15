@@ -1,3 +1,4 @@
+import { sourceDirectory } from '../../../lib/assessment-policy.mjs';
 import { queue, type Filters } from '../queue';
 import { redirect } from 'next/navigation';
 import { user } from '../../../lib/auth';
@@ -62,7 +63,7 @@ export default async function Page({
     p,
     'evidence',
     'linked sources',
-    `SELECT id,title,parent_id FROM visible_records WHERE status='published' AND kind IN ('test','document','research') AND parent_id IS NOT NULL AND EXISTS (SELECT 1 FROM jsonb_array_elements(evidence) item WHERE item->>'status' IN ('independent','issuer-verified')) ORDER BY id DESC`,
+    sourceDirectory,
   );
   const { items: assessments, nav: assessmentNav } = await queue(
     path,
@@ -249,7 +250,7 @@ export default async function Page({
           <p className="muted">
             {evidence
               .map(
-                (r) => r.id + ': ' + r.title + ' (parent ' + r.parent_id + ')',
+                (r) => '#' + r.id + ' · ' + r.kind + ' · ' + r.title + ' (parent ' + r.parent_id + ')',
               )
               .join(' · ') || 'No eligible evidence yet.'}
           </p>
