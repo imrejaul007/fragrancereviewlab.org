@@ -61,6 +61,8 @@ test('widgets escape stored markup, show missing data and distinguish trust from
     'https://example.org',
   );
   assert.ok(!JSON.stringify(data).includes('private@example.com'));
+  assert.equal(data.trustIndex, null, 'unsubstantiated stored rating');
+  data.trustIndex = { score: 0, coverage: 95 };
   const html = renderWidget({ data, input: request });
   assert.ok(!/<script|<img/.test(html));
   assert.match(html, /&lt;script&gt;/);

@@ -1,3 +1,4 @@
+import { assessmentSnapshot, currentAssessment } from './assessment-policy.mjs';
 import { ratingsReady } from './editorial';
 import { sections } from './catalog';
 import { query } from './db';
@@ -63,24 +64,22 @@ export async function search({
 export async function credibility(slug: string) {
   if (!visible()) throw Error('Display paused');
   const [r] = await query(
-    `SELECT r.slug,r.title,a.score,a.coverage,a.result_status,a.criteria,a.published_at FROM visible_records r
- LEFT JOIN visible_assessments a ON a.company_id=r.id AND a.status='published' AND $2::boolean AND a.result_status='rated' AND a.coverage>=80 AND NOT a.conflicts AND NOT a.safety_concern
- WHERE r.kind='company' AND r.status='published' AND r.slug=$1`,
+    `SELECT r.slug,r.title, CASE WHEN $2::boolean THEN ${assessmentSnapshot} END AS rating
+     FROM visible_records r WHERE r.kind='company' AND r.status='published' AND r.slug=$1`,
     [slug, ratingsReady()],
   );
   if (!r) return null;
-  const ids = Object.values(r.criteria ?? {}).map((c: any) => c.evidenceId);
-  const sources = ids.length
-    ? await query(
-        "SELECT id,kind,slug,title FROM visible_records WHERE status='published' AND id=ANY($1::bigint[])",
-        [ids],
-      )
-    : [];
+  const rating = currentAssessment(r.rating);
   return {
-    ...r,
+    slug: r.slug,
+    title: r.title,
     url: recordUrl('company', r.slug),
-    sources: sources.map(cite),
-    result_status: r.result_status ?? 'not_rated',
+    score: rating?.score ?? null,
+    coverage: rating?.coverage ?? null,
+    criteria: rating?.criteria ?? null,
+    published_at: rating?.published_at ?? null,
+    sources: rating?.sources.map(cite) ?? [],
+    result_status: rating ? 'rated' : 'not_rated',
   };
 }
 

@@ -1,4 +1,5 @@
 import { queue, type Filters } from '../queue';
+import { impactQuery, linkedPublications } from '../../../lib/editorial';
 import { user } from '../../../lib/auth';
 import { query } from '../../../lib/db';
 import { redirect } from 'next/navigation';
@@ -31,6 +32,10 @@ export default async function Page({
         [id],
       )
     : [];
+  const linked = r
+    ? await queue('/admin/decisions', p, 'linked', 'linked publications', linkedPublications, [r.id])
+    : { items: [], nav: null };
+  const [impact] = r ? await query(impactQuery, [r.id]) : [];
   const replies = r
     ? await queue(
         '/admin/decisions',
@@ -89,6 +94,20 @@ export default async function Page({
           <h2 id="inspect">
             {r.title} · #{r.id}
           </h2>
+          {!!impact?.total && (
+            <section id="linked">
+              <h3>Review linked publications first</h3>
+              <p>Withdrawing this record will hide {impact.total} linked publications. Review each before deciding, including any alerts. Their editorial decisions will stay on file.</p>
+              {linked.nav}
+              <ul>
+                {linked.items.map(item => (
+                  <li key={item.id}>
+                    <a href={'/admin/decisions?id=' + item.id + '#inspect'}>{item.kind} · {item.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           <form action={change}>
             <input type="hidden" name="record" value={r.id} />
             <input type="hidden" name="version" value={r.version} />
@@ -120,6 +139,12 @@ export default async function Page({
             <button name="action" value="correct">
               Publish correction
             </button>
+            {!!impact?.total && (
+              <label>
+                <input type="checkbox" name="impact" value={impact.revision} />
+                For withdrawal only, I reviewed the impact on all {impact.total} linked publications and approve hiding them from public channels.
+              </label>
+            )}
             <button name="action" value="withdraw">
               Withdraw record
             </button>

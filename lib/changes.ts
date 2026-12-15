@@ -16,11 +16,11 @@ export async function changes(before?: string) {
   if (!visible()) throw Error('Display paused');
   const rows = await query(
     `SELECT c.id,c.record_id,c.operation,c.changed_at,c.public_note,
-   CASE WHEN r.status='published' THEN r.title END AS title,
-   CASE WHEN r.status='published' THEN r.slug END AS slug,r.kind
+   CASE WHEN c.operation='correct' THEN r.title END AS title,
+   CASE WHEN c.operation='correct' THEN r.slug END AS slug,r.kind
    FROM record_changes c JOIN records r ON r.id=c.record_id
    WHERE ($1::bigint IS NULL OR c.id<$1)
-   AND ((r.status='published' AND c.operation='correct' AND EXISTS (SELECT 1 FROM visible_records v WHERE v.id=r.id)) OR (r.status='withdrawn' AND c.operation='withdraw'))
+   AND ((r.status='published' AND c.operation='correct' AND EXISTS (SELECT 1 FROM visible_records v WHERE v.id=r.id)) OR (c.operation='withdraw' AND NOT EXISTS (SELECT 1 FROM visible_records v WHERE v.id=r.id)))
    ORDER BY c.id DESC LIMIT 26`,
     [before ?? null],
   );

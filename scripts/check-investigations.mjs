@@ -1,3 +1,6 @@
+import { updateRecord } from '../lib/editorial.ts';
+import { eligibleSource } from '../lib/assessment-policy.mjs';
+import { readFeed } from '../lib/review-feed.mjs';
 import assert from 'node:assert/strict';
 import { attachReport, verifyReport } from '../lib/investigations.ts';
 export async function checkInvestigations(db, editor, reviewer) {
@@ -51,6 +54,60 @@ export async function checkInvestigations(db, editor, reviewer) {
     assert.equal(await attachReport(db, editor, input), false);
     await assert.rejects(verifyReport(db, a.id, editor), /separate reviewer/);
     await verifyReport(db, a.id, reviewer);
+    await db.query('SAVEPOINT publish');
+    const query = async (sql, args) => (await db.query(sql, args)).rows;
+    const publish = (id) => query(
+      "UPDATE records SET status='published',reviewer_id=$2,published_at=now() WHERE id=$1",
+      [id, reviewer],
+    );
+    await publish(a.id);
+    const [parent] = await query(
+      "UPDATE records SET affiliation='No known conflict (reviewed)' WHERE id=$1 RETURNING slug",
+      [company.id],
+    );
+    const criteria = {};
+    for (const key of ['testing','documentation','identity','reputation','origin','traceability','service']) {
+      const kind = key === 'testing' ? 'test' : key === 'documentation' ? 'document' : 'research';
+      const [source] = await query(
+        `INSERT INTO records(kind,slug,title,summary,body,author_id,parent_id,evidence)
+         VALUES ($1,$2,'Research','Fixture','Fixture',$3,$4,'[{"status":"independent"}]') RETURNING id`,
+        [kind, 'citation-' + key, editor, company.id],
+      );
+      if (key === 'testing') {
+        assert.ok(await attachReport(db, editor, { ...input, record: source.id }));
+        await verifyReport(db, source.id, reviewer);
+      }
+      await publish(source.id);
+      assert.equal((await query(eligibleSource, [source.id, company.id, key])).length, 1);
+      criteria[key] = {
+        evidenceId: source.id, verified: true, score: 81,
+        rationale: 'Isolated synthetic rationale for a test of source integrity.',
+      };
+    }
+    const test = criteria.testing.evidenceId;
+    assert.equal((await query(eligibleSource, [test, company.id, 'documentation'])).length, 0);
+    await query(
+      `INSERT INTO assessments(company_id,author_id,reviewer_id,criteria,coverage,score,result_status,conflicts,safety_concern,status,published_at)
+       SELECT $1,$2,$3,$4,80,81,'rated',false,false,state,now() FROM (VALUES ('draft'),('published')) AS fixture(state)`,
+      [company.id, editor, reviewer, JSON.stringify(criteria)],
+    );
+    const rating = async () => (await readFeed(
+      {company: parent.slug, limit: 1}, query, 'https://example.org',
+    )).trustIndex;
+    assert.equal((await rating()).score, 81);
+    const withdraw = id => updateRecord(
+      db, id, reviewer, 'withdraw', 'This synthetic evidence was withdrawn.', '',
+    );
+    await assert.rejects(withdraw(company.id), /linked publications/);
+    await assert.rejects(withdraw(a.id), /linked publications/);
+    await query("UPDATE records SET evidence='[]' WHERE id=$1", [test]);
+    assert.equal(await rating(), null);
+    await withdraw(test);
+    assert.deepEqual((await query(
+      'SELECT status FROM assessments WHERE company_id=$1', [company.id],
+    )).map(row => row.status), ['superseded','superseded']);
+    await withdraw(a.id);
+    await query('ROLLBACK TO SAVEPOINT publish');
     await custody(reviewer);
     await assert.rejects(verifyReport(db, a.id, reviewer), /separate reviewer/);
     console.log(

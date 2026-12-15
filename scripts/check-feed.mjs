@@ -93,7 +93,7 @@ export async function check(client) {
     assert.equal(next.nextBefore, null);
     assert.deepEqual(next.community, d.community);
     const home = await feed('');
-    assert.equal(home.trustIndex.score, 81);
+    assert.equal(home.trustIndex, null, 'documents alone cannot substantiate testing');
     assert.equal(home.community.average, 4);
     await query("UPDATE records SET status='withdrawn' WHERE id=$1", [criteria.identity.evidenceId]);
     assert.equal((await feed('')).trustIndex, null);

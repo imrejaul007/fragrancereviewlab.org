@@ -42,6 +42,7 @@ export async function change(f: FormData) {
         summary: field(f, 'summary', 501),
         version: field(f, 'version'),
       },
+      field(f, 'impact', 32),
     ),
   );
   redirect('/admin/decisions?done=1');

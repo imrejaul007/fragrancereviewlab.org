@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { updateRecord } from '../lib/editorial.ts';
+import { impactQuery, updateRecord } from '../lib/editorial.ts';
 
 export async function checkDistribution(db, author, reviewer, get, tool) {
   const create = async (kind, slug, parent = null) => (await db.query(
@@ -19,7 +19,8 @@ export async function checkDistribution(db, author, reviewer, get, tool) {
     [product, author, test]);
   const change = async (id, op) => {
     await db.query('BEGIN');
-    await updateRecord(db,id,reviewer,op,'Public notice for the isolated fixture only.','A new synthetic body after an independent correction in this fixture.');
+    const [{ revision }] = (await db.query(impactQuery, [id])).rows;
+    await updateRecord(db,id,reviewer,op,'Public notice for the isolated fixture only.','A new synthetic body after an independent correction in this fixture.',undefined,revision);
     await db.query('COMMIT');
   };
   await change(test,'correct');
@@ -43,6 +44,14 @@ export async function checkDistribution(db, author, reviewer, get, tool) {
   await get('/research/sibling-case');
   await change(company,'withdraw');
   await get('/research/sibling-case',404);
+  const notices = JSON.parse(await get('/api/v1/changes')).items;
+  for (const id of [company, product, test, sibling]) {
+    const removals = notices.filter(item => item.record_id === id);
+    assert.equal(removals.length, 1);
+    assert.equal(removals[0].operation, 'withdraw');
+    assert.equal(removals[0].title, null);
+    assert.equal(removals[0].url, null);
+  }
   assert.equal((await db.query('SELECT status FROM records WHERE id=$1',[sibling])).rows[0].status,'published');
   console.log('Passed HTML, JSON, MCP, dependency and withdrawal checks');
 }

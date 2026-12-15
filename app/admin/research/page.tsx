@@ -265,6 +265,7 @@ export default async function Page({
                 ))}
               </select>
             </label>
+            <p>Testing requires a published test linked to a documented sample. Documentation requires a document. Cite a separate verified source for each criterion.</p>
             {Object.entries(weights).map(([k, w]) => (
               <div className="panel" key={k}>
                 <strong>

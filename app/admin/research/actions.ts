@@ -12,6 +12,7 @@ import { redirect } from 'next/navigation';
 import { user, originOK } from '../../../lib/auth';
 import { query, transaction } from '../../../lib/db';
 import { eligible, ratingsReady } from '../../../lib/editorial';
+import { eligibleSource } from '../../../lib/assessment-policy.mjs';
 import { score, weights } from '../../../lib/scoring.mjs';
 const val = (f: FormData, k: string, max = 500) =>
   String(f.get(k) ?? '')
@@ -108,8 +109,7 @@ export async function proposeScore(f: FormData) {
         'Provide a separate evidence record and a public rationale for each criterion.',
       );
     const [source] = await query(
-      "SELECT id FROM visible_records WHERE id=$1 AND parent_id=$2 AND status='published' AND kind IN ('test','document','research') AND EXISTS (SELECT 1 FROM jsonb_array_elements(evidence) e WHERE e->>'status' IN ('independent','issuer-verified'))",
-      [ev, company],
+      eligibleSource, [ev, company, k],
     );
     if (!source)
       done('Criterion requires a published, linked evidence record: ' + k);
@@ -178,10 +178,13 @@ export async function reviewScore(f: FormData) {
         check.score !== row.score
       )
         throw Error('Reassess evidence before publication');
-      for (const v of Object.values(row.criteria) as { evidenceId: string }[]) {
+      for (const [key, v] of Object.entries(row.criteria) as [string, { evidenceId: string }][]) {
         const e = await c.query(
-          "SELECT id FROM visible_records WHERE id=$1 AND parent_id=$2 AND status='published' AND kind IN ('test','document','research') AND EXISTS (SELECT 1 FROM jsonb_array_elements(evidence) item WHERE item->>'status' IN ('independent','issuer-verified')) AND updated_at<=$3 FOR SHARE",
-          [v.evidenceId, row.company_id, row.created_at],
+          eligibleSource + ` AND NOT EXISTS (
+            SELECT 1 FROM record_changes ch JOIN assessments a ON a.id=$4
+            WHERE ch.record_id IN (e.id,e.parent_id) AND ch.changed_at>a.created_at)
+            FOR SHARE OF e`,
+          [v.evidenceId, row.company_id, key, assessment],
         );
         if (!e.rowCount) throw Error('Evidence is no longer eligible');
       }

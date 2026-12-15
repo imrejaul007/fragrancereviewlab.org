@@ -13,6 +13,18 @@ export async function eligible(
   );
   if (r.rowCount) throw Error('Recusal required');
 }
+// Publication locks the company and sampled product for share. Check links
+// again under an exclusive row lock so a concurrent publication cannot slip in.
+export const linkedPublications = `SELECT d.id,d.kind,d.title,d.updated_at FROM visible_records d
+ WHERE d.status='published' AND d.id<>$1 AND
+ (d.parent_id=$1 OR EXISTS (SELECT 1 FROM investigation_reports i
+ JOIN samples s ON s.id=i.sample_id WHERE i.record_id=d.id AND s.product_id=$1))
+ ORDER BY d.id`;
+
+export const impactQuery = `SELECT count(*)::int AS total,
+  md5(string_agg(id::text || ':' || extract(epoch from updated_at)::text, ',' ORDER BY id)) AS revision
+  FROM (${linkedPublications}) links`;
+
 export async function updateRecord(
   c: PoolClient,
   id: string,
@@ -21,6 +33,7 @@ export async function updateRecord(
   note: string,
   body: string,
   revision?: { title: string; summary: string; version: string },
+  confirmedImpact?: string,
 ) {
   if (note.length < 20 || (operation === 'correct' && body.length < 50))
     throw Error('Correction details required');
@@ -45,6 +58,21 @@ export async function updateRecord(
   )
     throw Error('Invalid correction');
   await eligible(c, actor, r.parent_id ?? r.id);
+  if (operation === 'withdraw') {
+    const [impact] = (await c.query(impactQuery, [id])).rows;
+    if (impact.total) {
+      if (confirmedImpact !== impact.revision)
+        throw Error('Review linked publications before withdrawing this record.');
+      // Keep each dependent editorial decision intact. Downstream caches
+      // still need a removal notice for every ID leaving public view.
+      await c.query(
+        `INSERT INTO record_changes(record_id,actor_id,operation,public_note,previous_body,previous_title,previous_summary)
+         SELECT d.id,$2,'withdraw','Public access paused because a linked record was withdrawn.',d.body,d.title,d.summary
+         FROM records d JOIN (${linkedPublications}) links ON d.id=links.id`,
+        [id, actor],
+      );
+    }
+  }
   await c.query(
     'INSERT INTO record_changes(record_id,actor_id,operation,public_note,previous_body,previous_title,previous_summary) VALUES($1,$2,$3,$4,$5,$6,$7)',
     [id, actor, operation, note, r.body, r.title, r.summary],
@@ -60,9 +88,10 @@ export async function updateRecord(
     ],
   );
   await c.query(
-    `UPDATE assessments SET status='superseded' WHERE status='published' AND
- (company_id=$1 OR EXISTS (SELECT 1 FROM jsonb_each(criteria) e WHERE e.value->>'evidenceId'=$2))`,
-    [id, String(id)],
+    `UPDATE assessments SET status='superseded' WHERE status IN ('draft','published')
+      AND company_id=$1 AND ($2::text IN ('company','product') OR EXISTS
+      (SELECT 1 FROM jsonb_each(criteria) e WHERE e.value->>'evidenceId'=$3))`,
+    [r.parent_id ?? id, r.kind, String(id)],
   );
   await c.query('UPDATE records SET updated_at=now() WHERE id=$1', [
     r.parent_id,
