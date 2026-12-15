@@ -17,7 +17,7 @@ export default async function Page({
   const id = /^[1-9]\d{0,17}$/.test(p.id ?? '') ? p.id : null;
   const [r] = id
     ? await query(
-        "SELECT id,title,body FROM records WHERE id=$1 AND status='published'",
+        "SELECT id,title,summary,body,updated_at::text AS version FROM records WHERE id=$1 AND status='published'",
         [id],
       )
     : [];
@@ -44,13 +44,26 @@ export default async function Page({
           <h2>{r.title}</h2>
           <form action={change}>
             <input type="hidden" name="record" value={r.id} />
+            <input type="hidden" name="version" value={r.version} />
+            <label>
+              Corrected title
+              <input name="title" maxLength={180} defaultValue={r.title} />
+            </label>
+            <label>
+              Corrected summary
+              <textarea
+                name="summary"
+                maxLength={500}
+                defaultValue={r.summary}
+              />
+            </label>
             <label>
               Corrected body
-              <textarea name="body" defaultValue={r.body} />
+              <textarea name="body" maxLength={20000} defaultValue={r.body} />
             </label>
             <label>
               Public reason, without personal information
-              <textarea name="note" minLength={20} required />
+              <textarea name="note" maxLength={500} minLength={20} required />
             </label>
             <label>
               <input type="checkbox" name="checked" required />I independently
@@ -58,7 +71,7 @@ export default async function Page({
               will be superseded.
             </label>
             <button name="action" value="correct">
-              Publish corrected body
+              Publish correction
             </button>
             <button name="action" value="withdraw">
               Withdraw record

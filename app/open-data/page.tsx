@@ -40,6 +40,15 @@ export default function Page() {
         company and a service error have different meanings. Never infer a
         negative rating from missing data.
       </p>
+      <h2>Track corrections and withdrawals</h2>
+      <p>
+        <a href="/api/v1/changes">Recent changes JSON</a> returns the latest 25
+        public notices. For older entries pass <code>before</code> with the
+        returned <code>nextBefore</code> until it is null. Match{' '}
+        <code>record_id</code> to the research feed. Refresh corrected entries
+        and remove withdrawn ones. Withdrawal notices omit the original title
+        and URL.
+      </p>
       <p> External reputation integrations and bulk datasets remain pending.</p>
     </>
   );

@@ -48,6 +48,15 @@ export async function sitemap(file?: string) {
     ];
     for (const [key, s] of Object.entries(sections))
       if (kinds.some((k) => k.kind === s.kind)) paths.push('/' + key);
+    if (
+      !paths.includes('/corrections') &&
+      (
+        await query(
+          "SELECT 1 FROM record_changes c JOIN records r ON r.id=c.record_id WHERE (r.status='published' AND c.operation='correct') OR (r.status='withdrawn' AND c.operation='withdraw') LIMIT 1",
+        )
+      ).length
+    )
+      paths.push('/corrections');
     const approved = await approvedGuides();
     const translations = await approvedTranslations();
     urls.push(

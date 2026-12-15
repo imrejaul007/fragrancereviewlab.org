@@ -1,3 +1,4 @@
+import { changes, validCursor } from '../../lib/changes';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { section } from '../../lib/catalog';
@@ -16,6 +17,7 @@ const get = cache(
     country: string,
     category: string,
     page: number,
+    before?: string,
   ) => {
     const s = section(key);
     if (!s) notFound();
@@ -27,23 +29,31 @@ const get = cache(
       offset: (page - 1) * 50,
     });
     if (page > 1 && !result.records.length) notFound();
-    return { s, ...result, key, q, country, category, page };
+    const register =
+      key === 'corrections' && !q && !country && !category && page === 1
+        ? await changes(before)
+        : null;
+    if (before && !register?.items.length) notFound();
+    return { register, before, s, ...result, key, q, country, category, page };
   },
 );
 async function load({ params, searchParams }: Props) {
   const p = await searchParams;
   const field = (s: unknown, n: number) =>
     typeof s === 'string' ? s.trim().slice(0, n) : '';
+  if (p.before !== undefined && !validCursor(p.before)) notFound();
   return get(
     (await params).section,
     field(p.q, 100),
     field(p.country, 2).toUpperCase(),
     field(p.category, 100),
     positivePage(p.page),
+    p.before,
   );
 }
 export async function generateMetadata(props: Props) {
-  const { key, s, records, q, country, category, page } = await load(props);
+  const { register, before, key, s, records, q, country, category, page } =
+    await load(props);
   const filtered = !!(q || country || category);
   return {
     title: s.title + (page > 1 ? ' · Page ' + page : ''),
@@ -51,12 +61,26 @@ export async function generateMetadata(props: Props) {
     alternates: {
       canonical: '/' + key + (!filtered && page > 1 ? '?page=' + page : ''),
     },
-    robots: { index: !!records.length && !filtered, follow: true },
+    robots: {
+      index:
+        !!(records.length || register?.items.length) && !filtered && !before,
+      follow: true,
+    },
   };
 }
 export default async function Directory(props: Props) {
-  const { key, s, records, q, country, category, page, nextOffset } =
-    await load(props);
+  const {
+    register,
+    before,
+    key,
+    s,
+    records,
+    q,
+    country,
+    category,
+    page,
+    nextOffset,
+  } = await load(props);
   const href = (n: number) => ({
     pathname: '/' + key,
     query: {
@@ -79,6 +103,48 @@ export default async function Directory(props: Props) {
           <Link href="/product-research">Find product research methods</Link> ·{' '}
           <Link href="/product-types">Industry product types</Link>
         </p>
+      )}
+      {key === 'corrections' && (
+        <>
+          <p>
+            <Link href="/about#contact">Request a correction</Link> ·{' '}
+            <a href="/api/v1/changes">Download recent changes as JSON</a>
+          </p>
+          {register && (
+            <>
+              <h2>Changes to published records</h2>
+              {!register.items.length && <p>No changes have been published.</p>}
+              {register.items.map((item) => (
+                <article key={item.id}>
+                  <h3>
+                    {item.operation === 'withdraw'
+                      ? 'Withdrawal'
+                      : 'Correction'}{' '}
+                    · {item.kind} #{item.record_id}
+                  </h3>
+                  <time dateTime={item.changed_at.toISOString()}>
+                    {item.changed_at.toISOString().slice(0, 10)}
+                  </time>
+                  {item.url && (
+                    <p>
+                      <a href={item.url}>{item.title}</a>
+                    </p>
+                  )}
+                  <p>{item.public_note}</p>
+                </article>
+              ))}
+              <nav aria-label="Change history">
+                {before && <Link href="/corrections">Latest changes</Link>}
+                {register.nextBefore && (
+                  <Link href={'/corrections?before=' + register.nextBefore}>
+                    Older changes
+                  </Link>
+                )}
+              </nav>
+            </>
+          )}
+          <h2>Separate editorial notices</h2>
+        </>
       )}
       <form className="inline">
         <input
@@ -112,6 +178,8 @@ export default async function Directory(props: Props) {
             </article>
           ))}
         </div>
+      ) : register?.items.length ? (
+        <p>No separate notices.</p>
       ) : (
         <div data-empty="" className="notice">
           No published records match this search. Missing evidence does not

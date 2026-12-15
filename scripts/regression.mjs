@@ -174,6 +174,23 @@ try {
   assert.match(await get('/languages/fr'), /noindex/);
   assert.doesNotMatch(await get('/sitemaps/base.xml'), /languages\/fr/);
   const r = last.records[0];
+  const feed = async (suffix = '') =>
+    JSON.parse(await get('/api/v1/changes' + suffix));
+  assert.deepEqual((await feed()).items, []);
+  await get('/api/v1/changes?before=0', 400);
+  await get('/api/v1/changes?before=2&before=3', 400);
+  assert.match(await get('/corrections'), /noindex/);
+  const revision = {
+    title: 'Amended headline',
+    summary: 'Amended description',
+    version: (
+      await db.query(
+        'SELECT updated_at::text AS version FROM records WHERE id=$1',
+        [r.id],
+      )
+    ).rows[0].version,
+  };
+
   await db.query("UPDATE records SET title='Café Oudh' WHERE slug='test-2'");
   for (const q of ['cafe زيت العود', 'Café عود']) {
     assert.equal(
@@ -189,9 +206,42 @@ try {
     'correct',
     'Review the corrected finding in this fixture.',
     'This synthetic record now has a documented updated body and a correction note.',
+    revision,
   );
   await db.query('COMMIT');
   assert.match(await get('/companies/test-10051'), /corrected finding/);
+  await assert.rejects(
+    updateRecord(
+      db,
+      r.id,
+      reviewer.id,
+      'withdraw',
+      'A stale request must never overwrite a correction.',
+      '',
+      revision,
+    ),
+    /Record changed/,
+  );
+  const corrected = (await read('?q=amended')).records[0];
+  assert.equal(corrected.title, revision.title);
+  assert.equal(corrected.summary, revision.summary);
+  assert.match(await get('/corrections'), /corrected finding/);
+  assert.doesNotMatch(await get('/corrections'), /noindex/);
+  assert.match(await get('/sitemaps/base.xml'), /corrections</);
+  const change = (await feed()).items[0];
+  assert.equal(change.url, corrected.url);
+  assert.deepEqual(Object.keys(change).sort(), [
+    'changed_at',
+    'id',
+    'kind',
+    'operation',
+    'public_note',
+    'record_id',
+    'title',
+    'url',
+  ]);
+  assert.equal((await feed('?before=' + change.id)).items.length, 0);
+
   await db.query('BEGIN');
   await updateRecord(
     db,
@@ -203,6 +253,30 @@ try {
   );
   await db.query('COMMIT');
   await get('/companies/test-10051', 404);
+  const notices = await feed();
+  assert.equal(notices.items.length, 1);
+  assert.equal(notices.items[0].operation, 'withdraw');
+  assert.equal(notices.items[0].url, null);
+  assert.equal(notices.items[0].record_id, r.id);
+  assert.equal(notices.items[0].title, null);
+  const history = await get('/corrections');
+  assert.match(history, /supporting evidence was withdrawn/);
+  assert.doesNotMatch(
+    history + JSON.stringify(notices),
+    /test-10051|Amended headline|corrected finding|Fixture data|previous_body|actor_id/,
+  );
+  await db.query(
+    `INSERT INTO record_changes(record_id,actor_id,operation,public_note,previous_body) SELECT id,$1,'correct','Synthetic entry '||id,'Private old copy' FROM records WHERE status='published' ORDER BY id LIMIT 25`,
+    [reviewer.id],
+  );
+  const first = await feed();
+  assert.equal(first.items.length, 25);
+  assert.deepEqual(
+    (await feed('?before=' + first.nextBefore)).items,
+    notices.items,
+  );
+  assert.match(await get('/corrections?before=' + first.nextBefore), /noindex/);
+
   assert.equal((await read('?offset=10000')).nextOffset, null);
   await start(3092, {
     DATABASE_URL: 'postgresql://invalid@127.0.0.1:1/absent',
@@ -214,6 +288,8 @@ try {
     '/reviewed-guides',
     '/api/v1/guides',
     '/api/v1/records',
+    '/corrections',
+    '/api/v1/changes',
   ])
     await get(path, 503);
   assert.equal((await tool('search_approved_guides')).isError, true);
@@ -223,6 +299,8 @@ try {
     '/companies',
     '/sitemap.xml',
     '/api/v1/records',
+    '/corrections',
+    '/api/v1/changes',
     '/api/v1/guides',
     '/api/v1/reviews?company=test-1',
   ])

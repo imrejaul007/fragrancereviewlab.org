@@ -23,7 +23,11 @@ export async function change(f: FormData) {
     f.get('checked') !== 'on'
   )
     throw Error('Incomplete review');
-  if (op === 'correct' && process.env.PUBLICATION_ENABLED !== 'true')
+  if (
+    op === 'correct' &&
+    (process.env.PUBLICATION_ENABLED !== 'true' ||
+      process.env.GOVERNANCE_APPROVED !== 'true')
+  )
     throw Error('Publication disabled');
   await transaction((c) =>
     updateRecord(
@@ -32,7 +36,12 @@ export async function change(f: FormData) {
       me,
       op === 'correct' ? 'correct' : 'withdraw',
       field(f, 'note'),
-      field(f, 'body', 20000),
+      field(f, 'body', 20001),
+      {
+        title: field(f, 'title', 181),
+        summary: field(f, 'summary', 501),
+        version: field(f, 'version'),
+      },
     ),
   );
   redirect('/admin/decisions?done=1');
