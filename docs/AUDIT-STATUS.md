@@ -1,0 +1,46 @@
+# Fragrance Review Lab remediation register
+
+15 December 2026 · Code and controlled fixtures only. Public deployment has not been verified.
+
+The original audit used an empty database. Always compare the link crawl in that same state. Tests use an additional 10,051 synthetic records, one approved guide and translated checklist fixtures. None represents a real review.
+
+| FRL | Work committed | Remaining verification or action |
+|---|---|---|
+| 01 | Origin validation, DNS and public endpoint check | Public DNS returned NXDOMAIN. Confirm spelling, registrar control, delegation, TLS and deployment. |
+| 02 | Governance gate, two-person decisions and recusal list | Confirm ownership, funding, independent panel and recusal scope. |
+| 03 | Enrollment gate, verification, recovery, account closure and sharing controls | Approve real controller and retention terms. Configure and test delivery. |
+| 04 | Distinct evidence records, rationale, score and source rechecks | Confirm each rationale with a qualified reviewer. |
+| 05 | Audited corrections and withdrawal, source supersession, public reply handling | Exercise with real independent staff and verify downstream caches. |
+| 06 | Separate new release and emergency display controls | Check proxy behavior and purge procedures. |
+| 07 | Data availability checks before page rendering and retryable failures | Monitor real host and mid-request failures. |
+| 08 | Failed reads propagate errors rather than successful empty feeds | Verify alerts with a staging outage. |
+| 09 | Empty directories excluded from sitemap and set to noindex | Verify actual production inventory. |
+| 10 | Country forms and constrained category links with a crawl regression budget | Inspect production crawl logs. |
+| 11 | Paginated directories, review threads and comparison picker | Review with a populated real directory. |
+| 12 | Offset compatibility and cursor pagination tested at 10,051 | Use nextAfter for changing inventories. |
+| 13 | Approved FAQ, revision gates and revocation tests | Independent guide approvals are pending. |
+| 14 | Added background references for all 32 previously uncited guides | Technical review and claim-specific evidence still required. |
+| 15 | Repeatable external source check | Audit flags remain open until human scope checks are recorded. |
+| 16 | Public author and reviewer credit, dated changes, rationale and source links | Supply real credentials and research documentation. |
+| 17 | Reviewer decisions on purchases and representative replies, removal and revocation | Establish private proof handling and review procedures. |
+| 18 | Linked taxonomy and associations, curated sources and sitemap | Check production URL inspection. |
+| 19 | Common search, citations, summaries, filters and cursors | Confirm downstream integrations. |
+| 20 | Shared normalization and spelling tests | Continue native relevance testing using observed language data. |
+| 21 | Market filters kept distinct from buyer checklists | 50 country drafts still need qualified checks. Additional markets require local evidence. |
+| 22 | Build checks, public probes and operations runbook | Hosting, backup restoration and alerts remain unverified. |
+| 23 | Canonicals, route descriptions and private comparison states | Check production selected canonicals. |
+| 24 | Partitioned sitemaps using stable ID ranges | Monitor published URL counts and shard sizes. |
+| 25 | Organization, article and breadcrumb markup | Verify real author data and production markup. No invented review stars. |
+| 26 | Rewrote short answers and added minimum-content tests | Editorial sign-off remains necessary. |
+| 27 | Rotating same-category neighbors and approved-only links on approved articles | Curate relevance after the first approvals. |
+| 28 | Revision-bound translation decisions and reciprocal approved alternates | Native approval and full-length article translations remain pending. |
+| 29 | Taxonomy group mappings and controlled editorial category choices | Check individual types and unclassified historical data. |
+| 30 | MCP schemas, structured response and text fallback | Test two external clients against the public endpoint. |
+| 31 | Lockfile, npm ci and migration checksums | Test a restored production copy before rollout. |
+| 32 | Full link graph and isolated state regression checks | Keep fixtures isolated from live data. |
+| 33 | Opt-in aggregate counts and staff view | Configure consent policy, verified search properties and field measurement. |
+| 34 | Shorter coverage page, paginated guides and answers | Measure real device LCP, INP and CLS after launch. |
+| 35 | Registration control, accurate methodology and account notices | Verify the actual public support contact. |
+| 36 | Shared validated site origin | Set the correct value at both build and runtime. |
+| 37 | Smaller mobile header, skip link and focus styling | Manual keyboard and screen reader review remains pending. |
+| 38 | Open Graph metadata for core pages and evidence records | Verify social previews after deployment. |

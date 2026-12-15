@@ -10,8 +10,9 @@ import {
   originOK,
   throttle,
 } from '../lib/auth';
-import {communityOpen,registrationOpen} from '../lib/accounts';import {eligible} from '../lib/editorial';
-import { sections,categories } from '../lib/catalog';
+import { communityOpen, registrationOpen } from '../lib/accounts';
+import { eligible } from '../lib/editorial';
+import { sections, categories } from '../lib/catalog';
 const str = (f: FormData, k: string, max = 3000) =>
   String(f.get(k) ?? '')
     .trim()
@@ -67,7 +68,8 @@ export async function submitExperience(f: FormData) {
   await origin();
   const me = await user();
   if (!me) redirect('/account');
-  if(!communityOpen()||!me.verified_at)go('/account','Community access requires an active verified account.');
+  if (!communityOpen() || !me.verified_at)
+    go('/account', 'Community access requires an active verified account.');
   const id = str(f, 'id', 20),
     kind = str(f, 'kind', 20),
     body = str(f, 'body');
@@ -75,7 +77,7 @@ export async function submitExperience(f: FormData) {
   if (!/^\/[a-z-]+\/[a-z0-9-]+$/.test(path)) redirect('/');
   if (
     !/^\d+$/.test(id) ||
-    !['review', 'complaint', 'correction','response'].includes(kind) ||
+    !['review', 'complaint', 'correction', 'response'].includes(kind) ||
     body.length < 30 ||
     !f.get('attest')
   )
@@ -138,7 +140,8 @@ export async function draft(f: FormData) {
     go('/admin', 'Invalid evidence JSON.');
   }
   if (
-    (category!==null&&!categories.includes(category)) || !Object.values(sections).some((s) => s.kind === kind) ||
+    (category !== null && !categories.includes(category)) ||
+    !Object.values(sections).some((s) => s.kind === kind) ||
     !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) ||
     !title ||
     !summary ||
@@ -203,32 +206,54 @@ export async function moderate(f: FormData) {
   if (decision === 'publish' && process.env.PUBLICATION_ENABLED !== 'true')
     go('/admin', 'Publication disabled pending governance launch gates.');
   await transaction(async (c) => {
-    if(decision==='publish'){
-      if(process.env.GOVERNANCE_APPROVED!=='true')throw Error('Governance approval required');
-      const result=await c.query(type==='record'?
-       "SELECT kind,COALESCE(parent_id,id) AS company FROM records WHERE id=$1 FOR UPDATE":
-       "SELECT s.kind,COALESCE(r.parent_id,r.id) AS company FROM submissions s JOIN records r ON r.id=s.record_id WHERE s.id=$1 AND r.status='published' FOR UPDATE",[id]);
-      const target=result.rows[0];if(!target)throw Error('Missing record');
-      await eligible(c,me.id,target.company);
-      if(type==='record'&&(!str(f,'reviewerCredit',120)||f.get('independent')!=='on'))throw Error('Independent credit required');
-      if(type==='submission'&&target.kind==='response'){
-        const ref=str(f,'representative',64);
-        if(!/^[-A-Za-z0-9_]{6,64}$/.test(ref))throw Error('Verify representative authority first');
-        await c.query("INSERT INTO moderation_checks(submission_id,reviewer_id,decision,reference) VALUES($1,$2,'representative',$3)",[id,me.id,ref]);
+    if (decision === 'publish') {
+      if (process.env.GOVERNANCE_APPROVED !== 'true')
+        throw Error('Governance approval required');
+      const result = await c.query(
+        type === 'record'
+          ? 'SELECT kind,COALESCE(parent_id,id) AS company FROM records WHERE id=$1 FOR UPDATE'
+          : "SELECT s.kind,COALESCE(r.parent_id,r.id) AS company FROM submissions s JOIN records r ON r.id=s.record_id WHERE s.id=$1 AND r.status='published' FOR UPDATE",
+        [id],
+      );
+      const target = result.rows[0];
+      if (!target) throw Error('Missing record');
+      await eligible(c, me.id, target.company);
+      if (
+        type === 'record' &&
+        (!str(f, 'reviewerCredit', 120) || f.get('independent') !== 'on')
+      )
+        throw Error('Independent credit required');
+      if (type === 'submission' && target.kind === 'response') {
+        const ref = str(f, 'representative', 64);
+        if (!/^[-A-Za-z0-9_]{6,64}$/.test(ref))
+          throw Error('Verify representative authority first');
+        await c.query(
+          "INSERT INTO moderation_checks(submission_id,reviewer_id,decision,reference) VALUES($1,$2,'representative',$3)",
+          [id, me.id, ref],
+        );
       }
     }
     const r =
       type === 'record'
         ? await c.query(
             "UPDATE records SET status=$1,reviewer_id=$2,author_credit=(SELECT display_name FROM accounts WHERE id=records.author_id),reviewer_credit=$4,published_at=CASE WHEN $1='published' THEN now() ELSE NULL END,updated_at=now() WHERE id=$3 AND author_id<>$2 AND status='draft' RETURNING id",
-            [decision === 'publish' ? 'published' : 'withdrawn', me.id, id, str(f,'reviewerCredit',120)],
+            [
+              decision === 'publish' ? 'published' : 'withdrawn',
+              me.id,
+              id,
+              str(f, 'reviewerCredit', 120),
+            ],
           )
         : await c.query(
             "UPDATE submissions SET status=$1,moderator_id=$2 WHERE id=$3 AND account_id<>$2 AND status='pending' RETURNING id",
             [decision === 'publish' ? 'published' : 'rejected', me.id, id],
           );
     if (!r.rowCount) throw Error('No eligible record');
-    if(type==='submission')await c.query('UPDATE records SET updated_at=now() WHERE id=(SELECT record_id FROM submissions WHERE id=$1)',[id]);
+    if (type === 'submission')
+      await c.query(
+        'UPDATE records SET updated_at=now() WHERE id=(SELECT record_id FROM submissions WHERE id=$1)',
+        [id],
+      );
     await c.query(
       'INSERT INTO audit_events(actor_id,action,subject) VALUES($1,$2,$3)',
       [me.id, decision, type + ':' + id],

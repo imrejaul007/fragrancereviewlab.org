@@ -1,15 +1,93 @@
-import assert from 'node:assert/strict';const base='http://127.0.0.1:3000';let ready=false;for(let i=0;i<30;i++){try{const r=await fetch(base+'/api/health');if(r.ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,1000));}assert.ok(ready,'Server failed health readiness');const checks=[['/companies','No published records'],['/api/v1/records','"records":[]'],['/sitemap.xml','methodology'],['/guides','educational guides'],['/guides/ifra-certificate','Technical/editorial approval pending'],['/coverage','195'],['/guides/verified-purchase','Technical/editorial approval pending'],['/guides/attar-roll-on-testing','Technical/editorial approval pending'],['/research-protocols','Company credibility investigation'],['/glossary','Chain of custody'],['/faq','verified purchase'],['/sources','Official regulatory research sources'],['/api/v1/sources','reference_sources'],['/languages/fr','Recherche et évaluation des parfums']];for(const [path,needle] of checks){const r=await fetch(base+path);const body=await r.text();console.log(path,r.status,body.length);assert.ok(r.ok,path+' HTTP '+r.status);const normalized=body.replace(/<!--[^]*?-->/g,'').toLowerCase();assert.ok(normalized.includes(needle.toLowerCase()),path+' missing '+needle+'; response excerpt: '+body.slice(0,600));}const approved=await (await fetch(base+'/api/v1/guides')).json();assert.deepEqual(approved.guides,[],'Draft guidance must not enter public API');const site=await (await fetch(base+'/sitemap.xml')).text();assert.ok(!site.includes('/guides/ifra-certificate'),'Draft guide must not enter sitemap');const mcp=await fetch(base+'/api/mcp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'search_approved_guides',arguments:{q:'ifra'}}})});assert.deepEqual(JSON.parse((await mcp.json()).result.content[0].text),[]);const assoc=await fetch(base+'/industry-associations');assert.equal(assoc.status,200);assert.ok((await assoc.text()).includes('IFRA membership source'));const privateLeads=await fetch(base+'/admin/leads',{redirect:'manual'});assert.ok([303,307,308].includes(privateLeads.status),'Research leads require staff authentication');console.log('Smoke checks passed');
-const builder=await fetch(base+'/business');
-assert.ok(builder.ok && (await builder.text()).includes('Show reviews on your website'));
-assert.equal(builder.headers.get('x-frame-options'),'DENY');
-const spec=await (await fetch(base+'/api/v1/reviews/openapi.json')).json();
+import assert from 'node:assert/strict';
+const base = 'http://127.0.0.1:3000';
+let ready = false;
+for (let i = 0; i < 30; i++) {
+  try {
+    const r = await fetch(base + '/api/health');
+    if (r.ok) {
+      ready = true;
+      break;
+    }
+  } catch {}
+  await new Promise((r) => setTimeout(r, 1000));
+}
+assert.ok(ready, 'Server failed health readiness');
+const checks = [
+  ['/companies', 'No published records'],
+  ['/api/v1/records', '"records":[]'],
+  ['/sitemap.xml', 'methodology'],
+  ['/guides', 'educational guides'],
+  ['/guides/ifra-certificate', 'Technical/editorial approval pending'],
+  ['/coverage', '195'],
+  ['/guides/verified-purchase', 'Technical/editorial approval pending'],
+  ['/guides/attar-roll-on-testing', 'Technical/editorial approval pending'],
+  ['/research-protocols', 'Company credibility investigation'],
+  ['/glossary', 'Chain of custody'],
+  ['/faq?q=verified%20purchase', 'verified purchase'],
+  ['/sources', 'Official regulatory research sources'],
+  ['/api/v1/sources', 'reference_sources'],
+  ['/languages/fr', 'Recherche et évaluation des parfums'],
+];
+for (const [path, needle] of checks) {
+  const r = await fetch(base + path);
+  const body = await r.text();
+  console.log(path, r.status, body.length);
+  assert.ok(r.ok, path + ' HTTP ' + r.status);
+  const normalized = body.replace(/<!--[^]*?-->/g, '').toLowerCase();
+  assert.ok(
+    normalized.includes(needle.toLowerCase()),
+    path + ' missing ' + needle + '; response excerpt: ' + body.slice(0, 600),
+  );
+}
+const approved = await (await fetch(base + '/api/v1/guides')).json();
+assert.deepEqual(
+  approved.guides,
+  [],
+  'Draft guidance must not enter public API',
+);
+const site = await (await fetch(base + '/sitemap.xml')).text();
+assert.ok(
+  !site.includes('/guides/ifra-certificate'),
+  'Draft guide must not enter sitemap',
+);
+const mcp = await fetch(base + '/api/mcp', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'tools/call',
+    params: { name: 'search_approved_guides', arguments: { q: 'ifra' } },
+  }),
+});
+assert.deepEqual(JSON.parse((await mcp.json()).result.content[0].text), []);
+const assoc = await fetch(base + '/industry-associations');
+assert.equal(assoc.status, 200);
+assert.ok((await assoc.text()).includes('IFRA membership source'));
+const privateLeads = await fetch(base + '/admin/leads', { redirect: 'manual' });
+assert.ok(
+  [303, 307, 308].includes(privateLeads.status),
+  'Research leads require staff authentication',
+);
+console.log('Smoke checks passed');
+const builder = await fetch(base + '/business');
+assert.ok(
+  builder.ok && (await builder.text()).includes('Show reviews on your website'),
+);
+assert.equal(builder.headers.get('x-frame-options'), 'DENY');
+const spec = await (await fetch(base + '/api/v1/reviews/openapi.json')).json();
 assert.ok(spec.paths['/api/v1/reviews'].get);
-const missing=await fetch(base+'/api/v1/reviews?company=missing');
-assert.equal(missing.status,404);
-assert.equal(missing.headers.get('access-control-allow-origin'),'*');
-assert.equal((await fetch(base+'/api/v1/reviews?company=one&company=two')).status,400);
-const widget=await fetch(base+'/embed/reviews?company=missing');
-assert.equal(widget.status,404);
-assert.equal(widget.headers.get('x-frame-options'),null);
-assert.ok(widget.headers.get('content-security-policy').includes("default-src 'none'"));
+const missing = await fetch(base + '/api/v1/reviews?company=missing');
+assert.equal(missing.status, 404);
+assert.equal(missing.headers.get('access-control-allow-origin'), '*');
+assert.equal(
+  (await fetch(base + '/api/v1/reviews?company=one&company=two')).status,
+  400,
+);
+const widget = await fetch(base + '/embed/reviews?company=missing');
+assert.equal(widget.status, 404);
+assert.equal(widget.headers.get('x-frame-options'), null);
+assert.ok(
+  widget.headers.get('content-security-policy').includes("default-src 'none'"),
+);
 console.log('Business integration checks passed');

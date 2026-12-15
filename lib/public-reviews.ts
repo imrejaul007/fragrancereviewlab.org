@@ -1,7 +1,7 @@
 import { query } from './db';
 import { parseFeed, readFeed } from './review-feed.mjs';
 
-import {siteOrigin,visible} from './site.mjs';
+import { siteOrigin, visible } from './site.mjs';
 export const publicOrigin = () => siteOrigin;
 export const publicHeaders = {
   'Cache-Control': 'no-store',
@@ -14,7 +14,8 @@ export const publicHeaders = {
 let second = 0,
   requests = 0;
 export async function publicFeed(req: Request, embed = false) {
-  if(!visible())return {status:503,error:"Reviews temporarily paused."} as const;
+  if (!visible())
+    return { status: 503, error: 'Reviews temporarily paused.' } as const;
   const input = parseFeed(new URL(req.url).searchParams, embed);
   if (!input)
     return { status: 400, error: 'Invalid review parameters.' } as const;

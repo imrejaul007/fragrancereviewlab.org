@@ -1,41 +1,111 @@
-import {approvedTranslations} from './languages';import {sections} from './catalog';
-import {query} from './db';
-import {approvedGuides} from './guide-publication';
-import {absolute,visible} from './site.mjs';
-import {recordUrl} from './records';
-const batch=10000;
-const xml=(text:string)=>new Response('<?xml version="1.0" encoding="UTF-8"?>\\n'.replace('\\n','\n')+text,{headers:{'Content-Type':'application/xml; charset=utf-8','Cache-Control':'no-store'}});
-function entry(url:string,date?:Date){
- const loc=url.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
- return '<url><loc>'+loc+'</loc>'+(date?'<lastmod>'+date.toISOString()+'</lastmod>':'')+'</url>';
+import { approvedTranslations } from './languages';
+import { sections } from './catalog';
+import { query } from './db';
+import { approvedGuides } from './guide-publication';
+import { absolute, visible } from './site.mjs';
+import { recordUrl } from './records';
+const batch = 10000;
+const xml = (text: string) =>
+  new Response('<?xml version="1.0" encoding="UTF-8"?>\n' + text, {
+    headers: {
+      'Content-Type': 'application/xml; charset=utf-8',
+      'Cache-Control': 'no-store',
+    },
+  });
+function entry(url: string, date?: Date) {
+  const loc = url
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
+  return (
+    '<url><loc>' +
+    loc +
+    '</loc>' +
+    (date ? '<lastmod>' + date.toISOString() + '</lastmod>' : '') +
+    '</url>'
+  );
 }
-export async function sitemap(file?:string){
- if(!visible())throw Error('Paused');
- if(file&&!/^(base|[0-9]{1,15})\.xml$/.test(file))return new Response(null,{status:404});
- const urls:string[]=[];
- if(!file||file==='base.xml'){
-  const kinds=await query("SELECT DISTINCT kind FROM records WHERE status='published'");
-  const paths=['/','/methodology','/governance','/review-policy','/open-data','/business','/coverage','/sources','/product-types'];
-  for(const [key,s] of Object.entries(sections))if(kinds.some(k=>k.kind===s.kind))paths.push('/'+key);
-  const approved=await approvedGuides();const translations=await approvedTranslations();urls.push(...translations.map(t=>entry(absolute('/languages/'+t.locale),new Date(t.date))));
-  if(approved.length)paths.push('/reviewed-guides','/faq');
-  urls.push(...paths.map(p=>entry(absolute(p))),...approved.map(g=>entry(absolute('/guides/'+g.slug),new Date(g.reviewedAt))));
- }
- if(!file){
-  const buckets=await query("SELECT DISTINCT ((id-1)/10000) AS n FROM records WHERE status='published' ORDER BY n");
-  if(buckets.length>1||buckets[0]?.n>'0'){
-   const names=['base',...buckets.map(b=>b.n)];
-   if(names.length>50000)throw Error('Sitemap partition capacity exceeded');
-   return xml('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+names.map(n=>'<sitemap><loc>'+absolute('/sitemaps/'+n+'.xml')+'</loc></sitemap>').join('')+'</sitemapindex>');
+export async function sitemap(file?: string) {
+  if (!visible()) throw Error('Paused');
+  if (file && !/^(base|[0-9]{1,15})\.xml$/.test(file))
+    return new Response(null, { status: 404 });
+  const urls: string[] = [];
+  if (!file || file === 'base.xml') {
+    const kinds = await query(
+      "SELECT DISTINCT kind FROM records WHERE status='published'",
+    );
+    const paths = [
+      '/',
+      '/methodology',
+      '/governance',
+      '/review-policy',
+      '/open-data',
+      '/business',
+      '/coverage',
+      '/sources',
+      '/product-types',
+    ];
+    for (const [key, s] of Object.entries(sections))
+      if (kinds.some((k) => k.kind === s.kind)) paths.push('/' + key);
+    const approved = await approvedGuides();
+    const translations = await approvedTranslations();
+    urls.push(
+      ...translations.map((t) =>
+        entry(absolute('/languages/' + t.locale), new Date(t.date)),
+      ),
+    );
+    if (approved.length) paths.push('/reviewed-guides', '/faq');
+    urls.push(
+      ...paths.map((p) => entry(absolute(p))),
+      ...approved.map((g) =>
+        entry(absolute('/guides/' + g.slug), new Date(g.reviewedAt)),
+      ),
+    );
   }
- }
- if(file!=='base.xml'){
-  const start=BigInt(file?.split('.')[0]??'0')*BigInt(batch);
-  if(start>=9223372036854775807n)return new Response(null,{status:404});
-  const end=start+BigInt(batch);
-  const rows=await query("SELECT kind,slug,updated_at FROM records WHERE status='published' AND id>$1 AND id<=$2 ORDER BY id",[String(start),String(end>9223372036854775807n?9223372036854775807n:end)]);
-  if(file&&!rows.length)return new Response(null,{status:404});
-  urls.push(...rows.map(r=>entry(recordUrl(r.kind,r.slug),new Date(r.updated_at))));
- }
- return xml('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.join('')+'</urlset>');
+  if (!file) {
+    const buckets = await query(
+      "SELECT DISTINCT ((id-1)/10000) AS n FROM records WHERE status='published' ORDER BY n",
+    );
+    if (buckets.length > 1 || buckets[0]?.n > '0') {
+      const names = ['base', ...buckets.map((b) => b.n)];
+      if (names.length > 50000)
+        throw Error('Sitemap partition capacity exceeded');
+      return xml(
+        '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+          names
+            .map(
+              (n) =>
+                '<sitemap><loc>' +
+                absolute('/sitemaps/' + n + '.xml') +
+                '</loc></sitemap>',
+            )
+            .join('') +
+          '</sitemapindex>',
+      );
+    }
+  }
+  if (file !== 'base.xml') {
+    const start = BigInt(file?.split('.')[0] ?? '0') * BigInt(batch);
+    if (start >= 9223372036854775807n)
+      return new Response(null, { status: 404 });
+    const end = start + BigInt(batch);
+    const rows = await query(
+      "SELECT kind,slug,updated_at FROM records WHERE status='published' AND id>$1 AND id<=$2 ORDER BY id",
+      [
+        String(start),
+        String(end > 9223372036854775807n ? 9223372036854775807n : end),
+      ],
+    );
+    if (file && !rows.length) return new Response(null, { status: 404 });
+    urls.push(
+      ...rows.map((r) =>
+        entry(recordUrl(r.kind, r.slug), new Date(r.updated_at)),
+      ),
+    );
+  }
+  return xml(
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+      urls.join('') +
+      '</urlset>',
+  );
 }

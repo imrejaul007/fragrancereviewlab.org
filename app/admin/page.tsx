@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
 import { user } from '../../lib/auth';
 import { query } from '../../lib/db';
-import { sections,categories } from '../../lib/catalog';
+import { sections, categories } from '../../lib/catalog';
 import { draft, moderate } from '../actions';
 export const dynamic = 'force-dynamic';
 export const metadata = {
@@ -26,7 +26,11 @@ export default async function Admin({
       : [];
   return (
     <>
-      <h1>Editorial workspace</h1><a href="/admin/metrics">Aggregate measurements</a> · {me.role==="reviewer"&&<a href="/admin/decisions">Corrections, withdrawals and verification</a>}
+      <h1>Editorial workspace</h1>
+      <a href="/admin/metrics">Aggregate measurements</a> ·{' '}
+      {me.role === 'reviewer' && (
+        <a href="/admin/decisions">Corrections, withdrawals and verification</a>
+      )}
       <p>
         <a href="/admin/content">Educational content approval</a> ·{' '}
         <a href="/admin/leads">Company research leads</a>
@@ -49,7 +53,17 @@ export default async function Admin({
       )}
       {me.role === 'editor' && (
         <form action={draft}>
-          <h2>Create research draft</h2><p>Your staff display name will be the published author credit.</p><label>Category<select name="category"><option value="">Uncategorized</option>{categories.map(c=><option key={c}>{c}</option>)}</select></label>
+          <h2>Create research draft</h2>
+          <p>Your staff display name will be the published author credit.</p>
+          <label>
+            Category
+            <select name="category">
+              <option value="">Uncategorized</option>
+              {categories.map((c) => (
+                <option key={c}>{c}</option>
+              ))}
+            </select>
+          </label>
           <label>
             Type
             <select name="kind">
@@ -60,23 +74,17 @@ export default async function Admin({
               ))}
             </select>
           </label>
-          {[
-            'slug',
-            'title',
-            'summary',
-            'country',
-
-            'parent',
-            'affiliation',
-          ].map((k) => (
-            <label key={k}>
-              {k}
-              <input
-                name={k}
-                required={!['country', 'category', 'parent'].includes(k)}
-              />
-            </label>
-          ))}
+          {['slug', 'title', 'summary', 'country', 'parent', 'affiliation'].map(
+            (k) => (
+              <label key={k}>
+                {k}
+                <input
+                  name={k}
+                  required={!['country', 'category', 'parent'].includes(k)}
+                />
+              </label>
+            ),
+          )}
           <p>
             <label>
               Company slug for product embeds
@@ -127,7 +135,15 @@ export default async function Admin({
             <form action={moderate}>
               <input type="hidden" name="id" value={r.id} />
               <input type="hidden" name="type" value="record" />
-              <label>Public reviewer credit<input name="reviewerCredit"/></label><label><input type="checkbox" name="independent"/> I verified sources and have no conflict.</label><button name="decision" value="publish">
+              <label>
+                Public reviewer credit
+                <input name="reviewerCredit" />
+              </label>
+              <label>
+                <input type="checkbox" name="independent" /> I verified sources
+                and have no conflict.
+              </label>
+              <button name="decision" value="publish">
                 Approve and publish
               </button>
               <button name="decision" value="reject">
@@ -156,7 +172,13 @@ export default async function Admin({
               {String(r.account_id) !== String(me.id) && (
                 <form action={moderate}>
                   <input type="hidden" name="id" value={r.id} />
-                  <input type="hidden" name="type" value="submission" />{r.kind==="response"&&<label>Verified representative case reference<input name="representative"/></label>}
+                  <input type="hidden" name="type" value="submission" />
+                  {r.kind === 'response' && (
+                    <label>
+                      Verified representative case reference
+                      <input name="representative" />
+                    </label>
+                  )}
                   <button name="decision" value="publish">
                     Publish
                   </button>

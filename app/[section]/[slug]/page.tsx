@@ -1,7 +1,8 @@
-import {pageMeta,jsonLd} from '../../../lib/metadata';import {absolute} from '../../../lib/site.mjs';
-import {communityOpen,contact} from '../../../lib/accounts';
-import {credibility} from '../../../lib/records';
-import {positivePage} from '../../../lib/terms.mjs';
+import { pageMeta, jsonLd } from '../../../lib/metadata';
+import { absolute } from '../../../lib/site.mjs';
+import { communityOpen, contact } from '../../../lib/accounts';
+import { credibility } from '../../../lib/records';
+import { positivePage } from '../../../lib/terms.mjs';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { section } from '../../../lib/catalog';
@@ -11,7 +12,7 @@ import { submitExperience } from '../../actions';
 export const dynamic = 'force-dynamic';
 type Props = {
   params: Promise<{ section: string; slug: string }>;
-  searchParams: Promise<{ message?: string,page?:string }>;
+  searchParams: Promise<{ message?: string; page?: string }>;
 };
 async function record(p: Awaited<Props['params']>) {
   const s = section(p.section);
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props) {
     const p = await params;
     const r = await record(p);
     return r
-      ? pageMeta('/'+p.section+'/'+r.slug,r.title,r.summary)
+      ? pageMeta('/' + p.section + '/' + r.slug, r.title, r.summary)
       : { title: 'Not found', robots: { index: false } };
   } catch {
     return { title: 'Research unavailable', robots: { index: false } };
@@ -38,20 +39,52 @@ export default async function Detail({ params, searchParams }: Props) {
   const p = await params;
   const r = await record(p);
   if (!r) notFound();
-  const assessment=p.section==='companies'?await credibility(r.slug):null;
-  const changes=await query("SELECT operation,public_note,changed_at FROM record_changes WHERE record_id=$1 ORDER BY id DESC",[r.id]);
-  const page=positivePage((await searchParams).page);
+  const assessment =
+    p.section === 'companies' ? await credibility(r.slug) : null;
+  const changes = await query(
+    'SELECT operation,public_note,changed_at FROM record_changes WHERE record_id=$1 ORDER BY id DESC',
+    [r.id],
+  );
+  const page = positivePage((await searchParams).page);
   const me = await user();
   const messages = await query(
     "SELECT s.kind,s.rating,s.body,s.purchase_status,s.created_at,a.display_name FROM submissions s JOIN accounts a ON a.id=s.account_id WHERE s.record_id=$1 AND s.status='published' ORDER BY s.id DESC LIMIT 21 OFFSET $2",
-    [r.id,(page-1)*20],
+    [r.id, (page - 1) * 20],
   );
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{name:'Home',item:absolute('/')},{name:section(p.section)?.title,item:absolute('/'+p.section)},{name:r.title,item:absolute('/'+p.section+'/'+r.slug)}].map((x,i)=>({...x,'@type':'ListItem',position:i+1}))})}}/><Link href="/">Home</Link> / <Link href={'/'+p.section}>{section(p.section)?.title}</Link> / {r.title}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd({
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { name: 'Home', item: absolute('/') },
+              {
+                name: section(p.section)?.title,
+                item: absolute('/' + p.section),
+              },
+              { name: r.title, item: absolute('/' + p.section + '/' + r.slug) },
+            ].map((x, i) => ({ ...x, '@type': 'ListItem', position: i + 1 })),
+          }),
+        }}
+      />
+      <Link href="/">Home</Link> /{' '}
+      <Link href={'/' + p.section}>{section(p.section)?.title}</Link> /{' '}
+      {r.title}
       <h1>{r.title}</h1>
-{r.author_credit&&<p>By {r.author_credit} · Reviewed by {r.reviewer_credit}</p>}
-{changes.map((c,i)=><p className="notice" key={i}>Correction · {c.changed_at.toISOString().slice(0,10)} · {c.public_note}</p>)}
+      {r.author_credit && (
+        <p>
+          By {r.author_credit} · Reviewed by {r.reviewer_credit}
+        </p>
+      )}
+      {changes.map((c, i) => (
+        <p className="notice" key={i}>
+          Correction · {c.changed_at.toISOString().slice(0, 10)} ·{' '}
+          {c.public_note}
+        </p>
+      ))}
       <p>{r.summary}</p>
       <p className="muted">
         Published {new Date(r.published_at).toISOString().slice(0, 10)} ·{' '}
@@ -59,8 +92,27 @@ export default async function Detail({ params, searchParams }: Props) {
       </p>
       {p.section === 'companies' && (
         <div className="notice">
-{assessment?.criteria&&<details><summary>Decision and supporting evidence · {assessment.published_at.toISOString().slice(0,10)}</summary>
-{Object.entries(assessment.criteria).map(([name,item]:[string,any])=>{const doc=assessment.sources.find((x:any)=>x.id===item.evidenceId);return <p key={name}>{name} · {item.score}/100 · {item.rationale} {doc&&<a href={doc.url}>{doc.title}</a>}</p>})}</details>}
+          {assessment?.criteria && (
+            <details>
+              <summary>
+                Decision and supporting evidence ·{' '}
+                {assessment.published_at.toISOString().slice(0, 10)}
+              </summary>
+              {Object.entries(assessment.criteria).map(
+                ([name, item]: [string, any]) => {
+                  const doc = assessment.sources.find(
+                    (x: any) => x.id === item.evidenceId,
+                  );
+                  return (
+                    <p key={name}>
+                      {name} · {item.score}/100 · {item.rationale}{' '}
+                      {doc && <a href={doc.url}>{doc.title}</a>}
+                    </p>
+                  );
+                },
+              )}
+            </details>
+          )}
           <strong>FRL Trust Index: {assessment?.score ?? 'Not rated'}</strong>
           <p>
             {assessment?.published_at
@@ -106,16 +158,20 @@ export default async function Detail({ params, searchParams }: Props) {
         </Link>
       )}
       {messages.length ? (
-        messages.slice(0,20).map((m, i) => (
+        messages.slice(0, 20).map((m, i) => (
           <article key={i}>
             <strong>
               {m.display_name} · {m.kind}
             </strong>
             <p>
               {m.rating ? m.rating + '/5 · ' : ''}
-              {m.kind==='response'?'Representative verified':m.kind!=='review'?'':m.purchase_status === 'verified'
-                ? 'Purchase verified'
-                : 'Purchase not verified'}
+              {m.kind === 'response'
+                ? 'Representative verified'
+                : m.kind !== 'review'
+                  ? ''
+                  : m.purchase_status === 'verified'
+                    ? 'Purchase verified'
+                    : 'Purchase not verified'}
             </p>
             <p>{m.body}</p>
           </article>
@@ -123,13 +179,24 @@ export default async function Detail({ params, searchParams }: Props) {
       ) : (
         <p>No moderated submissions yet.</p>
       )}
-      <nav aria-label="Community pages">{page>1&&<Link href={'?page='+(page-1)}>Previous</Link>}{messages.length>20&&<Link href={'?page='+(page+1)}>Next</Link>}</nav>
-<h2>Share your experience or request a correction</h2>
+      <nav aria-label="Community pages">
+        {page > 1 && <Link href={'?page=' + (page - 1)}>Previous</Link>}
+        {messages.length > 20 && <Link href={'?page=' + (page + 1)}>Next</Link>}
+      </nav>
+      <h2>Share your experience or request a correction</h2>
       {(await searchParams).message && (
         <p role="status">{(await searchParams).message}</p>
       )}
-      {contact()&&<p><a href={'mailto:'+contact()}>Request a correction or right of reply</a></p>}
-{!communityOpen()?<p>Online submissions are currently closed.</p>:me?.verified_at ? (
+      {contact() && (
+        <p>
+          <a href={'mailto:' + contact()}>
+            Request a correction or right of reply
+          </a>
+        </p>
+      )}
+      {!communityOpen() ? (
+        <p>Online submissions are currently closed.</p>
+      ) : me?.verified_at ? (
         <form action={submitExperience}>
           <input type="hidden" name="id" value={r.id} />
           <input
@@ -141,7 +208,10 @@ export default async function Detail({ params, searchParams }: Props) {
             Submission type
             <select name="kind">
               <option value="review">Firsthand review</option>
-              <option value="response">Company reply requiring representative verification</option><option value="complaint">Complaint</option>
+              <option value="response">
+                Company reply requiring representative verification
+              </option>
+              <option value="complaint">Complaint</option>
               <option value="correction">Correction request</option>
             </select>
           </label>

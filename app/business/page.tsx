@@ -5,8 +5,13 @@ import './business.css';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
-  alternates:{canonical:'/business'},
-  openGraph:{title:'Fragrance review widgets and API',description:'Embed a research summary or approved reviews with sharing controls.',url:'/business'},
+  alternates: { canonical: '/business' },
+  openGraph: {
+    title: 'Fragrance review widgets and API',
+    description:
+      'Embed a research summary or approved reviews with sharing controls.',
+    url: '/business',
+  },
   title: 'Review widgets and API for businesses',
   description:
     'Add a company rating, product reviews or a research summary to your website with the Fragrance Review Lab widget builder and read-only API.',
