@@ -1,11 +1,13 @@
 // Read-only Search Console export. Output is private; never commit it.
+import {siteOrigin} from '../lib/site.mjs';
+const domain='sc-domain:'+new URL(siteOrigin).hostname;
 const [startDate,endDate]=process.argv.slice(2);
 const valid=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&!Number.isNaN(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
 if(!valid(startDate)||!valid(endDate)||startDate>endDate)throw Error('Usage: node scripts/search-performance.mjs YYYY-MM-DD YYYY-MM-DD');
 const token=process.env.GSC_ACCESS_TOKEN;
 if(!token)throw Error('Set GSC_ACCESS_TOKEN to a short-lived OAuth token with webmaster.readonly scope.');
-const property=process.env.GSC_PROPERTY||'sc-domain:fragrancereviewlab.org';
-if(!['sc-domain:fragrancereviewlab.org','https://fragrancereviewlab.org/'].includes(property))throw Error('Unexpected property; use a verified Fragrance Review Lab property.');
+const property=process.env.GSC_PROPERTY||domain;
+if(![domain,siteOrigin+'/'].includes(property))throw Error('Unexpected property; use a verified Fragrance Review Lab property.');
 const endpoint='https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(property)+'/searchAnalytics/query';
 const limit=25000;
 async function collect(date,dimensions,scope){

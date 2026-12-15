@@ -1,8 +1,8 @@
 import { query } from './db';
 import { parseFeed, readFeed } from './review-feed.mjs';
 
-export const publicOrigin = () =>
-  new URL(process.env.PUBLIC_ORIGIN || 'https://fragrancereviewlab.org').origin;
+import {siteOrigin,visible} from './site.mjs';
+export const publicOrigin = () => siteOrigin;
 export const publicHeaders = {
   'Cache-Control': 'no-store',
   'X-Robots-Tag': 'noindex',
@@ -14,6 +14,7 @@ export const publicHeaders = {
 let second = 0,
   requests = 0;
 export async function publicFeed(req: Request, embed = false) {
+  if(!visible())return {status:503,error:"Reviews temporarily paused."} as const;
   const input = parseFeed(new URL(req.url).searchParams, embed);
   if (!input)
     return { status: 400, error: 'Invalid review parameters.' } as const;
