@@ -1,0 +1,90 @@
+// Only run after the baseline smoke suite in a disposable CI database.
+import {spawn} from 'node:child_process';
+import {readFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import pg from 'pg';
+import {guideDigest} from '../lib/guide-policy.mjs';
+import {updateRecord} from '../lib/editorial.ts';
+if(process.env.FRL_TEST_DB!=='isolated'||!['127.0.0.1','localhost'].includes(new URL(process.env.DATABASE_URL).hostname))throw Error('Requires isolated local database');
+const db=new pg.Client({connectionString:process.env.DATABASE_URL});
+await db.connect();
+let proc,base;
+async function start(port,opts){
+ if(proc){proc.kill();await new Promise(r=>proc.once('exit',r));}
+ base='http://127.0.0.1:'+port;
+ proc=spawn(process.execPath,['node_modules/next/dist/bin/next','start','-H','127.0.0.1','-p',String(port)],{env:{...process.env,PUBLIC_ORIGIN:base,PUBLICATION_ENABLED:'true',...opts},stdio:'inherit'});
+ for(let i=0;i<90;i++){
+  if(proc.exitCode!=null)throw Error('Server exited');
+  try{if((await fetch(base+'/')).ok)return;}catch{}
+  await new Promise(r=>setTimeout(r,500));
+ }
+ throw Error('Startup timeout');
+}
+async function get(path,code=200){
+ const r=await fetch(base+path);assert.equal(r.status,code,path);
+ if(code===503)assert.ok(r.headers.get('retry-after'),path);
+ return await r.text();
+}
+async function tool(name,args={}){
+ const r=await fetch(base+'/api/mcp',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name,arguments:args}})});
+ return (await r.json()).result;
+}
+try{
+ assert.equal((await db.query('SELECT count(*) AS n FROM accounts')).rows[0].n,'0');
+ assert.equal((await db.query('SELECT count(*) AS n FROM records')).rows[0].n,'0');
+ await start(3091,{});
+ assert.match(await get('/companies'),/noindex/);
+ assert.doesNotMatch(await get('/sitemap.xml'),/companies</);
+ assert.ok(((await get('/coverage')).match(/<a /g)??[]).length<110);
+ assert.doesNotMatch(await get('/account'),/value="register"/);
+ assert.match(await get('/guides?q=oudh'),/oud-agarwood-evaluation/);
+ const {rows:[editor,reviewer]}=await db.query("INSERT INTO accounts(email,display_name,password_hash,role) VALUES ('ed@example.invalid','Editor','unused','editor'),('rev@example.invalid','Reviewer','unused','reviewer') RETURNING id");
+ const guide=JSON.parse(await readFile('content/guides-foundation.json','utf8')).find(g=>g.slug==='ifra-certificate');
+ await db.query("INSERT INTO guide_reviews(slug,digest,editor_id,reviewer_id,status,source_notes,reviewer_credit,reviewed_at) VALUES($1,$2,$3,$4,'approved','Fixture only','Test credit',now())",[guide.slug,guideDigest(guide),editor.id,reviewer.id]);
+ await db.query(`INSERT INTO records(kind,slug,title,summary,body,country,author_id,reviewer_id,status,published_at) SELECT 'company','test-'||i,'Sample '||i,'Vanilla in summary','Fixture data','IN',$1,$2,'published',now() FROM generate_series(1,10051) i`,[editor.id,reviewer.id]);
+ const read=async path=>JSON.parse(await get('/api/v1/records'+path));
+ const penultimate=await read('?offset=10000');
+ assert.equal(penultimate.nextOffset,10050);
+ const last=await read('?offset=10050');
+ assert.equal(last.records.length,1);
+ assert.equal(last.nextOffset,null);
+ assert.equal(last.records[0].slug,'test-10051');
+ assert.deepEqual((await read('?after='+penultimate.nextAfter)).records,last.records);
+ assert.equal((await read('?q=vanilla')).records.length,50);
+ assert.match(await get('/companies?page=202'),/test-10051/);
+ const results=await tool('search_records',{q:'vanilla',country:'in'});
+ assert.equal(results.structuredContent.data.length,50);
+ assert.ok(results.structuredContent.nextAfter);
+ assert.match(results.structuredContent.data[0].url,/companies\/test-1$/);
+ const index=await get('/sitemap.xml');
+ const paths=Array.from(index.matchAll(/<loc>(.*?)<\/loc>/g),m=>new URL(m[1]).pathname);
+ assert.ok(paths.includes('/sitemaps/base.xml'));
+ const chunks=(await Promise.all(paths.map(path=>get(path)))).join('');
+ assert.equal(new Set(chunks.match(/companies\/test-\d+/g)).size,10051);
+ assert.match(chunks,/guides\/ifra-certificate/);
+ assert.match(await get('/guides/ifra-certificate'),/application\/ld\+json/);
+ assert.equal(JSON.parse(await get('/api/v1/guides')).guides.length,1);
+ await db.query("UPDATE guide_reviews SET status='revoked' WHERE slug=$1",[guide.slug]);
+ assert.match(await get('/guides/ifra-certificate'),/noindex/);
+ assert.equal(JSON.parse(await get('/api/v1/guides')).guides.length,0);
+ assert.equal((await tool('search_approved_guides')).structuredContent.data.length,0);
+ assert.doesNotMatch(await get('/sitemaps/base.xml'),/ifra-certificate/);
+ const r=last.records[0];
+ await db.query('BEGIN');
+ await updateRecord(db,r.id,reviewer.id,'correct','Review the corrected finding in this fixture.','This synthetic record now has a documented updated body and a correction note.');
+ await db.query('COMMIT');
+ assert.match(await get('/companies/test-10051'),/corrected finding/);
+ await db.query('BEGIN');
+ await updateRecord(db,r.id,reviewer.id,'withdraw','The supporting evidence was withdrawn in this test.','');
+ await db.query('COMMIT');
+ await get('/companies/test-10051',404);
+ assert.equal((await read('?offset=10000')).nextOffset,null);
+ await start(3092,{DATABASE_URL:'postgresql://invalid@127.0.0.1:1/absent'});
+ for(const path of ['/companies','/companies/test-1','/sitemap.xml','/reviewed-guides','/api/v1/guides','/api/v1/records'])await get(path,503);
+ assert.equal((await tool('search_approved_guides')).isError,true);
+ await get('/methodology');
+ await start(3093,{PUBLIC_DISPLAY_ENABLED:'false'});
+ for(const path of ['/companies','/sitemap.xml','/api/v1/records','/api/v1/guides','/api/v1/reviews?company=test-1'])await get(path,503);
+ assert.equal((await tool('search_records')).isError,true);
+ console.log('Passed pagination, sitemap, search, approval, corrections, outage and display pause');
+}finally{proc?.kill();await db.end()}
