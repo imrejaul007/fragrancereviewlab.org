@@ -31,6 +31,20 @@ jobs:
           node-version: '22'
       - run: npm ci --no-audit --no-fund
       - run: npm run migrate && npm run migrate
+      - name: Verify separate VPS-style database and runtime grants in disposable service
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          docker exec -i "$PG_CONTAINER" psql -X -U frl -d postgres < scripts/vps-create-database.sql
+          # Only these disposable fixture roles receive this public CI password.
+          docker exec "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U frl -d postgres -c "ALTER ROLE fragrance_review_lab_owner PASSWORD 'test-only'; ALTER ROLE fragrance_review_lab_app PASSWORD 'test-only';"
+          if docker exec -i "$PG_CONTAINER" psql -X -U frl -d postgres < scripts/vps-create-database.sql; then
+            echo "Existing database guard failed"; exit 1
+          fi
+          DATABASE_URL=postgresql://fragrance_review_lab_owner:test-only@localhost:5432/fragrance_review_lab npm run migrate
+          DATABASE_URL=postgresql://fragrance_review_lab_owner:test-only@localhost:5432/fragrance_review_lab npm run migrate
+          docker exec -i "$PG_CONTAINER" psql -X -U fragrance_review_lab_owner -d fragrance_review_lab < scripts/vps-runtime-grants.sql
+          DATABASE_URL=postgresql://fragrance_review_lab_app:test-only@localhost:5432/fragrance_review_lab node scripts/verify-vps-database.mjs
       - run: FRL_TEST_DB=isolated node scripts/check-feed.mjs
       - run: npm test
       - run: npm run build
