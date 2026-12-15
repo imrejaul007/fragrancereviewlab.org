@@ -1,0 +1,31 @@
+name: Verify public research site
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4 * * *'
+permissions:
+  contents: read
+jobs:
+  public:
+    if: vars.FRL_MONITOR_ENABLED == 'true' && vars.FRL_PUBLIC_ORIGIN != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PUBLIC_ORIGIN: ${{ vars.FRL_PUBLIC_ORIGIN }}
+      MIN_PUBLIC_URLS: ${{ vars.FRL_MIN_URLS }}
+      MIN_PUBLIC_RECORDS: ${{ vars.FRL_MIN_RECORDS }}
+      MIN_APPROVED_GUIDES: ${{ vars.FRL_MIN_GUIDES }}
+      MIN_PUBLIC_CHECKLISTS: ${{ vars.FRL_MIN_CHECKLISTS }}
+      MIN_TLS_DAYS: ${{ vars.FRL_MIN_TLS_DAYS }}
+      REQUIRE_PUBLIC_CONTACT: 'true'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Check the configured deployment without account or database access
+        run: |
+          node -e "if (new URL(process.env.PUBLIC_ORIGIN).protocol !== 'https:') throw Error('Public HTTPS origin required')"
+          node scripts/check-public.mjs

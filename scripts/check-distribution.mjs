@@ -32,6 +32,12 @@ export async function checkDistribution(db, author, reviewer, get, tool) {
   assert.deepEqual(await ask(),record);
   const html = await get('/lab-reports/lab-case');
   assert.match(html,/Fixture Lot/);
+  const schema = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
+    .map(match => JSON.parse(match[1])).find(item => item['@type'] === 'Report');
+  assert.equal(schema.url, record.url);
+  assert.equal(schema.reportNumber, record.id);
+  assert.equal(schema.dateModified, record.updated_at);
+  assert.deepEqual(schema.citation, []);
   assert.doesNotMatch(html+JSON.stringify(record),/PRIVATE-|private_reference|sample_code|previous_body|actor_id|custodian_id/);
   await get('/lab-reports/lab-case?page=2',404);
   await change(product,'withdraw');

@@ -37,6 +37,8 @@ export async function sitemap(file?: string) {
     const paths = [
       '/',
       '/about',
+      '/contact',
+      '/terms',
       '/services',
       '/buyer-checklist',
       '/accessibility',

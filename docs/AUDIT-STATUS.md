@@ -53,3 +53,15 @@ The original audit used an empty database. Always compare the link crawl in that
 - Phase 12 added migration-aware readiness, public checks against the built application and a disposable PostgreSQL restore drill. Production restoration, mail delivery and public monitoring remain unverified.
 
 The target domain did not resolve in the public DNS check and the registry lookup returned no matching object. The Hostinger portfolio search also returned no match. Confirm the registered domain before setting canonical URLs or connecting production data. No ownership, registration, governance, translation or technical approval is implied by CI.
+
+## Distribution, accessibility and operations follow-up
+
+| Phase | Implemented | Outstanding verification |
+|---|---|---|
+| 13 | Shared public record and dependency checks. HTML, JSON and MCP return matching public findings and correction history. | Check withdrawal handling in real partner caches. |
+| 14 | Shared full-text guide search, country filters, reviewed FAQ markup and a separate translated checklist feed. | Technical and native approvals are still required. |
+| 15 | Durable decision history, private reference-specific notes, an access review of 82 distinct original URLs and a corrected Saudi directory link. | [18 references across 35 guides](SOURCE-REVIEW.md) require manual access checks. Every substantive claim still needs scope review. |
+| 16 | JavaScript and Python MCP clients, Chrome checks of 12 routes at four widths, axe checks, keyboard controls and print layout in CI. | Verify on the public origin, representative physical devices and with screen readers. |
+| 17 | Structured report identity, updated sitemap, certificate and inventory checks with a disabled-by-default public workflow. | Confirm domain control, production database, email delivery, published operator details and monitoring recipients. |
+
+Migration 011 supplies the public visibility views. Migration 012 preserves guide decisions. The CI fixtures never constitute publication approval. The complete release requires an actual deployment, real case evidence and verified editorial oversight. Search indexing, citation and field experience can be measured only after launch.

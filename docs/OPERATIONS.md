@@ -67,3 +67,11 @@ Visit /admin/readiness with a staff session to review the switches, counts, lang
 2. Append custody events. The author attaches one report to the draft, identifying the public SKU, evaluation provider, date, method, observations, limitations and funding. Review all public fields for confidentiality. A laboratory report uses a product already published under the same company. A sample acquired without a private reference must have its provenance resolved before use.
 3. A separate reviewer checks custody, original evidence, conflicts, sample identity and public redactions. The report is mandatory for new product and laboratory releases. The author, custodian and anyone recorded as handling the sample cannot approve it. Rejected drafts require a new submission and slug. Older records are not automatically reclassified.
 4. To replace a structured report, withdraw the original, document the reason, then create a fresh case and review. A body correction alone does not change the attached report. Inspect any dependent records. Confirm removal from the website, feeds, partner displays and summaries.
+
+## Public monitor
+
+The Verify public research site workflow is disabled unless both repository variables FRL_MONITOR_ENABLED=true and FRL_PUBLIC_ORIGIN are set. Use the canonical HTTPS origin without a path. It requires no production credential. Run it manually after activation and check the scheduled result each day. Configure a responsible maintainer to receive GitHub Actions failure notifications. Verify delivery with an approved staging exercise.
+
+The public workflow checks DNS, the HTTPS certificate, required public contact link, HTTP status, canonical URLs, single page headings, sitemap partitions and the public feeds. FRL_MIN_TLS_DAYS defaults to 14. FRL_MIN_URLS defaults to 15. Set FRL_MIN_RECORDS, FRL_MIN_GUIDES and FRL_MIN_CHECKLISTS to approved operational minimums. These inventory checks default to zero until there is a real release. An intentional withdrawal can lower a count. Investigate before changing a threshold. The local CI check skips TLS on loopback and permits a closed contact channel.
+
+Apply migrations through 012 before routing traffic. Keep all source review notes private. See [Reference review](SOURCE-REVIEW.md) for the scope checks and follow-up list.

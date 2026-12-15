@@ -1,4 +1,4 @@
-import { pageMeta, jsonLd } from '../../../lib/metadata';
+import { pageMeta, jsonLd, publisher } from '../../../lib/metadata';
 import { absolute } from '../../../lib/site.mjs';
 import { communityOpen, contact } from '../../../lib/accounts';
 import { cache } from 'react';
@@ -64,6 +64,28 @@ export default async function Detail({ params, searchParams }: Props) {
               },
               { name: r.title, item: absolute('/' + p.section + '/' + r.slug) },
             ].map((x, i) => ({ ...x, '@type': 'ListItem', position: i + 1 })),
+          }),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd({
+            '@context': 'https://schema.org',
+            '@type': report ? 'Report' : 'WebPage',
+            '@id': r.url + '#record',
+            url: r.url,
+            name: r.title,
+            description: r.summary,
+            datePublished: r.published_at,
+            dateModified: r.updated_at,
+            publisher,
+            inLanguage: 'en',
+            ...(report ? { reportNumber: String(r.id) } : {}),
+            citation: r.evidence
+              .filter((ref: { status: string }) =>
+                ref && ['reviewed','issuer-verified','independent'].includes(ref.status))
+              .map((ref: { url: string }) => ref.url),
           }),
         }}
       />
