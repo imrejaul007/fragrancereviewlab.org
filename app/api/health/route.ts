@@ -12,8 +12,8 @@ export async function GET() {
     );
     if (!schemaMatches(expected, applied)) throw Error('Migration mismatch');
     // Validate critical columns even when the database has no published data.
-    await query(`SELECT r.author_credit,c.previous_summary,g.digest,a.verified_at,s.share_text,i.sample_id,t.score
-     FROM visible_records r, record_changes c, guide_reviews g, accounts a, submissions s, investigation_reports i, assessments t LIMIT 0`);
+    await query(`SELECT r.author_credit,c.previous_summary,g.digest,a.verified_at,s.share_text,i.sample_id,t.score,o.proof_ref,d.outcome
+     FROM visible_records r, record_changes c, guide_reviews g, accounts a, submissions s, investigation_reports i, assessments t, source_observations o, source_decisions d LIMIT 0`);
     return Response.json(
       { status: 'ok' },
       { headers: { 'Cache-Control': 'no-store' } },

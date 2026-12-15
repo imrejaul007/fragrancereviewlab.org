@@ -16,7 +16,7 @@ GRANT SELECT ON
   audit_events, throttles, assessments, research_tasks, guide_reviews,
   account_tokens, record_changes, moderation_checks, reviewer_recusals,
   daily_metrics, investigation_reports, guide_decisions, frl_migrations,
-  visible_records, visible_assessments
+  visible_records, visible_assessments, source_observations, source_decisions
 TO fragrance_review_lab_app;
 GRANT INSERT, UPDATE ON accounts, records, submissions, assessments,
   research_tasks, guide_reviews, daily_metrics, throttles, account_tokens
@@ -24,7 +24,8 @@ TO fragrance_review_lab_app;
 GRANT INSERT, DELETE ON sessions TO fragrance_review_lab_app;
 GRANT DELETE ON account_tokens, throttles TO fragrance_review_lab_app;
 GRANT INSERT ON samples, custody_events, audit_events, record_changes,
-  moderation_checks, reviewer_recusals, investigation_reports, guide_decisions
+  moderation_checks, reviewer_recusals, investigation_reports, guide_decisions,
+  source_observations, source_decisions
 TO fragrance_review_lab_app;
 -- PostgreSQL requires an UPDATE column privilege for SELECT ... FOR SHARE.
 -- Limit this to the keys of the two locked, otherwise insert-only tables.

@@ -45,6 +45,7 @@ jobs:
           DATABASE_URL=postgresql://fragrance_review_lab_owner:test-only@localhost:5432/fragrance_review_lab npm run migrate
           docker exec -i "$PG_CONTAINER" psql -X -U fragrance_review_lab_owner -d fragrance_review_lab < scripts/vps-runtime-grants.sql
           DATABASE_URL=postgresql://fragrance_review_lab_app:test-only@localhost:5432/fragrance_review_lab node scripts/verify-vps-database.mjs
+          FRL_TEST_DB=isolated DATABASE_URL=postgresql://fragrance_review_lab_app:test-only@localhost:5432/fragrance_review_lab node scripts/check-source-observations.mjs
       - run: FRL_TEST_DB=isolated node scripts/check-feed.mjs
       - run: npm test
       - run: npm run build

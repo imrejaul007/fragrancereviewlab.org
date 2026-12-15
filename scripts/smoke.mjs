@@ -121,3 +121,6 @@ for (const [path, text] of [
 const staff = await fetch(base + '/admin/readiness', { redirect: 'manual' });
 assert.ok([303, 307, 308].includes(staff.status));
 console.log('Portal, buyer checklist and private readiness checks passed');
+
+const privateEvidence = await fetch(base + '/admin/evidence', {redirect:'manual'});
+assert.ok([303,307,308].includes(privateEvidence.status),'Anonymous source register access denied');

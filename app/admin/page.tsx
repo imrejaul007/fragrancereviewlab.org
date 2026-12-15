@@ -48,7 +48,8 @@ export default async function Admin({
         <a href="/admin/leads">Company research leads</a>
       </p>
       <p>
-        <a href="/admin/backlog">Research collection backlog</a>
+        <a href="/admin/backlog">Research collection backlog</a> ·{' '}
+        <a href="/admin/evidence">Private source evidence register</a>
       </p>
       <p>
         <a href="/admin/research">Sample custody and credibility assessments</a>

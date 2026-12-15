@@ -31,6 +31,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<Fil
     rows.some((r) => eligibleGuide(g, r, true));
   const [counts] = await query(`SELECT
     (SELECT count(*) FROM samples) samples,
+    (SELECT count(*) FROM source_observations) observations,
+    (SELECT count(*) FROM source_decisions WHERE stage='review') source_reviews,
     (SELECT count(*) FROM investigation_reports) reports,
     (SELECT count(*) FROM visible_records) published,
     (SELECT count(*) FROM records r WHERE r.status='published' AND NOT EXISTS(SELECT 1 FROM visible_records v WHERE v.id=r.id)) suppressed,
@@ -91,7 +93,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<Fil
             {counts.suppressed} records hidden by unavailable dependencies · {counts.scores} assessments marked published · {counts.submissions} pending
             submissions
           </p>
-          <Link href="/admin/research">Review samples</Link>
+          <p>{counts.observations} private source observations · {counts.source_reviews} initial decisions (not public findings)</p>
+          <Link href="/admin/research">Review samples</Link> · <Link href="/admin/evidence">Inspect source observations</Link>
         </article>
         <article>
           <h2>Current revision approvals</h2>
