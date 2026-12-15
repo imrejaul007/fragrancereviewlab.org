@@ -25,3 +25,7 @@ CI validates migration replay, unit tests, compilation, empty database smoke tes
 ## Aggregate measurement
 
 METRICS_ENABLED is off by default. Use the same value at build and runtime. When enabled, visitors can opt in and out in the footer. The application stores only daily section and event totals in UTC. A review event counts a form submission attempt, not a published review. These self-selected counts can include repeated visits and cannot measure rankings. Apply ingress rate limits and approve infrastructure log retention before activation.
+
+## Language review
+
+The language checklists have separate revision records in the editorial workspace. Their digest includes the source revision, translated checklist, introduction and notice. A native reviewer checks equivalence and applicability. Both the source guide and the translation require distinct editor and reviewer decisions before indexing. Only reviewed checklist equivalents receive reciprocal language links. Full English articles are not represented as exact equivalents of a short checklist. Recheck country-specific claims and links with the appropriate local expert. Run node scripts/check-sources.mjs for a dated reference inspection list. A 200 response alone does not establish suitability.

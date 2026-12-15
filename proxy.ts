@@ -6,7 +6,7 @@ import {outageHeaders,visible} from './lib/site.mjs';
 export async function proxy(req:NextRequest){
  const [,first]=req.nextUrl.pathname.split('/');
  const records=!!section(first)||['compare','sitemap.xml','sitemaps'].includes(first);
- const guides=['guides','reviewed-guides','faq'].includes(first);
+ const guides=['guides','reviewed-guides','faq','languages'].includes(first);
  if(!records&&!guides)return NextResponse.next();
  try{
   if(!visible())throw Error('Paused');

@@ -69,7 +69,24 @@ try{
  assert.equal(JSON.parse(await get('/api/v1/guides')).guides.length,0);
  assert.equal((await tool('search_approved_guides')).structuredContent.data.length,0);
  assert.doesNotMatch(await get('/sitemaps/base.xml'),/ifra-certificate/);
- const r=last.records[0];
+ const locales=JSON.parse(await readFile('content/locales.json','utf8'));
+ const lists=JSON.parse(await readFile('content/localized-buyer-checklists.json','utf8'));
+ const buyers=JSON.parse(await readFile('content/guides-buyers.json','utf8'));
+ const source=buyers.find(g=>g.slug==='verify-fragrance-supplier');
+ const approve=async item=>db.query("INSERT INTO guide_reviews(slug,digest,editor_id,reviewer_id,status,source_notes,reviewer_credit,reviewed_at) VALUES($1,$2,$3,$4,'approved','Fixture only','Test credit',now())",[item.slug,guideDigest(item),editor.id,reviewer.id]);
+ for(const code of ['fr','ar']){
+  const locale=locales.find(l=>l.locale===code);
+  await approve({...locale,slug:'translation-'+code,checklist:lists.find(l=>l.locale===code),sourceDigest:guideDigest(source)});
+ }
+ assert.match(await get('/languages/fr'),/noindex/);
+ await approve(source);
+ assert.match(await get('/languages/fr'),/hreflang="ar"/i);
+ assert.match(await get('/languages/ar'),/hreflang="fr"/i);
+ assert.match(await get('/sitemaps/base.xml'),/languages\/fr/);
+ await db.query("UPDATE guide_reviews SET status='revoked' WHERE slug=$1",[source.slug]);
+ assert.match(await get('/languages/fr'),/noindex/);
+ assert.doesNotMatch(await get('/sitemaps/base.xml'),/languages\/fr/);
+  const r=last.records[0];
  await db.query('BEGIN');
  await updateRecord(db,r.id,reviewer.id,'correct','Review the corrected finding in this fixture.','This synthetic record now has a documented updated body and a correction note.');
  await db.query('COMMIT');

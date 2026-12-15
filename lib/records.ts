@@ -7,7 +7,7 @@ export function recordUrl(kind:string,slug:string){
  if(!key)throw Error('Unknown record kind');
  return absolute('/'+key+'/'+slug);
 }
-export const recordFields='id,kind,slug,title,summary,country,category,affiliation,evidence,published_at,updated_at';
+export const recordFields='id,kind,slug,title,summary,country,category,affiliation,evidence,published_at,updated_at,author_credit,reviewer_credit';
 export function cite(r:any){return {...r,url:recordUrl(r.kind,r.slug)}}
 type Search={kind?:string,q?:string,country?:string,category?:string,offset?:number,limit?:number,after?:string};
 export async function search({kind='',q='',country='',category='',offset=0,limit=50,after='0'}:Search){

@@ -1,4 +1,4 @@
-import {sections} from './catalog';
+import {approvedTranslations} from './languages';import {sections} from './catalog';
 import {query} from './db';
 import {approvedGuides} from './guide-publication';
 import {absolute,visible} from './site.mjs';
@@ -17,7 +17,7 @@ export async function sitemap(file?:string){
   const kinds=await query("SELECT DISTINCT kind FROM records WHERE status='published'");
   const paths=['/','/methodology','/governance','/review-policy','/open-data','/business','/coverage','/sources','/product-types'];
   for(const [key,s] of Object.entries(sections))if(kinds.some(k=>k.kind===s.kind))paths.push('/'+key);
-  const approved=await approvedGuides();
+  const approved=await approvedGuides();const translations=await approvedTranslations();urls.push(...translations.map(t=>entry(absolute('/languages/'+t.locale),new Date(t.date))));
   if(approved.length)paths.push('/reviewed-guides','/faq');
   urls.push(...paths.map(p=>entry(absolute(p))),...approved.map(g=>entry(absolute('/guides/'+g.slug),new Date(g.reviewedAt))));
  }
