@@ -35,7 +35,7 @@ GRANT SELECT ON
   account_tokens, record_changes, moderation_checks, reviewer_recusals,
   daily_metrics, investigation_reports, guide_decisions, frl_migrations,
   visible_records, visible_assessments, source_observations, source_decisions,
-  lab_measurements, lab_measurement_decisions, evidence_files, submission_cases, case_events, catalogue_assertions, catalogue_decisions, current_catalogue_assertions
+  lab_measurements, lab_measurement_decisions, evidence_files, submission_cases, case_events, catalogue_assertions, catalogue_decisions, current_catalogue_assertions, evidence_disposals
 TO :"frl_runtime_role";
 GRANT INSERT, UPDATE ON accounts, records, submissions, assessments,
   research_tasks, guide_reviews, daily_metrics, throttles, account_tokens

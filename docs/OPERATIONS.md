@@ -75,3 +75,7 @@ The Verify public research site workflow is disabled unless both repository vari
 The public workflow checks DNS, the HTTPS certificate, required public contact link, HTTP status, canonical URLs, single page headings, sitemap partitions and the public feeds. FRL_MIN_TLS_DAYS defaults to 14. FRL_MIN_URLS defaults to 15. Set FRL_MIN_RECORDS, FRL_MIN_GUIDES and FRL_MIN_CHECKLISTS to approved operational minimums. These inventory checks default to zero until there is a real release. An intentional withdrawal can lower a count. Investigate before changing a threshold. The local CI check skips TLS on loopback and permits a closed contact channel.
 
 Apply migrations through 012 before routing traffic. Keep all source review notes private. See [Reference review](SOURCE-REVIEW.md) for the scope checks and follow-up list.
+
+## Private vault lifecycle
+
+Apply migration 018 and the reviewed runtime grants. Follow [Vault maintenance](VAULT-MAINTENANCE.md) to verify, rotate and explicitly dispose of retained evidence with a genuine authorized case. There is no default automatic expiry or erasure claim. The owner-only commands are closed by default for mutation, require a matching dedicated database and preserve source decisions and unrelated evidence. CI uses a rolled-back fixture, not a production recovery receipt.

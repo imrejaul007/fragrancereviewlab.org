@@ -56,6 +56,7 @@ jobs:
           FRL_TEST_DB=isolated DATABASE_URL=postgresql://fragrance_review_lab_app:test-only@localhost:5432/fragrance_review_lab node --experimental-strip-types scripts/check-laboratory.mjs
           FRL_TEST_DB=isolated DATABASE_URL=postgresql://fragrance_review_lab_app:test-only@localhost:5432/fragrance_review_lab node scripts/check-community-cases.mjs
           FRL_TEST_DB=isolated DATABASE_URL=postgresql://fragrance_review_lab_app:test-only@localhost:5432/fragrance_review_lab node scripts/check-catalogue.mjs
+          FRL_TEST_DB=isolated DATABASE_URL=postgresql://fragrance_review_lab_owner:test-only@localhost:5432/fragrance_review_lab node scripts/check-vault-lifecycle.mjs
       - run: FRL_TEST_DB=isolated node scripts/check-feed.mjs
       - run: npm test
       - run: npm run build
