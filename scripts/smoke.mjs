@@ -126,3 +126,6 @@ const privateEvidence = await fetch(base + '/admin/evidence', {redirect:'manual'
 assert.ok([303,307,308].includes(privateEvidence.status),'Anonymous source register access denied');
 
 const privateLab = await fetch(base + '/admin/measurements',{redirect:'manual'});assert.ok([303,307,308].includes(privateLab.status),'Anonymous laboratory access denied');
+
+const privateVault = await fetch(base+'/admin/vault',{redirect:'manual'});assert.ok([303,307,308].includes(privateVault.status));
+assert.equal((await fetch(base+'/api/admin/evidence-files/1')).status,404);

@@ -20,7 +20,7 @@ export default async function Page({searchParams}:{searchParams:Promise<Filters>
      WHERE ($1::bigint IS NULL OR o.company_id=$1) AND ($2::text IS NULL OR o.category=$2)
      ORDER BY o.id DESC`,[company,category]);
   return <>
-    <Link href="/admin">Editorial workspace</Link>
+    <Link href="/admin">Editorial workspace</Link> · <Link href="/admin/vault">Private encrypted evidence files</Link>
     <h1>Private source evidence</h1>
     <p>Record dated evidence against the exact company, product or purchased sample. A source check is not a product safety conclusion, public endorsement or Trust Index score. Do not paste receipts, customer identities, confidential files or access links; use an opaque reference to separately controlled evidence.</p>
     <p>External platform data must be observed through permitted access. Do not copy review text or generate ratings. The register does not fetch from these platforms.</p>

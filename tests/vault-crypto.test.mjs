@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {randomBytes} from 'node:crypto';
+import {sealEvidence,openEvidence,keyFromEnv,maxEvidenceBytes} from '../lib/vault-crypto.mjs';
+test('authenticated encrypted PDF roundtrip and integrity barriers',()=>{
+ const key=randomBytes(32),bytes=Buffer.from('%PDF-1.4\nSynthetic test evidence only');
+ const sealed=sealEvidence(bytes,key,'10','20');
+ const row={...sealed,observation_id:'10',uploader_id:'20'};
+ assert.notDeepEqual(row.ciphertext,bytes);
+ assert.deepEqual(openEvidence(row,key),bytes);
+ assert.notDeepEqual(sealEvidence(bytes,key,'10','20').nonce,row.nonce);
+ assert.throws(()=>openEvidence(row,randomBytes(32)));
+ assert.throws(()=>openEvidence({...row,observation_id:'11'},key));
+ const altered=Buffer.from(row.ciphertext);altered[0]^=1;
+ assert.throws(()=>openEvidence({...row,ciphertext:altered},key));
+ assert.throws(()=>sealEvidence(Buffer.from('not a PDF'),key,'10','20'));
+ assert.throws(()=>sealEvidence(Buffer.concat([Buffer.from('%PDF-'),Buffer.alloc(maxEvidenceBytes)]),key,'10','20'));
+ assert.throws(()=>keyFromEnv('wrong'));
+ assert.deepEqual(keyFromEnv(key.toString('hex')),key);
+});

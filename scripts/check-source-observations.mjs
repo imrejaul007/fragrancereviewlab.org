@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import pg from 'pg';
 import {recordObservation,decideObservation} from '../lib/evidence-register.mjs';
 import {parseLeads,enqueueLeads} from '../lib/lead-import.mjs';
+import {randomBytes} from 'node:crypto';
+import {addFile,readFile} from '../lib/evidence-vault.mjs';
 const url=new URL(process.env.DATABASE_URL??'');
 if(process.env.FRL_TEST_DB!=='isolated'||!['localhost','127.0.0.1'].includes(url.hostname)||
   url.pathname!=='/fragrance_review_lab'||url.username!=='fragrance_review_lab_app')
@@ -33,15 +35,25 @@ try{
     channel:'retail-web',orderDate:'2025-01-31',quantity:'100',unit:'ml',cost:'25',currency:'USD',condition:'Fixture condition'}),/Purchased sample/);
   const doc=await recordObservation(db,editor.id,{...base,category:'document',url:'',documentType:'SDS',
     issuer:'Fixture issuer',reference:'Fixture version',batch:'Scope B',verification:'not-checked'});
+  const key=randomBytes(32), bytes=Buffer.from('%PDF-1.4\nSYNTHETIC ISOLATED FIXTURE');
+  const file=await addFile(db,editor.id,{observation:source,label:'Fixture evidence',bytes},key);
+  assert.deepEqual(await readFile(db,editor.id,file,key),bytes);
+  assert.deepEqual(await readFile(db,reviewer.id,file,key),bytes);
+  assert.equal(await readFile(db,consumer.id,file,key),null);
+  await assert.rejects(addFile(db,editor.id,{observation:source,label:'Duplicate',bytes},key),/already retained/);
   const deal={observation:source,outcome:'source-confirmed',independent:'on',rationale:'Checked isolated fixture scope and original source.'};
   await assert.rejects(decideObservation(db,editor.id,deal),/Forbidden/);
   await assert.rejects(decideObservation(db,reviewer.id,{...deal,outcome:'withdrawn'}),/No eligible/);
   await decideObservation(db,reviewer.id,deal);
+  await assert.rejects(addFile(db,editor.id,{observation:source,label:'Late evidence',bytes},key),/pending observation/);
   await assert.rejects(decideObservation(db,reviewer.id,deal),/No eligible/);
   await decideObservation(db,reviewer.id,{...deal,outcome:'withdrawn'});
   await assert.rejects(decideObservation(db,reviewer.id,{...deal,outcome:'withdrawn'}),/No eligible/);
   await db.query('INSERT INTO reviewer_recusals(reviewer_id,company_id) VALUES($1,$2)',[reviewer.id,company.id]);
   await assert.rejects(decideObservation(db,reviewer.id,{...deal,observation:doc}),/Recusal required/);
+  assert.equal(await readFile(db,reviewer.id,file,key),null);
+  assert.equal((await db.query('SELECT count(*) n FROM evidence_files')).rows[0].n,'1');
+  console.log('Encrypted evidence storage, audit and scoped file access passed.');
   assert.equal((await db.query('SELECT count(*) n FROM source_observations')).rows[0].n,'3');
   assert.equal((await db.query('SELECT count(*) n FROM source_decisions')).rows[0].n,'2');
   assert.equal((await db.query('SELECT count(*) n FROM visible_records')).rows[0].n,'0');
