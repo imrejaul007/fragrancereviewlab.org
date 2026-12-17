@@ -15,7 +15,7 @@ export default async function Page({searchParams}:{searchParams:Promise<Filters>
     JOIN accounts a ON a.id=$1 AND a.closed_at IS NULL WHERE ${fileAccess} ORDER BY f.id DESC`,[me.id]);
  return <>
  <Link href="/admin/evidence">Source evidence register</Link><h1>Private evidence vault</h1>
- <p>Restricted original evidence, encrypted before storage. PDFs only, maximum 2 MiB each and five files per pending observation. Do not upload personal or unrelated information, credentials or files without permission. Verify and scan originals using approved procedures; this portal does not certify PDFs as safe. Downloads are audited, not public.</p>
+ <p>Restricted original evidence, encrypted before storage. PDFs only, maximum 2 MiB each and five files per pending observation. Do not upload personal or unrelated information, credentials or files without permission. Verify and scan originals using approved procedures; this portal does not certify PDFs as safe. Downloads are audited, not public. External review and social platform PDFs are not accepted or available through this vault; use permitted source references. Historical files require owner-led rights remediation.</p>
  <p>Vault: {vaultReady()?'Configured':'Disabled or missing key'} · Uploads: {uploadsReady()?'Enabled':'Disabled'}.</p>
  {p.message&&<p role="status">{p.message}</p>}
  {me.role==='editor'&&uploadsReady()&&<form method="post" action="/api/admin/evidence-files" encType="multipart/form-data">

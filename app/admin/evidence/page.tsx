@@ -14,7 +14,7 @@ export default async function Page({searchParams}:{searchParams:Promise<Filters>
   const company=typeof p.company==='string'&&/^[1-9]\d{0,17}$/.test(p.company)?p.company:null;
   const category=typeof p.category==='string'&&Object.hasOwn(categories,p.category)?p.category:null;
   const {items,nav}=await queue('/admin/evidence',p,'observations','observations',
-    `SELECT o.id,o.company_id,o.category,o.source_label,o.author_id,o.observed_on,c.title AS company,p.title AS product,coalesce(d.outcome,'pending') AS outcome,
+    `SELECT o.id,o.company_id,o.category,CASE WHEN coalesce(z.permission_current,true) THEN o.source_label ELSE 'Restricted provider observation' END AS source_label,o.author_id,o.observed_on,c.title AS company,p.title AS product,coalesce(d.outcome,'pending') AS outcome,
      coalesce(z.permission_current,true) AS permission_current,
      CASE WHEN coalesce(z.permission_current,true) THEN o.source_url END AS source_url,
      CASE WHEN coalesce(z.permission_current,true) THEN o.summary END AS summary,
