@@ -70,3 +70,9 @@ The target domain did not resolve in the public DNS check and the registry looku
 | 22 | Revisited all 18 flagged sources, replaced 12 references in 25 drafts and added scope prompts to the editorial workspace. | Verify access from deployment and review each exact revision. |
 
 Migration 011 supplies the public visibility views. Migration 012 preserves guide decisions. The CI fixtures never constitute publication approval. The complete release requires an actual deployment, real case evidence and verified editorial oversight. Search indexing, citation and field experience can be measured only after launch.
+
+## 17 December follow-up
+
+- Private procurement, evidence, measurement, vault, community case and catalogue workflows extend the migration ledger through 017. The catalogue retains dated identity, variant, seller and sampled-batch evidence, without automatic public assertions.
+- The country directory now exposes 195 canonical market profiles. Index and sitemap eligibility require approved country-specific guidance plus visible tagged evidence. Country draft review, independent local research, and production search visibility remain outstanding.
+- The dedicated VPS database was observed in a prior console session; the current release was not installed. The latest Hostinger console attempt failed. Do not interpret any isolated CI success as a production migration, backup or public launch receipt.

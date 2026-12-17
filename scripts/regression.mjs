@@ -89,7 +89,10 @@ try {
   await start(3091, {});
   assert.match(await get('/companies'), /noindex/);
   assert.doesNotMatch(await get('/sitemap.xml'), /companies</);
-  assert.ok(((await get('/coverage')).match(/<a /g) ?? []).length < 110);
+  const coverage=await get('/coverage');
+  assert.equal(new Set([...coverage.matchAll(/href="(\/markets\/[a-z]{2})"/g)].map(m=>m[1])).size,195);
+  assert.ok((coverage.match(/<a /g)??[]).length<250,'Bounded coverage navigation');
+  assert.match(await get('/markets/in'),/noindex/);
   assert.doesNotMatch(await get('/account'), /value="register"/);
   assert.match(await get('/guides?q=oudh'), /oud-agarwood-evaluation/);
   const {
@@ -108,6 +111,20 @@ try {
     `INSERT INTO records(kind,slug,title,summary,body,country,author_id,reviewer_id,status,published_at) SELECT 'company','test-'||i,'Sample '||i,'Vanilla in summary','Fixture data','IN',$1,$2,'published',now() FROM generate_series(1,10051) i`,
     [editor.id, reviewer.id],
   );
+  // A populated market still stays out of search until its exact country guide is approved.
+  assert.match(await get('/markets/in'),/<meta [^>]*name="robots"[^>]*noindex/);
+  assert.doesNotMatch(await get('/sitemaps/base.xml'),/\/markets\/in</);
+  const countryMap=JSON.parse(await readFile('content/country-guide-map.json','utf8'));
+  const countryDrafts=(await Promise.all(['buyers','foundation','specialist'].map(async group=>JSON.parse(await readFile('content/guides-'+group+'.json','utf8'))))).flat();
+  const india=countryDrafts.find(g=>g.slug===countryMap.IN);
+  assert.ok(india,'India country guide fixture');
+  await db.query("INSERT INTO guide_reviews(slug,digest,editor_id,reviewer_id,status,source_notes,reviewer_credit,reviewed_at) VALUES($1,$2,$3,$4,'approved','Fixture only','Test credit',now())",[india.slug,guideDigest(india),editor.id,reviewer.id]);
+  assert.doesNotMatch(await get('/markets/in'),/<meta [^>]*name="robots"[^>]*noindex/);
+  assert.match(await get('/markets/in?filter=1'),/<meta [^>]*name="robots"[^>]*noindex/);
+  assert.match(await get('/sitemaps/base.xml'),/\/markets\/in</);
+  await db.query("UPDATE guide_reviews SET status='revoked' WHERE slug=$1",[india.slug]);
+  assert.match(await get('/markets/in'),/<meta [^>]*name="robots"[^>]*noindex/);
+  assert.doesNotMatch(await get('/sitemaps/base.xml'),/\/markets\/in</);
   assert.doesNotMatch(await get('/faq?drafts=1'), /FAQPage/);
   const faq = await get('/faq');
   assert.match(faq, /FAQPage/);
