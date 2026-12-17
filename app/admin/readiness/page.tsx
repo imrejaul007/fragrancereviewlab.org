@@ -32,6 +32,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<Fil
   const [counts] = await query(`SELECT
     (SELECT count(*) FROM samples) samples,
     (SELECT count(*) FROM source_observations) observations,
+    (SELECT count(*) FROM current_provider_permissions) current_permissions,
+    (SELECT count(*) FROM provider_observation_status WHERE NOT permission_current) restricted_provider_observations,
     (SELECT count(*) FROM catalogue_assertions) catalogue,
     (SELECT count(*) FROM current_catalogue_assertions) confirmed_catalogue,
     (SELECT count(*) FROM lab_measurements) measurements,
@@ -99,6 +101,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Fil
           <p>{counts.measurements} private measured results · <Link href="/admin/measurements">Laboratory workspace</Link></p>
           <p>{counts.catalogue} catalogue assertions · {counts.confirmed_catalogue} current scoped confirmations · <Link href="/admin/catalogue">Entity and product catalogue</Link></p>
           <p>{counts.observations} private source observations · {counts.source_reviews} initial decisions (not public findings)</p>
+          <p>{counts.current_permissions} current provider permissions · {counts.restricted_provider_observations} numerical observations needing rights remediation · <Link href="/admin/providers">Review retention rights</Link></p>
           <Link href="/admin/research">Review samples</Link> · <Link href="/admin/evidence">Inspect source observations</Link>
         </article>
         <article>

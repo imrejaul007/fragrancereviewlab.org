@@ -35,7 +35,7 @@ GRANT SELECT ON
   account_tokens, record_changes, moderation_checks, reviewer_recusals,
   daily_metrics, investigation_reports, guide_decisions, frl_migrations,
   visible_records, visible_assessments, source_observations, source_decisions,
-  lab_measurements, lab_measurement_decisions, evidence_files, submission_cases, case_events, catalogue_assertions, catalogue_decisions, current_catalogue_assertions, evidence_disposals
+  lab_measurements, lab_measurement_decisions, evidence_files, submission_cases, case_events, catalogue_assertions, catalogue_decisions, current_catalogue_assertions, evidence_disposals, provider_permissions, provider_permission_decisions, current_provider_permissions, provider_observation_status
 TO :"frl_runtime_role";
 GRANT INSERT, UPDATE ON accounts, records, submissions, assessments,
   research_tasks, guide_reviews, daily_metrics, throttles, account_tokens
@@ -44,7 +44,7 @@ GRANT INSERT, DELETE ON sessions TO :"frl_runtime_role";
 GRANT DELETE ON account_tokens, throttles TO :"frl_runtime_role";
 GRANT INSERT ON samples, custody_events, audit_events, record_changes,
   moderation_checks, reviewer_recusals, investigation_reports, guide_decisions,
-  source_observations, source_decisions, lab_measurements, lab_measurement_decisions, evidence_files, submission_cases, case_events, catalogue_assertions, catalogue_decisions
+  source_observations, source_decisions, lab_measurements, lab_measurement_decisions, evidence_files, submission_cases, case_events, catalogue_assertions, catalogue_decisions, provider_permissions, provider_permission_decisions
 TO :"frl_runtime_role";
 -- PostgreSQL requires UPDATE column privilege for SELECT ... FOR SHARE.
 GRANT UPDATE (id) ON samples TO :"frl_runtime_role";

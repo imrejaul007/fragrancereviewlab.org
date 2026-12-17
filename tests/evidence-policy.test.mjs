@@ -53,3 +53,11 @@ test('independent decision is explicit and rationale required',()=>{
   assert.throws(()=>parseDecision({...form,rationale:'short'}));
   assert.throws(()=>parseDecision({...form,outcome:'publish'}));
 });
+
+test('social counts require explicitly licensed access; link-only identity stays available',()=>{
+ const social={...base,category:'social',platform:'Instagram',handle:'fixture',ownership:'linked-by-brand',topic:'identity',followers:'123'};
+ assert.throws(()=>parseObservation(social,'2025-02-02',false),/licensed social/);
+ assert.throws(()=>parseObservation({...social,permissionRef:''},'2025-02-02',true),/licensed social/);
+ assert.equal(parseObservation(social,'2025-02-02',true).details.followers,123);
+ assert.equal(parseObservation({...social,followers:'',permissionRef:'',access:'',permissionChecked:''},'2025-02-02',false).details.followers,undefined);
+});

@@ -79,6 +79,9 @@ assert.ok(
   [303, 307, 308].includes(privateLeads.status),
   'Research leads require staff authentication',
 );
+const providerAdmin = await fetch(base+'/admin/providers',{redirect:'manual'});
+assert.ok([303,307,308].includes(providerAdmin.status),'Provider permissions require staff authentication');
+assert.ok(!site.includes('/admin/providers'),'Private permissions excluded from sitemap');
 console.log('Smoke checks passed');
 const builder = await fetch(base + '/business');
 assert.ok(
