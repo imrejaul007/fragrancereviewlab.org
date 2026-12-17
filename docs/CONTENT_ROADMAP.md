@@ -31,3 +31,7 @@ Ten additional country guides (116 total, 41 country-specific) and 20 research i
 
 ## Phase 12 — Product-specific discovery and localization
 Nine further country drafts (125 total guides, 50 country checklists), revised Korea and Qatar references, 41 product/service pathways across all 18 categories, multilingual type search, links from all 195 countries, 15 translated core checklists, a reviewed-only guide hub, canonical metadata on published records and filter index controls. Country and taxonomy relationship tests added. 145 countries still need bespoke local research; full translations, verified Search Console access, independent approvals, deployment, real purchasing/lab work and operating governance remain outstanding. No product ratings or test findings created. Phase 11 Validate workflow passed; phase 12 validation must pass before deployment.
+
+## Country guide extension — 17 December 2026
+
+Eight more detailed country-specific buyer guide drafts from Austrian, Finnish, Czech, Greek, Bulgarian, Hungarian, Romanian and Croatian official identity sources plus applicable regional reference links. Current country guide map: 58. Current English draft guide inventory: 133. All new guides need independent local and editorial approval before indexing. These are educational research methods, not company investigations or actual product tests. 137 additional countries need original local guidance. Source links and applicability limits accompany each draft.

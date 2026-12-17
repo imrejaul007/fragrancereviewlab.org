@@ -1606,5 +1606,201 @@
     "status": "draft educational guidance",
     "version": "1.0",
     "updated": "2026-12-14"
+  },
+  {
+    "slug": "austria-fragrance-supplier-verification",
+    "title": "How to verify perfume and fragrance concentrate suppliers in Austria",
+    "category": "Country buyer research",
+    "summary": "Establish whether an Austrian-facing perfume oil listing is operated by the named legal seller, an Austrian branch or an importer elsewhere. Compare the commercial documents with the official Firmenbuch information and the received batch.",
+    "method": "Start with the legal entity identified in the quotation or invoice, not a luxury brand name. The Austrian Ministry of Justice explains how to obtain Firmenbuch information through authorized services or JustizOnline; request the exact registered identity and retain an appropriate dated extract or a reference to it. Some records or extracts incur charges, and a certified document may be needed in particular contexts. If a supplier labels a concentrate as made in Austria, ask which site blended or produced it, which company owns its stock, and which batch and lot appear on the invoice and container. If buying an oil marketed as a finished personal fragrance, verify the declared intended use, finished-product label and the party responsible for the relevant EU cosmetic route. If it is a raw concentrate for further formulation, separately request batch-specific specification, SDS where applicable and the IFRA statement for the proposed application. Record a paid sample, exact volume or mass, delivery terms, packaging condition and any mismatch before comparing commercial offers.",
+    "limits": "An official registration extract identifies registered information but is not a manufacturing audit, insolvency opinion, product conformity conclusion or quality rating. The EU cosmetic reference applies only when the product falls within that scope. A qualified local reviewer must verify current requirements and source access before approval.",
+    "question": "Does an Austrian Firmenbuch entry establish that a perfume oil was manufactured in Austria?",
+    "answer": "No. It helps identify the registered business. Require separate evidence for the manufacturing site, formulation or product role, lot identity and the seller's supply chain before attributing origin.",
+    "sources": [
+      {
+        "title": "Austrian Ministry of Justice — Firmenbuchabfrage",
+        "url": "https://www.justiz.gv.at/service/datenbanken/firmenbuch/firmenbuchabfrage.2c9484852308c2a601240b693e1c0860.de.html"
+      },
+      {
+        "title": "European Commission Access2Markets — pharmaceutical and cosmetic products",
+        "url": "https://trade.ec.europa.eu/access-to-markets/en/content/pharmaceutical-and-cosmetic-products"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-17"
+  },
+  {
+    "slug": "finland-fragrance-supplier-verification",
+    "title": "How to check fragrance oil suppliers and cosmetic distributors in Finland",
+    "category": "Country buyer research",
+    "summary": "Use the Finnish Business ID and current Trade Register information to distinguish the contractual supplier from a brand or foreign distributor. Pay particular attention to the product role and Finnish or Swedish label evidence for finished cosmetics.",
+    "method": "Ask for the legal name and Finnish Business ID, then search the Business Information System (YTJ) and the PRH Virre register service. PRH describes how to access current extracts and history extracts; compare the registered identity with the invoice, returns address and the seller's role. A translated extract may be available through the appropriate service, but the buyer should preserve the original and its date. Tukes describes Finnish and Swedish information requirements for applicable cosmetic packaging, as well as distributor responsibilities; for a finished skin fragrance, photograph the actual received package and compare the relevant language information, responsible party and batch marking with the product file. If the same vendor offers perfume concentrate or candle fragrance, separate those materials from finished cosmetics and ask the supplier to specify the intended application. Test only a traceable sample under an approved method, avoid treating a strong scent as high quality, and record whether the replacement lot matches the purchased sample.",
+    "limits": "YTJ and PRH registration details cannot establish formulation, ownership of scent compositions or actual safety. Tukes's cosmetic guidance should not be transferred automatically to raw oils, candles or diffusers. No individual company or sample has been investigated in this guide.",
+    "question": "Which official sources should I use to check a Finnish fragrance seller and its finished cosmetic labels?",
+    "answer": "Start with the seller's Business ID in YTJ or PRH Virre, then check the Finnish Safety and Chemicals Agency's applicable cosmetic guidance with the actual product label. Registration and label evidence address different questions.",
+    "sources": [
+      {
+        "title": "YTJ — company and organisation search",
+        "url": "https://www.ytj.fi/en/index/companysearch.html"
+      },
+      {
+        "title": "PRH — Trade Register extract",
+        "url": "https://www.prh.fi/en/companiesandorganisations/tietopalvelut/trade_register_extract.html"
+      },
+      {
+        "title": "Tukes — distributor obligations",
+        "url": "https://tukes.fi/en/chemicals/cosmetics/know-your-role/distributor-s-obligations"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-17"
+  },
+  {
+    "slug": "czechia-fragrance-supplier-verification",
+    "title": "How to check fragrance oil wholesalers and candle suppliers in Czechia",
+    "category": "Country buyer research",
+    "summary": "Use the Czech Ministry of Finance's ARES information system as an initial identity cross-check, then examine the underlying register and the particular oil and wax system, rather than assuming that a business data result verifies a supplier.",
+    "method": "Ask for the Czech legal entity name and identification number (IČO) used on the invoice. Search ARES through the Ministry of Finance's official system, not a similarly named commercial directory. ARES aggregates information from source registers; for an authoritative document, establish which underlying register holds the relevant record and request it through the proper channel. If offered a bulk scent concentrate for candles, record the exact product identifier, document revision and package lot. Ask for mixture classification information and identify the finished wax formulation to which the intended use relates. ECHA's candle guidance is useful for considering the finished mixture, not for assuming that a raw fragrance certificate is a candle test. Purchase one normal-channel sample where appropriate and record wax type, intended application and test method under safe controlled conditions. Compare the supplier's stated specifications with measured results and mark unresolved identity or product differences.",
+    "limits": "The Czech finance ministry describes ARES information as informational, not a substitute for evidentiary documentation. ECHA guidance is EU-wide and does not verify individual Czech sites or national implementation. Consult current qualified local advice for actual obligations and testing.",
+    "question": "Can an ARES search prove that a Czech fragrance oil is suitable for candle making?",
+    "answer": "No. Use ARES to identify the business and corroborate relevant source-register information. Candle suitability requires exact oil and finished-wax evidence, a scoped method and separate consideration of current classification and safety requirements.",
+    "sources": [
+      {
+        "title": "Czech Ministry of Finance — ARES information system and limitations",
+        "url": "https://mf.gov.cz/cs/ministerstvo/informacni-systemy/ares"
+      },
+      {
+        "title": "ECHA / Publications Office — complying with CLP when making or importing candles",
+        "url": "https://op.europa.eu/en/publication-detail/-/publication/e3e46b67-2bc3-11f0-8a44-01aa75ed71a1"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-17"
+  },
+  {
+    "slug": "greece-fragrance-supplier-verification",
+    "title": "How to verify Greek fragrance oil brands and distributors",
+    "category": "Country buyer research",
+    "summary": "Distinguish a Greek fragrance brand's trading title from the actual contractual business and other entities supplying the oil, using the G.E.MI. publication service and transaction evidence.",
+    "method": "Ask for the seller's registered name and, where supplied, its G.E.MI. or VAT identifier. The official G.E.MI. information page describes searches by identifier, legal name or distinctive title and additional filters. A matching brand title is only a starting point; compare the exact registered entity and status with the written invoice and verify whether a different entity handles wholesale shipments or returns. For a bottled finished perfume, establish how the named brand, producer, distributor and applicable responsible party relate before examining the product label. The European Commission provides an explanation of CPNP notification; do not treat a claimed notification number or screenshot as an independent quality appraisal. For a bulk oil, document whether the unit is a perfume compound, natural aromatic material or diluted preparation, and obtain scope-specific technical information and a sample. When seller and brand identity differ, ask for a written explanation before placing a large order.",
+    "limits": "The G.E.MI. reference supports public business identity research, not approval of perfume claims. CPNP is an applicable cosmetic notification system and is not a consumer review database. Neither source is a substitute for a genuine product investigation or updated Greek regulatory advice.",
+    "question": "How do I check whether a Greek perfume brand and its online seller are the same business?",
+    "answer": "Use the official G.E.MI. search to compare the legal name or identifier with the distinctive trading title, then match the invoice entity and fulfillment arrangements. Ask for evidence of any separate distributor or reseller relationship.",
+    "sources": [
+      {
+        "title": "G.E.MI. — finding company information",
+        "url": "https://www.businessportal.gr/en/i-want-to-find-information-about-a-company/"
+      },
+      {
+        "title": "European Commission — cosmetic product notification portal",
+        "url": "https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-product-notification-portal_en"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-17"
+  },
+  {
+    "slug": "bulgaria-fragrance-supplier-verification",
+    "title": "How to verify Bulgarian fragrance oil wholesalers and rose-oil claims",
+    "category": "Country buyer research",
+    "summary": "Check the registered seller or branch in Bulgaria and examine claims about rose-derived raw materials or fragrance compounds separately. No local address or rose marketing description establishes botanical origin.",
+    "method": "Request the legal entity and company registration identifier from the quotation. Bulgaria's Registry Agency provides information on its commercial register and lookup services, including current status and company-related records. Use the applicable entry to distinguish companies and branches; record the date and scope rather than copying personal details. If a product is described as Bulgarian rose oil or includes rose material, ask exactly whether it is a natural extract or distillate, a blend, a synthetic fragrance compound, or a diluted oil. Request documented lot identity, declared botanical species where relevant, production or sourcing traceability, net quantity and the commercial role of the seller. A batch certificate or origin statement should match the actual sample and be issuer-checked where feasible. Do not automatically perform cosmetic tests on raw materials; if the product is marketed as a finished personal fragrance, first establish the applicable regulatory and labeling context. Compare the purchased sample with the promised specification and document analytical limitations rather than claiming authenticity from smell alone.",
+    "limits": "The Registry Agency source identifies business records and services, not the provenance of rose ingredients. EU cosmetic guidance concerns applicable finished products, not an oil's botanical authenticity. No supplier, manufacturing claim or batch has been independently tested here.",
+    "question": "Does a Bulgarian company registration verify that a rose-scented oil is natural Bulgarian rose oil?",
+    "answer": "No. Separate the legal seller from the declared botanical material and production origin. Require lot-specific evidence and use a suitably qualified laboratory when composition or authenticity is material to the purchase.",
+    "sources": [
+      {
+        "title": "Bulgarian Registry Agency — commercial register",
+        "url": "https://www.registryagency.bg/bg/registri/targovski-registar/"
+      },
+      {
+        "title": "Bulgarian Registry Agency — registry lookup services",
+        "url": "https://www.registryagency.bg/bg/registri/targovski-registar/spravki/"
+      },
+      {
+        "title": "European Commission Access2Markets — pharmaceutical and cosmetic products",
+        "url": "https://trade.ec.europa.eu/access-to-markets/en/content/pharmaceutical-and-cosmetic-products"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-17"
+  },
+  {
+    "slug": "hungary-fragrance-supplier-verification",
+    "title": "How to check fragrance and diffuser oil suppliers in Hungary",
+    "category": "Country buyer research",
+    "summary": "Corroborate a Hungarian supplier's identity using official company information, then verify the exact mixture offered for reed diffusers or other home-fragrance uses.",
+    "method": "Ask the seller which legal entity issues the invoice and obtain the company registration or tax number if available. The Hungarian Ministry of Justice's company-information service explains that selected company information is accessible online and that an exact company or tax identifier can narrow a search. Compare the returned legal identity with the written quotation and the delivery or refund counterparty; separately clarify whether a Budapest-facing website is an importer, a distributor or a manufacturer. For diffuser fragrance, request the exact concentrate identifier, intended application, specification and relevant mixture safety information. If the vendor also supplies ready-to-use diffuser liquid, keep the concentrate and finished mixture as separate products, including any claimed dilution or carrier. For finished skin fragrance, apply only the relevant cosmetic route; EU guidance on cosmetic scope does not establish that home-fragrance liquid is a cosmetic. Record actual sample receipt and compare the supplier's declared and observed lot details, packaging and specifications.",
+    "limits": "Selected public company information does not establish solvency, authenticity, chemical safety or diffuser performance. Product scope can differ markedly even when the same aroma name is used. Local technical and regulatory checks are still required.",
+    "question": "Should a Hungarian fragrance supplier's diffuser base and concentrate be assessed as one product?",
+    "answer": "No. Identify each sold formulation and intended use, and match documents and tests to the exact formulation and batch. Check the seller's registered identity separately.",
+    "sources": [
+      {
+        "title": "Hungarian Ministry of Justice — online company information guidance",
+        "url": "https://www.e-cegjegyzek.hu/html/ceginformacio.htm?v=032"
+      },
+      {
+        "title": "European Commission Access2Markets — pharmaceutical and cosmetic products",
+        "url": "https://trade.ec.europa.eu/access-to-markets/en/content/pharmaceutical-and-cosmetic-products"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-17"
+  },
+  {
+    "slug": "romania-fragrance-supplier-verification",
+    "title": "How to verify Romanian fragrance oil suppliers and wholesale claims",
+    "category": "Country buyer research",
+    "summary": "Use the National Trade Register Office (ONRC) as the official starting point for legal-entity evidence, then compare the particular wholesale offer and packaging or application claims.",
+    "method": "Start with the seller's legal name and company or tax identifiers provided on the commercial quotation. ONRC publishes information about the trade register and access to company records; the Romanian digital administration documentation also describes online INFOCERT and RECOM services. Use the current official ONRC routes and establish whether a paid extract or other document is appropriate; older service descriptions do not prove that the same procedures or fees apply today. Check the invoice entity and the return counterparty, especially when the store name differs from a wholesale distributor. For a fragrance oil offered for soapmaking or finished perfumery, request an exact product code, batch, stated intended use, technical documentation and any relevant safety information. Distinguish retail perfume, raw compound and ready-made cosmetic products before relying on any EU cosmetic documentation. Compare the accepted quotation, actual quantity delivered and sealed sample, then record any discrepancy with the vendor's explanation.",
+    "limits": "Registry information documents registered details, not a commercial guarantee or manufacturing authorization. The digital services report is historical; verify present portal access and terms before obtaining records. Product-specific compliance and the applicable language requirements need local specialist review.",
+    "question": "What should I check when a Romanian wholesaler's invoice name differs from its fragrance brand?",
+    "answer": "Cross-check the invoice entity with current official ONRC information and ask how it relates to the brand, manufacturer and fulfillment party. Assess the actual product and received lot independently.",
+    "sources": [
+      {
+        "title": "ONRC — public trade register information notice",
+        "url": "https://www.onrc.ro/documente/note%20de%20informare/Nota%20de%20informare_6.1.pdf#page=3"
+      },
+      {
+        "title": "Romanian Authority for Digitalisation — historical public e-services report (ONRC)",
+        "url": "https://www.adr.gov.ro/wp-content/uploads/2024/03/Analiza-cadrului-operational-procedural-si-informational-infrastructura-IT-care-sustine-serviciile-publice-electronice-in-ansamblu.pdf#page=749"
+      },
+      {
+        "title": "European Commission Access2Markets — pharmaceutical and cosmetic products",
+        "url": "https://trade.ec.europa.eu/access-to-markets/en/content/pharmaceutical-and-cosmetic-products"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-17"
+  },
+  {
+    "slug": "croatia-fragrance-supplier-verification",
+    "title": "How to assess Croatian fragrance suppliers and candle importers",
+    "category": "Country buyer research",
+    "summary": "Use official Croatian court-register information to identify the contractual business before examining a fragrance oil advertised for candles, wax melts or other home fragrance.",
+    "method": "The Croatian Ministry responsible for justice describes the Court Register as a public source of information and documents on registered entities kept by commercial courts. Check the seller's legal name and company identification on the quotation against the applicable official company information. When the offer is presented through a marketplace or a local retail shop, establish whether the invoicing company is the same entity as the declared importer or is instead a reseller. Keep business register details distinct from insolvency information or unsupported financial judgments. For an imported candle fragrance, request the exact mixture specification, batch and relevant document revisions. The ECHA candle reference addresses the scope of the finished mixture on the EU market; do not transfer a concentrate's label or a generic supplier statement to the final wax blend without product-specific assessment. Record the sample origin, purchase channel, packaging, intended wax and approved test method, and compare results to the written claim and limitations.",
+    "limits": "The Croatian register cannot establish the chemical quality of fragrance oil or classify a finished candle. ECHA's EU-wide guidance is not a Croatian regulatory authorization or an individual laboratory report. Obtain current local specialist review before using the checklist for an actual compliance decision.",
+    "question": "How should I investigate a Croatian candle-fragrance reseller that imports oils from another country?",
+    "answer": "Verify the contractual seller using the official register and identify the disclosed importer or distributor. Then assess the exact oil, its batch and the finished wax application using scoped evidence and relevant current requirements.",
+    "sources": [
+      {
+        "title": "Croatian Ministry of Justice — electronic services and Court Register",
+        "url": "https://mpudt.gov.hr/e-services-29947/29947"
+      },
+      {
+        "title": "ECHA / Publications Office — complying with CLP when making or importing candles",
+        "url": "https://op.europa.eu/en/publication-detail/-/publication/e3e46b67-2bc3-11f0-8a44-01aa75ed71a1"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-17"
   }
 ]

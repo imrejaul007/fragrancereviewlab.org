@@ -48,5 +48,13 @@
   "UG": "uganda-fragrance-supplier-verification",
   "PH": "philippines-fragrance-supplier-verification",
   "JO": "jordan-fragrance-supplier-verification",
-  "VN": "vietnam-fragrance-supplier-verification"
+  "VN": "vietnam-fragrance-supplier-verification",
+  "AT": "austria-fragrance-supplier-verification",
+  "FI": "finland-fragrance-supplier-verification",
+  "CZ": "czechia-fragrance-supplier-verification",
+  "GR": "greece-fragrance-supplier-verification",
+  "BG": "bulgaria-fragrance-supplier-verification",
+  "HU": "hungary-fragrance-supplier-verification",
+  "RO": "romania-fragrance-supplier-verification",
+  "HR": "croatia-fragrance-supplier-verification"
 }
