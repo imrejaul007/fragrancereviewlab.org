@@ -4,6 +4,7 @@ import { query } from './db';
 import { approvedGuides } from './guide-publication';
 import { absolute, visible } from './site.mjs';
 import { recordUrl } from './records';
+import { marketIndexPaths } from './markets';
 const batch = 10000;
 const xml = (text: string) =>
   new Response('<?xml version="1.0" encoding="UTF-8"?>\n' + text, {
@@ -64,6 +65,7 @@ export async function sitemap(file?: string) {
       paths.push('/corrections');
     const approved = await approvedGuides();
     const translations = await approvedTranslations();
+    paths.push(...await marketIndexPaths(approved));
     urls.push(
       ...translations.map((t) =>
         entry(absolute('/languages/' + t.locale), new Date(t.date)),

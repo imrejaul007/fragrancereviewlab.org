@@ -36,6 +36,7 @@ for (const group of ['buyers', 'specialist', 'foundation'])
   guideCount += JSON.parse(
     await readFile('content/guides-' + group + '.json', 'utf8'),
   ).length;
+assert.equal([...seen].filter(x=>/^\/markets\/[a-z]{2}$/.test(x)).length,195,'All canonical market profiles reachable');
 assert.equal(
   [...seen].filter((x) => x.startsWith('/guides/')).length,
   guideCount,

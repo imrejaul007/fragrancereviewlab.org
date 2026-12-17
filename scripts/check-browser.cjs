@@ -6,7 +6,7 @@ async function main() {
   const browser = await chromium.launch({executablePath:process.env.CHROME_BIN});
   const errors = [];
   const routes = ['/','/about','/guides','/faq','/coverage','/contact','/buyer-checklist',
-    '/languages/ar','/open-data','/business','/product-types','/account'];
+    '/languages/ar','/markets/in','/markets/ss','/open-data','/business','/product-types','/account'];
   try {
     const page = await browser.newPage({baseURL:'http://127.0.0.1:3000'});
     page.on('pageerror', e=>errors.push(e.message));
@@ -52,7 +52,7 @@ async function main() {
     assert.equal(await page.locator('.choices').isVisible(),false);
     assert.equal(await page.locator('.worksheet').isVisible(),true);
     assert.deepEqual(errors,[]);
-    console.log('Browser passed 48 layouts, 12 axe scans, keyboard and print checks');
+    console.log('Browser passed 56 layouts, 14 axe scans, keyboard and print checks');
   } finally {
     await browser.close();
   }

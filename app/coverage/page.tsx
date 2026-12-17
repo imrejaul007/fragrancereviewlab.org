@@ -48,19 +48,17 @@ export default function Page() {
           ))}
         </div>
       </form>
-      <h2>Country buyer checklists</h2>
+      <h2>Country research profiles</h2>
       <p>
-        {Object.keys(countryGuides).length} educational checklists. Check the
-        review status and scope before relying on a source.
+        {codes.length} dedicated market profiles, including {Object.keys(countryGuides).length} country buyer guide mappings. Profiles distinguish available records and reviewed guidance from research gaps.
       </p>
       {Object.entries(regions).map(([region, items]) => (
         <section key={region}>
           <h3>{region}</h3>
           <div className="inline">
             {items
-              .filter((c) => countryGuides[c])
               .map((c) => (
-                <Link key={c} href={'/guides/' + countryGuides[c]}>
+                <Link key={c} href={'/markets/' + c.toLowerCase()}>
                   {guideCountryNames.of(c)}
                 </Link>
               ))}

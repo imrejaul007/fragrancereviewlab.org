@@ -21,6 +21,8 @@ const checks = [
   ['/guides', 'educational guides'],
   ['/guides/ifra-certificate', 'Technical/editorial approval pending'],
   ['/coverage', '195'],
+  ['/markets/in', 'Fragrance supplier research in India'],
+  ['/markets/ss', 'Fragrance supplier research in South Sudan'],
   ['/guides/verified-purchase', 'Technical/editorial approval pending'],
   ['/guides/attar-roll-on-testing', 'Technical/editorial approval pending'],
   ['/research-protocols', 'Company credibility investigation'],
@@ -41,6 +43,12 @@ for (const [path, needle] of checks) {
     path + ' missing ' + needle + '; response excerpt: ' + body.slice(0, 600),
   );
 }
+for (const path of ['/markets/in', '/markets/ss', '/markets/in?sort=latest']) {
+  const res = await fetch(base+path);
+  assert.ok(res.ok,path);
+  assert.match(await res.text(), /<meta [^>]*name="robots"[^>]*noindex/,path+' must not be indexed yet');
+}
+assert.equal((await fetch(base+'/markets/zz')).status,404);
 const approved = await (await fetch(base + '/api/v1/guides')).json();
 assert.deepEqual(
   approved.guides,
@@ -49,8 +57,8 @@ assert.deepEqual(
 );
 const site = await (await fetch(base + '/sitemap.xml')).text();
 assert.ok(
-  !site.includes('/guides/ifra-certificate'),
-  'Draft guide must not enter sitemap',
+  !site.includes('/guides/ifra-certificate')&&!site.includes('/markets/'),
+  'Draft guides and evidence-empty markets must not enter sitemap',
 );
 const mcp = await fetch(base + '/api/mcp', {
   method: 'POST',
