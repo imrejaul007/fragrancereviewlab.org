@@ -218,5 +218,148 @@
     "status": "research lead — not assessed",
     "observed": "2026-12-14",
     "key": "ajmal"
+  },
+  {
+    "name": "Eurofins — perfume testing",
+    "website": "https://www.eurofins.com",
+    "source": "https://www.eurofins.com/en-ca/consumer-product-testing/cosmetics-and-personal-care/perfume-testing/",
+    "scope": "Canadian market service page describes perfume composition, stability and quality evaluation. Identify the specific laboratory, scope of accreditation, methods, specimen handling and actual service availability before commissioning tests.",
+    "status": "research lead — not assessed",
+    "observed": "2026-12-17",
+    "country": "CA",
+    "sourceType": "laboratory service catalogue",
+    "key": "eurofins-perfume-testing"
+  },
+  {
+    "name": "SGS — fragrance allergen testing",
+    "website": "https://www.sgs.com",
+    "source": "https://www.sgs.com/en-in/services/fragrance-allergen-testing-for-cosmetics-personal-and-household-care-products",
+    "scope": "India-market service page advertises fragrance allergen analysis for cosmetic and household products. Verify laboratory entity, accreditation scope, analytical method, detection limits and sample handling; no analytical result is established.",
+    "status": "research lead — not assessed",
+    "observed": "2026-12-17",
+    "country": "IN",
+    "sourceType": "laboratory service catalogue",
+    "key": "sgs-fragrance-testing"
+  },
+  {
+    "name": "Intertek — cosmetics testing",
+    "website": "https://www.intertek.com",
+    "source": "https://www.intertek.com/beauty-personal-care/cosmetics-testing/",
+    "scope": "Global service page describes testing of cosmetic products and materials. Exact regional laboratory, fragrance-specific method, accreditation scope and independent competency check remain necessary.",
+    "status": "research lead — not assessed",
+    "observed": "2026-12-17",
+    "country": null,
+    "sourceType": "laboratory service catalogue",
+    "key": "intertek-cosmetics-testing"
+  },
+  {
+    "name": "Verescence",
+    "website": "https://www.verescence.com",
+    "source": "https://www.verescence.com/en/news/verescence-realise-un-flacon-en-verre-a-double-ouverture-pour-la-favorite-de-jean-paul-gaultier/",
+    "scope": "Company announcement describes a glass fragrance bottle manufactured at its French Mers-les-Bains facility. Verify legal entity and SKU, neck dimensions, leakage, decoration and compatibility through purchase and controlled tests.",
+    "status": "research lead — not assessed",
+    "observed": "2026-12-17",
+    "country": "FR",
+    "sourceType": "packaging manufacturer product announcement",
+    "key": "verescence"
+  },
+  {
+    "name": "Anton Paar",
+    "website": "https://www.anton-paar.com",
+    "source": "https://www.anton-paar.com/in-en/products/industries/application/flavors-and-fragrances/",
+    "scope": "India-market application page describes instruments for physical measurements used in flavors and fragrances. Check model, calibration evidence, method suitability, repeatability, service and support; no measurement performance is independently verified.",
+    "status": "research lead — not assessed",
+    "observed": "2026-12-17",
+    "country": "IN",
+    "sourceType": "instrument manufacturer application catalogue",
+    "key": "anton-paar"
+  },
+  {
+    "name": "Aptar Beauty",
+    "website": "https://www.aptar.com",
+    "source": "https://www.aptar.com/en-us/beauty/fragrance-packaging",
+    "scope": "US-market catalogue presents fragrance pumps, sprays and samplers. Confirm exact seller, specifications, compatibility, dose consistency and leakage tests. Marketing listing does not establish quality.",
+    "status": "research lead — not assessed",
+    "observed": "2026-12-17",
+    "country": "US",
+    "sourceType": "packaging equipment catalogue",
+    "key": "aptar-beauty"
+  },
+  {
+    "name": "Berlin Packaging",
+    "website": "https://www.berlinpackaging.com",
+    "source": "https://www.berlinpackaging.com/perfume-fragrance-packaging/",
+    "scope": "Company catalogue lists bulk perfume containers, spray and roll-on packaging. Check individual supplier and product identity, dimensions, tolerances, material and independent compatibility tests.",
+    "status": "research lead — not assessed",
+    "observed": "2026-12-17",
+    "country": null,
+    "sourceType": "packaging supplier catalogue",
+    "key": "berlin-packaging"
+  },
+  {
+    "name": "Perfumers Apprentice",
+    "website": "https://shop.perfumersapprentice.com",
+    "source": "https://shop.perfumersapprentice.com/c-88-aroma-and-flavor-molecules.aspx",
+    "scope": "Supplier catalogue offers individual aroma and flavor molecules for professional formulation. Confirm entity, actual product and batch, purity, handling requirements and original technical documents before testing.",
+    "status": "research lead — not assessed",
+    "observed": "2026-12-17",
+    "country": null,
+    "sourceType": "perfumery materials catalogue",
+    "key": "perfumers-apprentice"
+  },
+  {
+    "name": "Pell Wall",
+    "website": "https://pellwall.com",
+    "source": "https://pellwall.com/pages/about-pell-wall",
+    "scope": "Supplier describes provision of ingredients in varied purchase quantities for perfumery and scented-product makers. Confirm legal seller, actual SKU, batch consistency, source documents and shipping experience.",
+    "status": "research lead — not assessed",
+    "observed": "2026-12-17",
+    "country": null,
+    "sourceType": "perfumery materials supplier description",
+    "key": "pell-wall"
+  },
+  {
+    "name": "Bulk Apothecary",
+    "website": "https://www.bulkapothecary.com",
+    "source": "https://www.bulkapothecary.com/fragrance-oils/",
+    "scope": "Supplier advertises wholesale fragrance oils for assorted craft and personal-care applications. Check exact formulation, target application, batch-linked documentation and independently sampled quality; no claims are verified.",
+    "status": "research lead — not assessed",
+    "observed": "2026-12-17",
+    "country": null,
+    "sourceType": "fragrance oil supplier catalogue",
+    "key": "bulk-apothecary"
+  },
+  {
+    "name": "Craftovator Studio",
+    "website": "https://www.craftovator.co.uk",
+    "source": "https://www.craftovator.co.uk/",
+    "scope": "UK-focused supplier site presents fragrance oils and candle and soap making supplies. Independently confirm operator, product version, batch documents, order and application-specific performance.",
+    "status": "research lead — not assessed",
+    "observed": "2026-12-17",
+    "country": "GB",
+    "sourceType": "fragrance and candle supplies catalogue",
+    "key": "craftovator"
+  },
+  {
+    "name": "The Flaming Candle",
+    "website": "https://www.theflamingcandle.com",
+    "source": "https://www.theflamingcandle.com/collections/comparable-fragrances",
+    "scope": "The catalogue presents fragrance oils intended primarily for candle making. Investigate exact product, intended application, actual purchase, documentation and reproducible wax-specific testing. No equivalence or trademark affiliation is inferred.",
+    "status": "research lead — not assessed",
+    "observed": "2026-12-17",
+    "country": null,
+    "sourceType": "candle fragrance supplier catalogue",
+    "key": "flaming-candle"
+  },
+  {
+    "name": "MakingCosmetics",
+    "website": "https://www.makingcosmetics.com",
+    "source": "https://production.makingcosmetics.com/fragrances?lang=en_US",
+    "scope": "Supplier fragrance category discusses materials intended for cosmetic and personal-care formulations. Verify the operating seller, current SKU and batch evidence; do not treat generic usage guidance as suitability for any specific formula.",
+    "status": "research lead — not assessed",
+    "observed": "2026-12-17",
+    "country": null,
+    "sourceType": "cosmetic ingredient catalogue",
+    "key": "makingcosmetics"
   }
 ]
