@@ -35,3 +35,7 @@ Nine further country drafts (125 total guides, 50 country checklists), revised K
 ## Country guide extension — 17 December 2026
 
 Eight more detailed country-specific buyer guide drafts from Austrian, Finnish, Czech, Greek, Bulgarian, Hungarian, Romanian and Croatian official identity sources plus applicable regional reference links. Current country guide map: 58. Current English draft guide inventory: 133. All new guides need independent local and editorial approval before indexing. These are educational research methods, not company investigations or actual product tests. 137 additional countries need original local guidance. Source links and applicability limits accompany each draft.
+
+## Additional European buyer research — 17 December 2026
+
+Eleven original draft guides added for EE, LV, LT, LU, MT, CY, SI, SK, NO, IS and LI. Official registry routes were identified using the European e-Justice directory; individual national portal access and current product-specific requirements remain subject to local verification. Each guide addresses a distinct purchasing or supply-chain question. Total: 69 country guides, 126 remaining; 144 total educational drafts. No supplier ratings, search volume, local regulatory approvals or independent editorial approvals were asserted. Draft indexing and feed gates remain unchanged.

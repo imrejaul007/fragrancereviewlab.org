@@ -56,5 +56,16 @@
   "BG": "bulgaria-fragrance-supplier-verification",
   "HU": "hungary-fragrance-supplier-verification",
   "RO": "romania-fragrance-supplier-verification",
-  "HR": "croatia-fragrance-supplier-verification"
+  "HR": "croatia-fragrance-supplier-verification",
+  "EE": "estonia-fragrance-supplier-verification",
+  "LV": "latvia-fragrance-supplier-verification",
+  "LT": "lithuania-fragrance-supplier-verification",
+  "LU": "luxembourg-fragrance-supplier-verification",
+  "MT": "malta-fragrance-supplier-verification",
+  "CY": "cyprus-fragrance-supplier-verification",
+  "SI": "slovenia-fragrance-supplier-verification",
+  "SK": "slovakia-fragrance-supplier-verification",
+  "NO": "norway-fragrance-supplier-verification",
+  "IS": "iceland-fragrance-supplier-verification",
+  "LI": "liechtenstein-fragrance-supplier-verification"
 }

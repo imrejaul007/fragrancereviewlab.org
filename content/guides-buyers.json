@@ -1802,5 +1802,254 @@
     "status": "draft educational guidance",
     "version": "1.0",
     "updated": "2026-12-17"
+  },
+  {
+    "slug": "estonia-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Estonia",
+    "category": "Country buyer research",
+    "summary": "Buyer due diligence for online perfume sellers and cross-border dispatch in Estonia. Use the official identity route and investigate the actual transaction and product separately.",
+    "method": "Ask for the registry code of the contracting entity and compare it with the e-Business Register entry, invoice and returns counterparty. For a webshop claiming local manufacture, distinguish its registered office from the actual blending and filling site. Ask which entity handles a cross-border return and whether the dispatched lot is the same as the sample. For an alcohol-based finished perfume, record the actual bottle, batch and transport classification separately from the concentrate.",
+    "limits": "The register reference is an identity research starting point, not a product quality finding, manufacturing audit or regulatory approval. National register links were identified through the European e-Justice portal; direct access, current procedures, local product rules and language need independent local review. No company or sample was investigated.",
+    "question": "Does Estonian e-residency or registration prove local manufacture?",
+    "answer": "No. Verify the production facility and lot separately from the registered entity.",
+    "sources": [
+      {
+        "title": "European e-Justice — official national register directory",
+        "url": "https://e-justice.europa.eu/topics/registers-business-insolvency-land/business-registers-search-company-eu/general-information-find-company_en"
+      },
+      {
+        "title": "Estonian e-Business Register",
+        "url": "https://ariregister.rik.ee/eng"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-17"
+  },
+  {
+    "slug": "latvia-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Latvia",
+    "category": "Country buyer research",
+    "summary": "Buyer due diligence for wholesale fragrance compounds and repacking in Latvia. Use the official identity route and investigate the actual transaction and product separately.",
+    "method": "Request the Latvian registered entity and compare it with the Enterprise Register route identified by the EU portal. Establish whether a Riga-area seller is the original compounder or a repacker. Match the supplier code, repacked lot and original manufacturer reference; ask how traceability is maintained when one bulk drum is split. Compare quotations by net mass and record the condition of the received container.",
+    "limits": "The register reference is an identity research starting point, not a product quality finding, manufacturing audit or regulatory approval. National register links were identified through the European e-Justice portal; direct access, current procedures, local product rules and language need independent local review. No company or sample was investigated.",
+    "question": "Does a repacker's registration prove the origin of the compound?",
+    "answer": "No. Ask for the original manufacturer's batch linkage and the repacking records.",
+    "sources": [
+      {
+        "title": "European e-Justice — official national register directory",
+        "url": "https://e-justice.europa.eu/topics/registers-business-insolvency-land/business-registers-search-company-eu/general-information-find-company_en"
+      },
+      {
+        "title": "Register of Enterprises of Latvia",
+        "url": "https://www.ur.gov.lv/en/"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-17"
+  },
+  {
+    "slug": "lithuania-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Lithuania",
+    "category": "Country buyer research",
+    "summary": "Buyer due diligence for private-label perfume and packaging contracts in Lithuania. Use the official identity route and investigate the actual transaction and product separately.",
+    "method": "Use the legal person code or name to identify the contractual party in the register of legal persons. Obtain a suitable extract where needed under the applicable access conditions. For private label orders, distinguish the formula owner, filling contractor and bottle supplier. Record the approved packaging specification, batch coding and remedy for leakage or mismatched labels. Compare the finished sample with the agreed specification rather than a marketing photograph.",
+    "limits": "The register reference is an identity research starting point, not a product quality finding, manufacturing audit or regulatory approval. National register links were identified through the European e-Justice portal; direct access, current procedures, local product rules and language need independent local review. No company or sample was investigated.",
+    "question": "Can a company extract verify a private-label perfume formula?",
+    "answer": "No. It identifies the entity; formula rights, specifications and lot evidence require separate checks.",
+    "sources": [
+      {
+        "title": "European e-Justice — official national register directory",
+        "url": "https://e-justice.europa.eu/topics/registers-business-insolvency-land/business-registers-search-company-eu/general-information-find-company_en"
+      },
+      {
+        "title": "Lithuanian Centre of Registers",
+        "url": "https://www.registrucentras.lt"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-17"
+  },
+  {
+    "slug": "luxembourg-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Luxembourg",
+    "category": "Country buyer research",
+    "summary": "Buyer due diligence for cross-border fragrance distribution and invoicing in Luxembourg. Use the official identity route and investigate the actual transaction and product separately.",
+    "method": "Search the Trade and Companies Register using the invoicing entity's name or number. Some filed documents require login. Where a distributor uses a Luxembourg office but stock ships from another market, ask which company owns the goods and handles complaints. Record delivery basis, currency, net quantity and actual dispatch location. Separate the product's declared manufacturing origin from the invoicing jurisdiction.",
+    "limits": "The register reference is an identity research starting point, not a product quality finding, manufacturing audit or regulatory approval. National register links were identified through the European e-Justice portal; direct access, current procedures, local product rules and language need independent local review. No company or sample was investigated.",
+    "question": "Does a Luxembourg invoice establish the origin of a fragrance?",
+    "answer": "No. Check the actual manufacturing site and batch provenance.",
+    "sources": [
+      {
+        "title": "European e-Justice — official national register directory",
+        "url": "https://e-justice.europa.eu/topics/registers-business-insolvency-land/business-registers-search-company-eu/general-information-find-company_en"
+      },
+      {
+        "title": "Luxembourg Business Registers",
+        "url": "https://www.lbr.lu"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-17"
+  },
+  {
+    "slug": "malta-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Malta",
+    "category": "Country buyer research",
+    "summary": "Buyer due diligence for perfume importers and retail sample orders in Malta. Use the official identity route and investigate the actual transaction and product separately.",
+    "method": "Use Company Search by name or registration number and compare the result with the seller's written invoice. If a retailer claims exclusive distribution, request evidence of the brand relationship rather than inferring it from registration. For island deliveries, compare written freight, packaging and replacement terms with the actual sample transaction. Record any damaged seals and ask for a lot-matched replacement before drawing conclusions.",
+    "limits": "The register reference is an identity research starting point, not a product quality finding, manufacturing audit or regulatory approval. National register links were identified through the European e-Justice portal; direct access, current procedures, local product rules and language need independent local review. No company or sample was investigated.",
+    "question": "Does a Malta company number establish authorized brand distribution?",
+    "answer": "No. Obtain evidence of the brand relationship and independently verify the purchased item.",
+    "sources": [
+      {
+        "title": "European e-Justice — official national register directory",
+        "url": "https://e-justice.europa.eu/topics/registers-business-insolvency-land/business-registers-search-company-eu/general-information-find-company_en"
+      },
+      {
+        "title": "Malta Business Registry",
+        "url": "https://mbr.mt/"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-17"
+  },
+  {
+    "slug": "cyprus-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Cyprus",
+    "category": "Country buyer research",
+    "summary": "Buyer due diligence for fragrance importers and trading names in Cyprus. Use the official identity route and investigate the actual transaction and product separately.",
+    "method": "Use the registrar search described by the European e-Justice portal to compare the name or registration number of the invoicing organisation. Distinguish a trade name from the legal party responsible for payment and returns. For perfume imports, identify the importer, finished product and lot; ask for separate documentation when buying raw concentrate. Keep the applicable market and product classification explicit rather than assuming one regulatory route covers every territory or product.",
+    "limits": "The register reference is an identity research starting point, not a product quality finding, manufacturing audit or regulatory approval. National register links were identified through the European e-Justice portal; direct access, current procedures, local product rules and language need independent local review. No company or sample was investigated.",
+    "question": "Can a trading-name search establish perfume compliance?",
+    "answer": "No. It helps identify the seller; the exact product and applicable jurisdiction need separate assessment.",
+    "sources": [
+      {
+        "title": "European e-Justice — official national register directory",
+        "url": "https://e-justice.europa.eu/topics/registers-business-insolvency-land/business-registers-search-company-eu/general-information-find-company_en"
+      },
+      {
+        "title": "European e-Justice — Cyprus registrar guidance",
+        "url": "https://e-justice.europa.eu/topics/registers-business-insolvency-land/business-registers-eu-countries/cy_en?action=pdf"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-17"
+  },
+  {
+    "slug": "slovenia-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Slovenia",
+    "category": "Country buyer research",
+    "summary": "Buyer due diligence for candle fragrance and wax melt suppliers in Slovenia. Use the official identity route and investigate the actual transaction and product separately.",
+    "method": "Compare the invoicing entity with the Slovenian Business Register and clarify whether a supplier sells finished wax melts or fragrance concentrate. Request the exact oil specification and relevant classification information. For controlled performance comparisons, keep wax, fragrance loading and cure conditions consistent under a qualified test protocol. Record the actual lot and do not treat a raw oil document as the finished mixture's classification.",
+    "limits": "The register reference is an identity research starting point, not a product quality finding, manufacturing audit or regulatory approval. National register links were identified through the European e-Justice portal; direct access, current procedures, local product rules and language need independent local review. No company or sample was investigated.",
+    "question": "Does a supplier registration prove candle performance?",
+    "answer": "No. Evaluate the specific fragrance and wax system under controlled conditions.",
+    "sources": [
+      {
+        "title": "European e-Justice — official national register directory",
+        "url": "https://e-justice.europa.eu/topics/registers-business-insolvency-land/business-registers-search-company-eu/general-information-find-company_en"
+      },
+      {
+        "title": "AJPES Slovenian Business Register",
+        "url": "https://www.ajpes.si/prs/Default.asp?language=english"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-17"
+  },
+  {
+    "slug": "slovakia-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Slovakia",
+    "category": "Country buyer research",
+    "summary": "Buyer due diligence for soap fragrance and bulk supplier claims in Slovakia. Use the official identity route and investigate the actual transaction and product separately.",
+    "method": "Use the national register link provided by European e-Justice to identify the invoicing company; confirm current access through the official portal. Ask whether the material is a raw compound or a finished cosmetic. For soap fragrance, obtain the intended-use specification and batch-specific documentation; compare the retained sample and delivered lot, and investigate differences in appearance or scent without inferring chemical composition from smell.",
+    "limits": "The register reference is an identity research starting point, not a product quality finding, manufacturing audit or regulatory approval. National register links were identified through the European e-Justice portal; direct access, current procedures, local product rules and language need independent local review. No company or sample was investigated.",
+    "question": "Does a Slovak business entry prove suitability for soap?",
+    "answer": "No. Match the exact formulation and intended use to appropriate evidence and qualified assessment.",
+    "sources": [
+      {
+        "title": "European e-Justice — official national register directory",
+        "url": "https://e-justice.europa.eu/topics/registers-business-insolvency-land/business-registers-search-company-eu/general-information-find-company_en"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-17"
+  },
+  {
+    "slug": "norway-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Norway",
+    "category": "Country buyer research",
+    "summary": "Buyer due diligence for imported home fragrance and landed costs in Norway. Use the official identity route and investigate the actual transaction and product separately.",
+    "method": "Use the register route identified by European e-Justice to match the seller's organisation identity with the invoice. Distinguish Norwegian stock from direct foreign dispatch. Request a written delivered-cost breakdown and confirm who is responsible for clearance, returns and damaged parcels. For diffuser or room fragrance, record the actual formulation and relevant safety information; obtain local advice rather than assuming EU customs or cosmetic procedures apply unchanged.",
+    "limits": "The register reference is an identity research starting point, not a product quality finding, manufacturing audit or regulatory approval. National register links were identified through the European e-Justice portal; direct access, current procedures, local product rules and language need independent local review. No company or sample was investigated.",
+    "question": "Does a Norwegian registered seller guarantee domestic dispatch?",
+    "answer": "No. Verify the fulfillment location and written delivery responsibilities.",
+    "sources": [
+      {
+        "title": "European e-Justice — official national register directory",
+        "url": "https://e-justice.europa.eu/topics/registers-business-insolvency-land/business-registers-search-company-eu/general-information-find-company_en"
+      },
+      {
+        "title": "Brønnøysund Register Centre",
+        "url": "https://www.brreg.no"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-17"
+  },
+  {
+    "slug": "iceland-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Iceland",
+    "category": "Country buyer research",
+    "summary": "Buyer due diligence for small-batch perfume imports and sample transport in Iceland. Use the official identity route and investigate the actual transaction and product separately.",
+    "method": "Start from the official register route listed by European e-Justice and confirm the current enterprise lookup with the authority. Match the contractual seller and invoice, then identify the actual dispatch location and carrier acceptance for the specific fragrance. For a small-batch order, record net quantity, shipping costs, packaging condition and batch identifiers. Confirm local import and product rules separately before scaling.",
+    "limits": "The register reference is an identity research starting point, not a product quality finding, manufacturing audit or regulatory approval. National register links were identified through the European e-Justice portal; direct access, current procedures, local product rules and language need independent local review. No company or sample was investigated.",
+    "question": "Does a successful sample shipment establish that bulk fragrance shipments are permitted?",
+    "answer": "No. Recheck classification, packaging, carrier acceptance and applicable import obligations for the larger shipment.",
+    "sources": [
+      {
+        "title": "European e-Justice — official national register directory",
+        "url": "https://e-justice.europa.eu/topics/registers-business-insolvency-land/business-registers-search-company-eu/general-information-find-company_en"
+      },
+      {
+        "title": "Iceland Revenue and Customs — register route listed by European e-Justice",
+        "url": "https://www.rsk.is/english/individuals/"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-17"
+  },
+  {
+    "slug": "liechtenstein-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Liechtenstein",
+    "category": "Country buyer research",
+    "summary": "Buyer due diligence for brand ownership and contract manufacturing in Liechtenstein. Use the official identity route and investigate the actual transaction and product separately.",
+    "method": "Use the commercial register search to identify the legal entity behind a fragrance brand. Compare the contract and invoice with the registered name, then ask which facility manufactures the oil or fills the perfume and which company owns the formula. For outsourced production, request lot linkage and written acceptance criteria for the exact product. Do not infer manufacturing country from the registered office.",
+    "limits": "The register reference is an identity research starting point, not a product quality finding, manufacturing audit or regulatory approval. National register links were identified through the European e-Justice portal; direct access, current procedures, local product rules and language need independent local review. No company or sample was investigated.",
+    "question": "Does a Liechtenstein brand registration prove local fragrance production?",
+    "answer": "No. Establish the actual manufacturing role and site with product-specific records.",
+    "sources": [
+      {
+        "title": "European e-Justice — official national register directory",
+        "url": "https://e-justice.europa.eu/topics/registers-business-insolvency-land/business-registers-search-company-eu/general-information-find-company_en"
+      },
+      {
+        "title": "Liechtenstein Commercial Register",
+        "url": "https://handelsregister.li/cr-portal/suche/suche.xhtml"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-17"
   }
 ]
