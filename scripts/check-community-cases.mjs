@@ -1,0 +1,35 @@
+import pg from 'pg';
+import assert from 'node:assert/strict';
+import {signalColumns,openCase,updateCase,checkModeration} from '../lib/moderation-cases.mjs';
+const u=new URL(process.env.DATABASE_URL??'');
+if(process.env.FRL_TEST_DB!=='isolated'||!['localhost','127.0.0.1'].includes(u.hostname)||u.pathname!=='/fragrance_review_lab'||u.username!=='fragrance_review_lab_app')throw Error('Disposable runtime fixture only');
+const db=new pg.Client({connectionString:process.env.DATABASE_URL});await db.connect();
+try{
+ await db.query('BEGIN');
+ const {rows:[a,b,e,r,r2]}=await db.query("INSERT INTO accounts(email,display_name,password_hash,role) VALUES('case-a@example.invalid','A','unused','consumer'),('case-b@example.invalid','B','unused','consumer'),('case-editor@example.invalid','Editor','unused','editor'),('case-reviewer@example.invalid','Reviewer','unused','reviewer'),('case-reviewer2@example.invalid','Reviewer2','unused','reviewer') RETURNING id");
+ const {rows:[company]}=await db.query("INSERT INTO records(kind,slug,title,summary,body,author_id,reviewer_id,status,published_at) VALUES('company','case-fixture','Fixture','Fixture','Fixture',$1,$2,'published',now()) RETURNING id",[e.id,r.id]);
+ const {rows:[s,t]}=await db.query("INSERT INTO submissions(account_id,record_id,kind,rating,body) VALUES($1,$3,'review',4,'Synthetic case review for test only.'),($2,$3,'review',4,'  SYNTHETIC  case review for test only. ') RETURNING id",[a.id,b.id,company.id]);
+ const {rows:[signals]}=await db.query('SELECT '+signalColumns+' FROM submissions s WHERE s.id=$1',[s.id]);
+ assert.deepEqual(signals,{duplicate_text:1,window_count:2});
+ assert.equal(await checkModeration(db,s.id,r.id),'review');
+ const reason='Synthetic private case for checking the original facts.';
+ await assert.rejects(openCase(db,e.id,{submission:s.id,reason}),/Independent/);
+ const caseId=await openCase(db,r.id,{submission:s.id,reason});
+ await assert.rejects(openCase(db,r.id,{submission:s.id,reason}),/already exists/);
+ await assert.rejects(checkModeration(db,s.id,r.id),/Resolve the open case/);
+ const note='Synthetic reviewer checked the facts and permitted reply.';
+ const event={case:caseId,status:'investigating',note,independent:'on'};
+ await updateCase(db,r.id,event);
+ await updateCase(db,r.id,{...event,status:'awaiting-evidence'});
+ await updateCase(db,r.id,{...event,status:'resolved'});
+ assert.equal(await checkModeration(db,s.id,r.id),'review');
+ await assert.rejects(updateCase(db,r.id,{...event,status:'reopened'}),/different eligible reviewer/);
+ await updateCase(db,r2.id,{...event,status:'reopened'});
+ await assert.rejects(checkModeration(db,s.id,r.id),/Resolve the open case/);
+ await db.query("INSERT INTO reviewer_recusals(reviewer_id,company_id) VALUES($1,$2)",[r2.id,company.id]);
+ await assert.rejects(updateCase(db,r2.id,{...event,status:'resolved'}),/Independent/);
+ await updateCase(db,r.id,{...event,status:'resolved'});
+ assert.equal((await db.query('SELECT status FROM submissions WHERE id=$1',[s.id])).rows[0].status,'pending');
+ assert.equal((await db.query('SELECT status FROM submissions WHERE id=$1',[t.id])).rows[0].status,'pending');
+ console.log('Review prompts, case authorization, reopen safeguards and moderation gate passed.');
+}finally{await db.query('ROLLBACK');await db.end()}

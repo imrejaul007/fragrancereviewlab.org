@@ -1,4 +1,5 @@
 import { queue, type Filters } from './queue';
+import { signalColumns } from '../../lib/moderation-cases.mjs';
 import { redirect } from 'next/navigation';
 import { user } from '../../lib/auth';
 import { sections, categories } from '../../lib/catalog';
@@ -30,7 +31,7 @@ export default async function Admin({
           p,
           'submissions',
           'submissions',
-          "SELECT s.id,s.kind,s.rating,s.body,s.share_text,s.account_id,r.title FROM submissions s JOIN records r ON r.id=s.record_id WHERE s.status='pending' ORDER BY s.created_at,s.id",
+          `SELECT s.id,s.kind,s.rating,s.body,s.share_text,s.account_id,r.title,${signalColumns} FROM submissions s JOIN records r ON r.id=s.record_id WHERE s.status='pending' ORDER BY s.created_at,s.id`,
         )
       : { items: [], nav: null };
   return (
@@ -41,7 +42,7 @@ export default async function Admin({
       </p>
       <a href="/admin/metrics">Aggregate measurements</a> ·{' '}
       {me.role === 'reviewer' && (
-        <a href="/admin/decisions">Corrections, withdrawals and verification</a>
+        <><a href="/admin/decisions">Corrections, withdrawals and verification</a> · <a href="/admin/cases">Review integrity and disputes</a></>
       )}
       <p>
         <a href="/admin/content">Educational content approval</a> ·{' '}
@@ -197,6 +198,7 @@ export default async function Admin({
               </h3>
               <p>{r.body}</p>
               <p>{r.rating ?? 'No rating'}</p>
+              <p><a href={'/admin/cases?id='+r.id}>Inspect private case</a>{r.kind==='review'&&` · Identical text: ${r.duplicate_text} other accounts · ${r.window_count} reviews in the 48-hour window (prompts only)`}</p>
               {r.share_text && (
                 <p className="notice">
                   The author allows this review text on other sites. Check it
@@ -207,6 +209,7 @@ export default async function Admin({
                 <form action={moderate}>
                   <input type="hidden" name="id" value={r.id} />
                   <input type="hidden" name="type" value="submission" />
+                  {r.kind==='review'&&<label><input type="checkbox" name="reviewChecked" required/> I reviewed the integrity prompts, context and original evidence; signals alone do not prove fraud.</label>}
                   {r.kind === 'response' && (
                     <label>
                       Verified representative case reference

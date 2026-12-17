@@ -54,6 +54,7 @@ jobs:
           test "$(docker exec "$PG_CONTAINER" psql -XAt -U fragrance_review_lab_app -d fragrance_review_lab -c "SELECT count(*) FROM accounts WHERE email='legacy-fixture@example.invalid'")" = 1
           FRL_TEST_DB=isolated DATABASE_URL=postgresql://fragrance_review_lab_app:test-only@localhost:5432/fragrance_review_lab node scripts/check-source-observations.mjs
           FRL_TEST_DB=isolated DATABASE_URL=postgresql://fragrance_review_lab_app:test-only@localhost:5432/fragrance_review_lab node --experimental-strip-types scripts/check-laboratory.mjs
+          FRL_TEST_DB=isolated DATABASE_URL=postgresql://fragrance_review_lab_app:test-only@localhost:5432/fragrance_review_lab node scripts/check-community-cases.mjs
       - run: FRL_TEST_DB=isolated node scripts/check-feed.mjs
       - run: npm test
       - run: npm run build

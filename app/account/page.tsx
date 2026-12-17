@@ -33,6 +33,7 @@ export default async function Account({
           {me.role !== 'consumer' && (
             <Link href="/admin">Editorial workspace</Link>
           )}
+          <p><Link href="/account/submissions">Track your reviews, replies, corrections and complaint cases</Link></p>
           <h2>Review text sharing</h2>
           <p>
             Stopping sharing removes your text from future API and widget

@@ -1,6 +1,7 @@
 'use server';
 import { disclosures } from '../lib/disclosures.mjs';
 import { verifyReport } from '../lib/investigations';
+import { checkModeration } from '../lib/moderation-cases.mjs';
 import { redirect } from 'next/navigation';
 import { query, transaction } from '../lib/db';
 import {
@@ -221,6 +222,10 @@ export async function moderate(f: FormData) {
   if (decision === 'publish' && process.env.PUBLICATION_ENABLED !== 'true')
     go('/admin', 'Publication disabled pending governance launch gates.');
   await transaction(async (c) => {
+    if(type==='submission') {
+      const kind=await checkModeration(c,id,me.id);
+      if(kind==='review' && f.get('reviewChecked')!=='on') throw Error('Confirm review integrity and evidence checks.');
+    }
     if (decision === 'publish') {
       if (!disclosures().governance)
         throw Error('Governance approval required');
