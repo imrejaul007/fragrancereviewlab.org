@@ -27,6 +27,8 @@ async function main() {
       has_table_privilege(current_user,'public.evidence_files','UPDATE,DELETE,TRUNCATE') AS evidence_file_change,
       has_table_privilege(current_user,'public.submission_cases','UPDATE,DELETE,TRUNCATE') AS case_change,
       has_table_privilege(current_user,'public.case_events','UPDATE,DELETE,TRUNCATE') AS case_event_change,
+      has_table_privilege(current_user,'public.catalogue_assertions','UPDATE,DELETE,TRUNCATE') AS catalogue_change,
+      has_table_privilege(current_user,'public.catalogue_decisions','UPDATE,DELETE,TRUNCATE') AS catalogue_decision_change,
       has_table_privilege(current_user,'public.records','SELECT,INSERT,UPDATE') AS record_access
       FROM pg_roles WHERE rolname=current_user`);
     assert.equal(role.database,'fragrance_review_lab','wrong database');
@@ -34,7 +36,7 @@ async function main() {
     assert.match(expectedRole,/^[a-z_][a-z0-9_]{2,62}$/,'invalid expected runtime role');
     assert.equal(role.role,expectedRole,'wrong runtime role');
     for (const key of ['rolsuper','rolcreatedb','rolcreaterole','rolreplication','rolbypassrls','role_member',
-      'schema_create','temporary','owner_member','migration_write','audit_change','decision_change','observation_change','source_decision_change','measurement_change','measurement_decision_change','evidence_file_change','case_change','case_event_change'])
+      'schema_create','temporary','owner_member','migration_write','audit_change','decision_change','observation_change','source_decision_change','measurement_change','measurement_decision_change','evidence_file_change','case_change','case_event_change','catalogue_change','catalogue_decision_change'])
       assert.equal(role[key],false,'unexpected privilege: '+key);
     const applied = (await db.query('SELECT name,checksum FROM frl_migrations ORDER BY name')).rows;
     assert.ok(schemaMatches(migrationManifest(),applied),'migration manifest mismatch');
@@ -48,7 +50,7 @@ async function main() {
       account_tokens:['INSERT','UPDATE','DELETE'], record_changes:['INSERT'],
       moderation_checks:['INSERT'], reviewer_recusals:['INSERT'],
       daily_metrics:['INSERT','UPDATE'], investigation_reports:['INSERT'],
-      guide_decisions:['INSERT'], source_observations:['INSERT'], source_decisions:['INSERT'], lab_measurements:['INSERT'], lab_measurement_decisions:['INSERT'], evidence_files:['INSERT'], submission_cases:['INSERT'], case_events:['INSERT'], frl_migrations:[], visible_records:[], visible_assessments:[]
+      guide_decisions:['INSERT'], source_observations:['INSERT'], source_decisions:['INSERT'], lab_measurements:['INSERT'], lab_measurement_decisions:['INSERT'], evidence_files:['INSERT'], submission_cases:['INSERT'], case_events:['INSERT'], catalogue_assertions:['INSERT'], catalogue_decisions:['INSERT'], current_catalogue_assertions:[], frl_migrations:[], visible_records:[], visible_assessments:[]
     };
     for (const [table,permissions] of Object.entries(writes)) {
       for (const permission of ['SELECT',...permissions]) {

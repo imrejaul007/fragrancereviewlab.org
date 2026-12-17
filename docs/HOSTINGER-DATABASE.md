@@ -78,3 +78,5 @@ On 17 December 2026 the server's web console showed /opt/fragrance-review-lab, r
 
 ## Reproducible release package
 See [Hostinger release and encrypted backup](HOSTINGER-RELEASE.md) for image staging, verified backup and separate recovery requirements. The app-only compose and backup timer examples have not been applied to the host.
+
+Migration 017 extends the private catalogue, including the current-only view. Apply the complete immutable migration manifest and runtime grant script, then verify the exact current migration count and new relation privileges using scripts/verify-vps-database.mjs. Do not assume that the existing six-migration production image has been upgraded.

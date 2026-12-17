@@ -46,7 +46,7 @@ export default async function Admin({
       )}
       <p>
         <a href="/admin/content">Educational content approval</a> ·{' '}
-        <a href="/admin/leads">Company research leads</a>
+        <a href="/admin/leads">Company research leads</a> · <a href="/admin/catalogue">Entity and product catalogue</a>
       </p>
       <p>
         <a href="/admin/backlog">Research collection backlog</a> ·{' '}

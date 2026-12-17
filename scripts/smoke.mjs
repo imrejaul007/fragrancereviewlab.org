@@ -130,4 +130,4 @@ const privateLab = await fetch(base + '/admin/measurements',{redirect:'manual'})
 const privateVault = await fetch(base+'/admin/vault',{redirect:'manual'});assert.ok([303,307,308].includes(privateVault.status));
 assert.equal((await fetch(base+'/api/admin/evidence-files/1')).status,404);
 
-for(const path of ['/admin/cases','/account/submissions'])assert.ok([303,307,308].includes((await fetch(base+path,{redirect:'manual'})).status));
+for(const path of ['/admin/cases','/admin/catalogue','/account/submissions'])assert.ok([303,307,308].includes((await fetch(base+path,{redirect:'manual'})).status));
