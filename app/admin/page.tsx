@@ -52,7 +52,8 @@ export default async function Admin({
         <a href="/admin/evidence">Private source evidence register</a>
       </p>
       <p>
-        <a href="/admin/research">Sample custody and credibility assessments</a>
+        <a href="/admin/research">Sample custody and credibility assessments</a> ·{' '}
+        <a href="/admin/measurements">Laboratory measurements</a>
       </p>
       <p>
         Role: {me.role}. Publication is{' '}

@@ -124,3 +124,5 @@ console.log('Portal, buyer checklist and private readiness checks passed');
 
 const privateEvidence = await fetch(base + '/admin/evidence', {redirect:'manual'});
 assert.ok([303,307,308].includes(privateEvidence.status),'Anonymous source register access denied');
+
+const privateLab = await fetch(base + '/admin/measurements',{redirect:'manual'});assert.ok([303,307,308].includes(privateLab.status),'Anonymous laboratory access denied');

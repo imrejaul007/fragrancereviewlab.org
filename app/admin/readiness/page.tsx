@@ -32,6 +32,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Fil
   const [counts] = await query(`SELECT
     (SELECT count(*) FROM samples) samples,
     (SELECT count(*) FROM source_observations) observations,
+    (SELECT count(*) FROM lab_measurements) measurements,
     (SELECT count(*) FROM source_decisions WHERE stage='review') source_reviews,
     (SELECT count(*) FROM investigation_reports) reports,
     (SELECT count(*) FROM visible_records) published,
@@ -93,6 +94,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Fil
             {counts.suppressed} records hidden by unavailable dependencies · {counts.scores} assessments marked published · {counts.submissions} pending
             submissions
           </p>
+          <p>{counts.measurements} private measured results · <Link href="/admin/measurements">Laboratory workspace</Link></p>
           <p>{counts.observations} private source observations · {counts.source_reviews} initial decisions (not public findings)</p>
           <Link href="/admin/research">Review samples</Link> · <Link href="/admin/evidence">Inspect source observations</Link>
         </article>

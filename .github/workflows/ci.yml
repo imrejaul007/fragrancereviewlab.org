@@ -41,11 +41,19 @@ jobs:
           if docker exec -i "$PG_CONTAINER" psql -X -U frl -d postgres < scripts/vps-create-database.sql; then
             echo "Existing database guard failed"; exit 1
           fi
+          # Simulate the older deployed 001–006 baseline without a migration ledger.
+          for migration in db/00[1-6]_*.sql; do
+            docker exec -i "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U fragrance_review_lab_owner -d fragrance_review_lab < "$migration"
+          done
+          docker exec "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U fragrance_review_lab_owner -d fragrance_review_lab -c "INSERT INTO accounts(email,display_name,password_hash,role) VALUES('legacy-fixture@example.invalid','Legacy fixture','unused','consumer')"
           DATABASE_URL=postgresql://fragrance_review_lab_owner:test-only@localhost:5432/fragrance_review_lab npm run migrate
           DATABASE_URL=postgresql://fragrance_review_lab_owner:test-only@localhost:5432/fragrance_review_lab npm run migrate
           docker exec -i "$PG_CONTAINER" psql -X -U fragrance_review_lab_owner -d fragrance_review_lab < scripts/vps-runtime-grants.sql
           DATABASE_URL=postgresql://fragrance_review_lab_app:test-only@localhost:5432/fragrance_review_lab node scripts/verify-vps-database.mjs
+          DATABASE_URL=postgresql://fragrance_review_lab_app:test-only@localhost:5432/fragrance_review_lab node scripts/inspect-existing-vps-db.mjs
+          test "$(docker exec "$PG_CONTAINER" psql -XAt -U fragrance_review_lab_app -d fragrance_review_lab -c "SELECT count(*) FROM accounts WHERE email='legacy-fixture@example.invalid'")" = 1
           FRL_TEST_DB=isolated DATABASE_URL=postgresql://fragrance_review_lab_app:test-only@localhost:5432/fragrance_review_lab node scripts/check-source-observations.mjs
+          FRL_TEST_DB=isolated DATABASE_URL=postgresql://fragrance_review_lab_app:test-only@localhost:5432/fragrance_review_lab node --experimental-strip-types scripts/check-laboratory.mjs
       - run: FRL_TEST_DB=isolated node scripts/check-feed.mjs
       - run: npm test
       - run: npm run build

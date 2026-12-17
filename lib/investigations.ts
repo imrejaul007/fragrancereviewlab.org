@@ -81,4 +81,6 @@ export async function verifyReport(
   );
   if (!result.rowCount)
     throw Error('An eligible sample and separate reviewer are required.');
+  const pending = await c.query(`SELECT 1 FROM lab_measurements m WHERE m.report_id=$1 AND coalesce((SELECT d.outcome FROM lab_measurement_decisions d WHERE d.measurement_id=m.id ORDER BY d.id DESC LIMIT 1),'pending')<>'source-confirmed' LIMIT 1`,[record]);
+  if(pending.rowCount) throw Error('All attached measurements must have a current independent source confirmation.');
 }
