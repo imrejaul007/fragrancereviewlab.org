@@ -58,6 +58,43 @@ jobs:
       - run: FRL_TEST_DB=isolated node scripts/check-feed.mjs
       - run: npm test
       - run: npm run build
+      - name: Build and test non-root release image
+        run: |
+          docker build --build-arg PUBLIC_ORIGIN=http://localhost:3300 --build-arg FRL_RELEASE_SHA="$GITHUB_SHA" -t frl-ci-release .
+          test "$(docker run --rm frl-ci-release id -u)" != 0
+          test "$(docker image inspect -f '{{index .Config.Labels "org.opencontainers.image.revision"}}' frl-ci-release)" = "$GITHUB_SHA"
+          docker run --rm --network host -e DATABASE_URL=postgresql://fragrance_review_lab_app:test-only@localhost:5432/fragrance_review_lab frl-ci-release node scripts/verify-vps-database.mjs
+          docker run --rm -d --name frl-ci-release --network host -e PORT=3300 -e DATABASE_URL=postgresql://fragrance_review_lab_app:test-only@localhost:5432/fragrance_review_lab -e SESSION_SECRET=ci-only-not-a-production-secret-123456 frl-ci-release
+          trap 'docker rm -f frl-ci-release >/dev/null 2>&1 || true' EXIT
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:3300/api/health; then break; fi
+            sleep 1
+          done
+          PUBLIC_ORIGIN=http://localhost:3300 node scripts/check-public.mjs
+      - name: Rehearse encrypted backup on isolated Docker fixture
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y age
+          tmp=$(mktemp -d)
+          container=frl-ci-backup-fixture
+          trap 'docker rm -f "$container" >/dev/null 2>&1 || true; rm -rf "$tmp"' EXIT
+          docker run -d --name "$container" --label com.docker.compose.project=fragrance-review-lab -e POSTGRES_USER=frl -e POSTGRES_DB=fragrance_review_lab -e POSTGRES_PASSWORD=test-only postgres:16
+          for i in $(seq 1 60); do
+            if docker exec "$container" pg_isready -h 127.0.0.1 -U frl -d fragrance_review_lab; then break; fi
+            sleep 1
+          done
+          docker exec "$container" psql -X -v ON_ERROR_STOP=1 -U frl -d fragrance_review_lab -c "CREATE TABLE backup_fixture(value text); INSERT INTO backup_fixture VALUES('disposable test only');"
+          age-keygen -o "$tmp/ci-key" 2>/dev/null
+          mkdir -m 700 "$tmp/backups"
+          export FRL_DB_CONTAINER="$container" FRL_BACKUP_DIR="$tmp/backups" FRL_BACKUP_RECIPIENT="$(age-keygen -y "$tmp/ci-key")"
+          bash scripts/backup-existing-vps.sh
+          test "$(find "$tmp/backups" -name '*.dump.age' | wc -l)" = 1
+          (cd "$tmp/backups" && sha256sum -c -- *.sha256)
+          test "$(find "$tmp/backups" -name '*.dump' | wc -l)" = 0
+          docker exec "$container" createdb -U frl -T template0 isolated_recovery
+          age -d -i "$tmp/ci-key" "$tmp/backups/"*.dump.age | docker exec -i "$container" pg_restore --exit-on-error --single-transaction -U frl -d isolated_recovery
+          test "$(docker exec "$container" psql -XAt -U frl -d isolated_recovery -c 'SELECT value FROM backup_fixture')" = 'disposable test only'
+          if FRL_DB_CONTAINER=wrong-container bash scripts/backup-existing-vps.sh; then exit 1; fi
       - name: Prepare isolated client checks
         run: |
           node scripts/check-sources.mjs --inventory

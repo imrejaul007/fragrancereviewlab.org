@@ -1,0 +1,21 @@
+# EXAMPLE ONLY: adapt against the actual existing FRL deployment. Do not replace
+# its database or volume. Set values explicitly in a private operator env file.
+services:
+  app:
+    image: ${FRL_IMAGE:?verified release image required}
+    env_file:
+      - ${FRL_APP_ENV:?path to protected runtime environment required}
+    ports:
+      - "127.0.0.1:${FRL_LOOPBACK_PORT:?existing approved proxy port required}:3000"
+    networks:
+      - existing_frl
+    init: true
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+networks:
+  existing_frl:
+    external: true
+    name: ${FRL_NETWORK:?existing private FRL database network required}

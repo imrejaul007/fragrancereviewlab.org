@@ -1,0 +1,11 @@
+[Unit]
+Description=Encrypted Fragrance Review Lab PostgreSQL backup
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/fragrance-review-lab/backup.env
+ExecStart=/bin/bash /opt/fragrance-review-lab/scripts/backup-existing-vps.sh
+UMask=0077
+TimeoutStartSec=1800

@@ -8,3 +8,6 @@ npm test checks scoring rules; npm run build compiles; CI provisions a test Post
 
 ## Dedicated production database and mission audit
 See [Hostinger VPS database setup](docs/HOSTINGER-DATABASE.md) for a fresh isolated PostgreSQL database, separate migration and runtime roles and read-only verification. The [original mission gap audit](docs/PLAN-GAP-AUDIT-2026-12-16.md) separates code coverage from operational evidence. Neither document establishes that the VPS was provisioned.
+
+## Reproducible container deployment
+The Dockerfile builds a closed-gate release without database credentials. The [existing VPS deployment and encrypted backup runbook](docs/HOSTINGER-RELEASE.md) includes an app-only compose example and backup scheduler examples. Do not replace the existent database or network. CI checks the runtime image with isolated data and rehearses encrypted backup recovery; actual deployment and off-host recovery still need a verified operator receipt.

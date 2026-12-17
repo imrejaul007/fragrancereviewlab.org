@@ -1,0 +1,23 @@
+# Explicit build allowlist. Private databases, .env files, keys, dumps and Git history stay outside.
+**
+!package.json
+!package-lock.json
+!next.config.ts
+!tsconfig.json
+!proxy.ts
+!app/
+!app/**
+!content/
+!content/**
+!db/
+!db/**
+!lib/
+!lib/**
+!scripts/
+!scripts/**
+# Never allow secret or database-archive files in an included folder.
+**/.env*
+**/*.pem
+**/*.key
+**/*.dump
+**/*.age
