@@ -76,3 +76,7 @@ Migration 011 supplies the public visibility views. Migration 012 preserves guid
 - Private procurement, evidence, measurement, vault, community case and catalogue workflows extend the migration ledger through 017. The catalogue retains dated identity, variant, seller and sampled-batch evidence, without automatic public assertions.
 - The country directory now exposes 195 canonical market profiles. Index and sitemap eligibility require approved country-specific guidance plus visible tagged evidence. Country draft review, independent local research, and production search visibility remain outstanding.
 - The dedicated VPS database was observed in a prior console session; the current release was not installed. The latest Hostinger console attempt failed. Do not interpret any isolated CI success as a production migration, backup or public launch receipt.
+
+## 18 December crawl remediation
+
+Run 50119462983 passed migration, permissions, build, image and encrypted backup checks but failed the public link crawl at /product-research?country=SK. Country guides now link directly to their canonical market profiles; country-specific buyer tools remain available through the existing market forms. The crawl allows canonical guide growth separately from a fixed filter URL budget, and verifies each mapped guide's canonical market link. Latest validation must pass before release. No production deployment is implied.

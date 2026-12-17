@@ -68,8 +68,8 @@ export default async function Page({ params }: Props) {
       {country && (
         <p>
           Explore evidence for {guideCountryNames.of(country)}:{' '}
-          <Link href={'/research-questions?country=' + country}>
-            Local questions and research
+          <Link href={'/markets/' + country.toLowerCase()}>
+            Country research profile and buyer tools
           </Link>
         </p>
       )}
