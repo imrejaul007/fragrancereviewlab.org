@@ -2051,5 +2051,119 @@
     "status": "draft educational guidance",
     "version": "1.0",
     "updated": "2026-12-17"
+  },
+  {
+    "slug": "albania-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Albania",
+    "category": "Country buyer research",
+    "summary": "Research perfume retailers and legal seller identity in Albania using scoped seller identity and product evidence.",
+    "method": "Ask the seller for the legal name and registration identifier on the invoice. Use the National Business Center's official registry or the regional registry route it describes. Distinguish the local retailer from the imported brand and confirm who handles returns. For a finished perfume, match the received bottle and batch to the order; for a concentrate, obtain separate intended-use specifications.",
+    "limits": "The cited source supports registry discovery or its stated scope only. Confirm current access, jurisdiction, local product rules and translation with qualified reviewers. No individual supplier, transaction or sample was independently investigated.",
+    "question": "Does an Albanian retail registration prove imported perfume authenticity?",
+    "answer": "No. Verify the actual product, source and batch independently.",
+    "sources": [
+      {
+        "title": "National Business Center — regional registry announcement",
+        "url": "https://qkb.gov.al/en/launch-of-the-western-balkan-business-platform-bifidex/"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-17"
+  },
+  {
+    "slug": "serbia-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Serbia",
+    "category": "Country buyer research",
+    "summary": "Research bulk perfume oil sample orders in Serbia using scoped seller identity and product evidence.",
+    "method": "Identify the company or sole proprietor using the appropriate APR register; its search guidance notes Serbian-language searches. Match the seller to the invoice and written quotation. For an initial wholesale order, compare sample and bulk pack sizes, actual net quantity, carrier or dilution claims and the promised lot. Agree acceptance criteria and remedies before ordering.",
+    "limits": "The cited source supports registry discovery or its stated scope only. Confirm current access, jurisdiction, local product rules and translation with qualified reviewers. No individual supplier, transaction or sample was independently investigated.",
+    "question": "Does a Serbian business registration verify the quality grade of an oil?",
+    "answer": "No. The grade needs a defined specification and batch evidence.",
+    "sources": [
+      {
+        "title": "Serbian Business Registers Agency — register search information",
+        "url": "https://www.apr.gov.rs/home.4742.html"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-17"
+  },
+  {
+    "slug": "north-macedonia-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in North Macedonia",
+    "category": "Country buyer research",
+    "summary": "Research contract filling and packaging suppliers in North Macedonia using scoped seller identity and product evidence.",
+    "method": "Use the Central Registry's description of its trade and legal entity records to identify the contracting company and its recorded activity. Clarify whether the supplier fills perfume, makes packaging or subcontracts production. Request a packaging sample, closure compatibility specification, batch marking and written remedy for defects. Do not infer factory capability from a registered activity code.",
+    "limits": "The cited source supports registry discovery or its stated scope only. Confirm current access, jurisdiction, local product rules and translation with qualified reviewers. No individual supplier, transaction or sample was independently investigated.",
+    "question": "Can a registered activity establish that a company owns a filling line?",
+    "answer": "No. Verify actual facilities, subcontracting and the agreed product specification.",
+    "sources": [
+      {
+        "title": "Central Registry — Trade Registry and legal entities",
+        "url": "https://www.crm.com.mk/en/about-crrnm/basic-institutional-data/registers"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-17"
+  },
+  {
+    "slug": "montenegro-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Montenegro",
+    "category": "Country buyer research",
+    "summary": "Research tourist-market fragrance retail and returns in Montenegro using scoped seller identity and product evidence.",
+    "method": "Use the regional registry announcement as a starting point to locate the applicable Montenegrin company register and confirm current access. Match the retail receipt to the legal seller and distinguish the storefront from a seasonal reseller or online fulfillment party. For a fragrance purchased as a gift, retain the packaging, batch and transaction date and check written return conditions.",
+    "limits": "The cited source supports registry discovery or its stated scope only. Confirm current access, jurisdiction, local product rules and translation with qualified reviewers. No individual supplier, transaction or sample was independently investigated.",
+    "question": "Does a shop's trading name identify the party responsible for refunds?",
+    "answer": "Not necessarily. Match the legal receipt and contractual seller.",
+    "sources": [
+      {
+        "title": "National Business Center — regional registry announcement",
+        "url": "https://qkb.gov.al/en/launch-of-the-western-balkan-business-platform-bifidex/"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-17"
+  },
+  {
+    "slug": "bosnia-and-herzegovina-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Bosnia and Herzegovina",
+    "category": "Country buyer research",
+    "summary": "Research regional distributors and wholesale supply in Bosnia and Herzegovina using scoped seller identity and product evidence.",
+    "method": "First establish the entity's actual registration jurisdiction. The regional platform announcement specifically identifies Republika Srpska, not all registries in Bosnia and Herzegovina. Confirm the appropriate authority for the exact seller rather than treating an absent result as suspicious. For a distributor, match the original manufacturer, lot and repacked container identifiers and request documented traceability.",
+    "limits": "The cited source supports registry discovery or its stated scope only. Confirm current access, jurisdiction, local product rules and translation with qualified reviewers. No individual supplier, transaction or sample was independently investigated.",
+    "question": "Does absence from the regional registry establish that a Bosnian seller is unregistered?",
+    "answer": "No. Check the correct jurisdiction and current official registry coverage.",
+    "sources": [
+      {
+        "title": "National Business Center — regional registry announcement (Republika Srpska scope)",
+        "url": "https://qkb.gov.al/en/launch-of-the-western-balkan-business-platform-bifidex/"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-17"
+  },
+  {
+    "slug": "pakistan-fragrance-supplier-verification",
+    "title": "How to verify fragrance suppliers in Pakistan",
+    "category": "Country buyer research",
+    "summary": "Research attar and perfume compound sourcing in Pakistan using scoped seller identity and product evidence.",
+    "method": "For an incorporated supplier, ask for its registered name and confirm the applicable SECP register and permitted inspection route. The cited regulations describe company records and conditions on inspection; they do not establish unrestricted copying rights. For attar, distinguish traditional distillate, compounded fragrance and diluted roll-on. Request the exact carrier claim, batch and written quantity; compare a paid sample with the bulk lot. For other business forms confirm the appropriate local identity evidence separately.",
+    "limits": "The cited source supports registry discovery or its stated scope only. Confirm current access, jurisdiction, local product rules and translation with qualified reviewers. No individual supplier, transaction or sample was independently investigated.",
+    "question": "Does company incorporation prove that an attar is naturally distilled?",
+    "answer": "No. The production process, material identity and batch need separate evidence.",
+    "sources": [
+      {
+        "title": "SECP — Companies Regulations, register and inspection provisions",
+        "url": "https://www.secp.gov.pk/wp-content/uploads/2026/04/Companies-Regulations-2024-updated-upto-25.07.2025-Reviewed-14042026.pdf#page=56"
+      }
+    ],
+    "status": "draft educational guidance",
+    "version": "1.0",
+    "updated": "2026-12-17"
   }
 ]

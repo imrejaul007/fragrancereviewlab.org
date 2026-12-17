@@ -92,3 +92,7 @@ Migration 018 and owner-only scripts/vault-maintenance.mjs implement counts-only
 ## External provider permission scope
 
 Migration 019 adds a private independent approval and revocation record for a single company, named provider, exact profile/handle, access method and collection/retention dates. Both reputation aggregates and numeric social followers must match current permission and the default-off intake switch. Legacy, expired or revoked structured metrics are withheld in the staff observation display and flagged for actual operator remediation; source confirmation is blocked. Link-only research continues. This is not a provider API, license, deletion guarantee, public distribution entitlement or approved score. Actual provider contracts and access remain outstanding.
+
+## Western Balkans and Pakistan research extension — 17 December 2026
+
+Six additional country drafts: Albania, Serbia, North Macedonia, Montenegro, Bosnia and Herzegovina, Pakistan. The regional registry source covers Republika Srpska specifically, not every Bosnian jurisdiction; the Pakistan source covers incorporated companies and inspection conditions. No national regulatory conclusions or actual supplier reviews were asserted. Current inventory: 75 country-specific drafts, 150 educational drafts, 120 country guides still outstanding. Independent review and publication gates remain unchanged.

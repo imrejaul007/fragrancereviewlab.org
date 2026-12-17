@@ -36,3 +36,7 @@ Eight additional country drafts (AT, FI, CZ, GR, BG, HU, RO, HR) cover official 
 ## Additional European buyer research — 17 December 2026
 
 Eleven original draft guides added for EE, LV, LT, LU, MT, CY, SI, SK, NO, IS and LI. Official registry routes were identified using the European e-Justice directory; individual national portal access and current product-specific requirements remain subject to local verification. Each guide addresses a distinct purchasing or supply-chain question. Total: 69 country guides, 126 remaining; 144 total educational drafts. No supplier ratings, search volume, local regulatory approvals or independent editorial approvals were asserted. Draft indexing and feed gates remain unchanged.
+
+## Western Balkans and Pakistan research extension — 17 December 2026
+
+Six additional country drafts: Albania, Serbia, North Macedonia, Montenegro, Bosnia and Herzegovina, Pakistan. The regional registry source covers Republika Srpska specifically, not every Bosnian jurisdiction; the Pakistan source covers incorporated companies and inspection conditions. No national regulatory conclusions or actual supplier reviews were asserted. Current inventory: 75 country-specific drafts, 150 educational drafts, 120 country guides still outstanding. Independent review and publication gates remain unchanged.

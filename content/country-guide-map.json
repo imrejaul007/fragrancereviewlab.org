@@ -67,5 +67,11 @@
   "SK": "slovakia-fragrance-supplier-verification",
   "NO": "norway-fragrance-supplier-verification",
   "IS": "iceland-fragrance-supplier-verification",
-  "LI": "liechtenstein-fragrance-supplier-verification"
+  "LI": "liechtenstein-fragrance-supplier-verification",
+  "AL": "albania-fragrance-supplier-verification",
+  "RS": "serbia-fragrance-supplier-verification",
+  "MK": "north-macedonia-fragrance-supplier-verification",
+  "ME": "montenegro-fragrance-supplier-verification",
+  "BA": "bosnia-and-herzegovina-fragrance-supplier-verification",
+  "PK": "pakistan-fragrance-supplier-verification"
 }
