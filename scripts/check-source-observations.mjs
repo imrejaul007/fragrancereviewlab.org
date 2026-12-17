@@ -24,7 +24,8 @@ try{
   const base={company:company.id,product:product.id,observed:'2025-02-01',category:'reputation',
     label:'Synthetic source',url:'https://example.org/profile',proof:'FRL_FIXTURE',
     summary:'Synthetic observation for isolated test only.',limitations:'Synthetic data not real evidence.',
-    platform:'Google Maps',profile:'Fixture branch',access:'manual-public-observation',scale:'5',rating:'4',count:'10'};
+    platform:'Google Maps',profile:'Fixture branch',access:'manual-public-observation',permissionChecked:'on'};
+  await assert.rejects(recordObservation(db,editor.id,{...base,scale:'5',rating:'4',count:'10'}),/licensed aggregate retention/);
   await assert.rejects(recordObservation(db,consumer.id,base),/Forbidden/);
   await assert.rejects(recordObservation(db,editor.id,{...base,company:other.id}),/Product must belong/);
   const source=await recordObservation(db,editor.id,base);

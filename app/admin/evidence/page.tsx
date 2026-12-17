@@ -23,7 +23,7 @@ export default async function Page({searchParams}:{searchParams:Promise<Filters>
     <Link href="/admin">Editorial workspace</Link> · <Link href="/admin/vault">Private encrypted evidence files</Link>
     <h1>Private source evidence</h1>
     <p>Record dated evidence against the exact company, product or purchased sample. A source check is not a product safety conclusion, public endorsement or Trust Index score. Do not paste receipts, customer identities, confidential files or access links; use an opaque reference to separately controlled evidence.</p>
-    <p>External platform data must be observed through permitted access. Do not copy review text or generate ratings. The register does not fetch from these platforms.</p>
+    <p>External platform data must be observed through permitted access. By default save only the source link, profile identity, scope and research limitations. Do not enter review text, aggregate values, screenshots or personal information unless specific written rights allow retention. Aggregate fields are accepted only after the operator enables the separate licensed-retention gate and a license reference is supplied. API access alone is not permission to store or redistribute data. The register does not fetch from these platforms.</p>
     {p.message&&<p role="status">{p.message}</p>}
     {me.role==='editor'&&<section>
       <h2>Add an observation</h2>
@@ -43,6 +43,7 @@ export default async function Page({searchParams}:{searchParams:Promise<Filters>
               :f.max>160?<textarea name={f.key} maxLength={f.max} required={f.required}/>
               :<input name={f.key} type={f.type==='date'?'date':'text'} inputMode={['decimal','integer','id'].includes(f.type)?'decimal':undefined} maxLength={f.max} required={f.required}/>}
           </label>)}
+          {key==='reputation'&&<label><input type="checkbox" name="permissionChecked" required/> I checked permitted access and storage scope; no review text, private user identifiers or unlicensed aggregates are included.</label>}
           <label>Observed facts and evidence context<textarea name="summary" required minLength={20} maxLength={2000}/></label>
           <label>Limitations, uncertainty and permission scope<textarea name="limitations" required minLength={15} maxLength={1000}/></label>
           <button>Save private observation</button>

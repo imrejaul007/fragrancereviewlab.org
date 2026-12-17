@@ -5,17 +5,27 @@ import {parseObservation,parseDecision} from '../lib/evidence-policy.mjs';
 const base={company:'1',product:'2',observed:'2025-02-01',category:'reputation',label:'Source listing',
   url:'https://example.org/profile',proof:'CASE_001',summary:'Recorded aggregate on the identified profile.',
   limitations:'Aggregate does not establish quality.',platform:'Trustpilot',profile:'Exact branch',
-  access:'manual-public-observation',scale:'5',rating:'4.1',count:'123'};
-const parse=(v={})=>parseObservation({...base,...v},'2025-02-02');
+  access:'authorized-api',permissionRef:'LICENSE_FIXTURE',permissionChecked:'on',scale:'5',rating:'4.1',count:'123'};
+const parse=(v={},licensed=true)=>parseObservation({...base,...v},'2025-02-02',licensed);
 test('external aggregate preserves source and scope; missing rating is not fabricated',()=>{
   const d=parse();
   assert.equal(d.details.rating,'4.1');
   assert.equal(d.details.count,123);
   assert.equal(d.details.scale,'5');
-  const missing=parse({rating:'',scale:'',count:''});
+  const missing=parse({rating:'',scale:'',count:'',access:'manual-public-observation',permissionRef:''},false);
   assert.equal(missing.details.rating,undefined);
   assert.equal(missing.details.count,undefined);
   assert.equal(missing.details.scale,undefined);
+});
+test('retention denied by default; API access does not imply license',()=>{
+  assert.throws(()=>parse({},false),/licensed aggregate retention/);
+  assert.throws(()=>parse({access:'manual-public-observation'}),/licensed aggregate retention/);
+  assert.throws(()=>parse({permissionRef:''}),/licensed aggregate retention/);
+  assert.throws(()=>parse({permissionRef:'https://example.org/license'}),/opaque retention/);
+  assert.throws(()=>parse({permissionChecked:''}),/source permission check/);
+  const link=parse({rating:'',scale:'',count:'',permissionRef:'',access:'manual-public-observation'},false);
+  assert.equal(link.details.profile,'Exact branch');
+  assert.equal(link.details.rating,undefined);
 });
 test('invalid dates, ratings, nonpublic URLs and malformed references rejected',()=>{
   for(const data of [{observed:'2025-02-30'},{observed:'2025-03-01'},{company:'0'},{rating:'5.1'},
