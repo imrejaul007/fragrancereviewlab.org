@@ -18,7 +18,9 @@ export default function Page() {
         allegations require evidence and a fair opportunity to respond. The
         public business feed counts every published rating for the exact
         subject. Only authors who opt in share their review text through this
-        feed. The lab’s Trust Index is a separate assessment. Do not submit
+        feed. Embedded ratings show the profile’s affiliation and, for a product,
+        the parent company’s affiliation. The lab’s Trust Index is a separate
+        assessment. Do not submit
         confidential or identifying information.
       </p>
     </>
