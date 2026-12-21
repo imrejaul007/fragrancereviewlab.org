@@ -22,7 +22,7 @@ const nullable = (schema: object) => ({ anyOf: [schema, { type: 'null' }] });
 const feed = object({
   version: { const: 1 },
   source: { const: 'Fragrance Review Lab' },
-  company: object({ title: str, slug }),
+  company: object({ title: str, slug, affiliation: str }),
   subject: object({
     kind: { enum: ['company', 'product'] },
     slug,

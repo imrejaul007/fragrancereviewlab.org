@@ -37,6 +37,7 @@ test('widgets escape stored markup, show missing data and distinguish trust from
       {
         company_title: 'A',
         company_slug: 'a',
+        company_affiliation: 'Affiliated merchant',
         title: '<img src=x>',
         kind: 'company',
         slug: 'a',
@@ -76,4 +77,18 @@ test('widgets escape stored markup, show missing data and distinguish trust from
   assert.match(empty, /No community reviews yet/);
   assert.match(empty, /Not rated/);
   assert.ok(!empty.includes('0.00 / 5'));
+});
+
+test('every widget format exposes company affiliation including a product badge', async () => {
+  const query=async()=>[{company_title:'A',company_slug:'a',company_affiliation:'Affiliated <merchant>',
+    title:'Test product',kind:'product',slug:'product',summary:'Fixture',
+    affiliation:'Not assessed',items:[],total:0,average:null,verified:0,shared:0}];
+  for(const format of ['badge','summary','reviews']){
+    const request=input('company=a&product=product&format='+format,true);
+    const data=await readFeed(request,query,'https://example.org');
+    assert.equal(data.company.affiliation,'Affiliated <merchant>');
+    const html=renderWidget({data,input:request});
+    assert.match(html,/Affiliation · Not assessed/);
+    assert.match(html,/Company affiliation · Affiliated &lt;merchant&gt;/);
+  }
 });
