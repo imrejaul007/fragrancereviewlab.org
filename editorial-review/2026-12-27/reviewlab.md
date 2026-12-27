@@ -87,7 +87,7 @@ Four notices sum to approximately 794,280 US units described by CPSC; Canada has
 A recall remedy is not a laboratory test result or market quality score. The counts describe approximate noticed unit scope, not units used, incident frequency or comparative danger. Missing population denominators, differing periods/retailers, lag and underreporting prevent incidence or market prevalence estimates; the panel is deliberately selected for document comparison and cannot be used to rank brands. Any affected person should follow the actual notice's remedy, not this derived table. No testing or contact performed.
 Q&A: Does absence of a batch code in an agency notice mean the company had no batch-tracing system? No. It identifies a missing public-text field in this snapshot, not the underlying records or quality of the system.
 Sources (CPSC Description, Units, Remedy, Recall Date fields, 27 Dec retrieval):
-- https://www.cpsc.gov/Recalls/2022/Northern-Lights-Recalls-Alaura-Two-Tone-Jar-Candles-Due-to-Laceration-and-Fire-Hazards-Recall-Alert
+- https://www.cpsc.gov/Recalls/2022/Northern-Lights-Recalls-Alaura-Two-Tone-Jar-Candles-Due-to-Laceration-and-Fire-Hazards-Sold-Exclusively-at-Costco-Recall-Alert
 - https://www.cpsc.gov/Recalls/2024/Trader-Joes-Company-Recalls-Mango-Tangerine-Scented-Candles-Due-to-Fire-Hazard
 - https://www.cpsc.gov/Recalls/2025/APOTHEKE-Recalls-Pumpkin-Ginger-3-Wick-Scented-Candles-Due-to-Fire-Burn-and-Laceration-Hazards-Sold-Exclusively-at-Crate-Barrel
 - https://www.cpsc.gov/Recalls/2026/Little-Cow-Company-Recalls-9-oz-Candles-in-Glass-Jars-Due-to-Fire-Burn-and-Laceration-Hazards
