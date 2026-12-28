@@ -1,0 +1,60 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>fragrancereviewlab.org · Editorial review</title>
+<style>body{margin:6vh auto;padding:0 5%;max-width:880px;font:17px/1.55 system-ui;background:#f7f5ee;color:#1e322f}h1{font:2.4rem Georgia}button,input,textarea{font:inherit;max-width:100%;padding:.55em;box-sizing:border-box}button{background:#184542;color:white;border:none;border-radius:4px;margin:.4em 0}button:disabled{opacity:.45}textarea,pre{background:white;border:1px solid #aaa;width:100%;padding:1em;font:14px/1.4 monospace;white-space:pre-wrap;overflow-wrap:anywhere}pre{box-sizing:border-box}</style>
+<small>fragrancereviewlab.org / INTERNAL REVIEW</small><h1>Review blind comparisons</h1>
+<p>Load a JSON array or paste records below. This page works offline. Review each result before sharing. Nothing is published here.</p>
+<label>Local file <input type=file accept=".json" id=file></label>
+<button id=example>Load synthetic example</button>
+<label>Records<textarea rows=10 id=rows></textarea></label>
+<button id=check>Review records</button> <button id=save disabled>Export candidates</button> <button id=clear>Clear</button>
+<p role=status id=msg></p><pre id=out></pre>
+<script>
+// Offline editorial check. A candidate still requires human review.
+const filled=x=>typeof x==='string'&&x.trim().length>0;
+const date=x=>filled(x)&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;
+const source=x=>{try{const url=new URL(x);return url.protocol==='https:'&&!url.username&&!url.password}catch{return false}};
+function project(r){
+ if(!['method','batchA','batchB','funding','corrections'].every(k=>filled(r[k]))||r.batchA.trim()===r.batchB.trim()||!Array.isArray(r.notes)||r.notes.length!==2)return null;
+ const reviewers=new Set();
+ for(const n of r.notes){
+  if(!n||!filled(n.reviewer)||!filled(n.A)||!filled(n.B)||n.lockedBeforeReveal!==true||n.independent!==true)return null;
+  reviewers.add(n.reviewer.trim().toLowerCase())
+ }
+ if(reviewers.size!==2)return null;
+ return {method:r.method,funding:r.funding,corrections:r.corrections,observations:r.notes.map(({A,B})=>({A,B}))}
+}
+function candidate(input,asOf){
+ if(!input||typeof input!=='object')return null;
+ return project(input,asOf);
+}
+
+const el=id=>document.getElementById(id)
+let items=[]
+function reset(){items=[];el('save').disabled=true;el('msg').textContent='';el('out').textContent=''}
+el('rows').oninput=reset
+el('clear').onclick=()=>{reset();el('rows').value='';el('file').value=''}
+el('file').onchange=async e=>{reset();el('rows').value='';const f=e.target.files[0];if(f)el('rows').value=await f.text()}
+el('example').onclick=()=>{reset();el('rows').value=JSON.stringify([{"method": "paired", "batchA": "one", "batchB": "two", "funding": "fixture", "corrections": "desk", "notes": [{"reviewer": "one", "A": "dry", "B": "sweet", "independent": true, "lockedBeforeReveal": true}, {"reviewer": "two", "A": "dry", "B": "sweet", "independent": true, "lockedBeforeReveal": true}]}],null,2)}
+el('check').onclick=()=>{
+ reset()
+ try{
+  const rows=JSON.parse(el('rows').value),today=new Date().toISOString().slice(0,10)
+  if(!Array.isArray(rows)||!rows.length)throw Error()
+  const results=rows.map((row,i)=>{
+   let value
+   try{value=candidate(row,today)}catch{}
+   if(value)items.push(value)
+   return {row:i+1,result:value||'Held for correction'}
+  })
+  el('msg').textContent=items.length+' of '+rows.length+' ready for editor review · '+today
+  el('out').textContent=JSON.stringify(results,null,2)
+  el('save').disabled=!items.length
+ }catch{el('msg').textContent='Enter a valid nonempty JSON array.'}
+}
+el('save').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({reviewRequired:true,candidates:items},null,2)],{type:'application/json'}))
+ a.download='fragrancereviewlab.org-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+</script></html>
