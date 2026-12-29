@@ -73,7 +73,7 @@ export async function sitemap(file?: string) {
     );
     if (approved.length) paths.push('/reviewed-guides', '/faq');
     urls.push(
-      ...paths.map((p) => entry(absolute(p))),
+      ...Array.from(new Set(paths)).map((p) => entry(absolute(p))),
       ...approved.map((g) =>
         entry(absolute('/guides/' + g.slug), new Date(g.reviewedAt)),
       ),
@@ -83,7 +83,7 @@ export async function sitemap(file?: string) {
     const buckets = await query(
       "SELECT DISTINCT ((id-1)/10000) AS n FROM visible_records WHERE status='published' ORDER BY n",
     );
-    if (buckets.length > 1 || buckets[0]?.n > '0') {
+    if (urls.length + batch > 50000 || buckets.length > 1 || buckets[0]?.n > '0') {
       const names = ['base', ...buckets.map((b) => b.n)];
       if (names.length > 50000)
         throw Error('Sitemap partition capacity exceeded');
@@ -120,6 +120,7 @@ export async function sitemap(file?: string) {
       ),
     );
   }
+  if (urls.length > 50000) throw Error('Sitemap URL capacity exceeded');
   return xml(
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
       urls.join('') +
