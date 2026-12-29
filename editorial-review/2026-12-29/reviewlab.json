@@ -1,0 +1,272 @@
+{
+  "date": "2026-12-29",
+  "repo": "imrejaul007/fragrancereviewlab.org",
+  "baseline": "1f40728ca5802355812afa89cc6fc144fd42ff02",
+  "tree": "62d05c971ec0f74fc5afb83b2d1e60ea9a7e1a89",
+  "mode": "review only; no native approval, no publication; actual licensed technical protocol and qualified independent review pending",
+  "existingGuideCount": 150,
+  "articles": [
+    {
+      "slug": "sensory-room-revision-evidence",
+      "title": "A sensory test room is part of the evidence, not just the backdrop",
+      "category": "Sensory methods",
+      "summary": "The ISO catalogue still identifies the third edition draft of ISO 8589 at enquiry stage 40.60 (voting closed 10 March 2026), and shows the 2007 edition and its 2014 amendment as published. A draft is not a newly adopted operating requirement.",
+      "article": "A review of a perfume can confuse the scent of the test sample with the room itself. A participant may encounter ambient perfume from another person, cleaning products, or a sample prepared earlier. A highly decorated retail space is also a different context from a controlled sensory room. For a review intended to measure a perception rather than an in-store experience, report the context before comparing the products.\n\nThe public description of ISO 8589 covers the design of places used for sensory evaluation, including distinct preparation and testing functions. Its scope is not a specialist in-plant inspection specification. For a fragrance comparison, the editor should ask the test provider to identify the room, how sample preparation is kept separate from observations, how background odours and interruptions were managed, what environment was recorded, and whether every specimen was assessed under comparable conditions. A photo of a room cannot establish that these controls were used on the actual test date.\n\nA practical evidence register would distinguish two decisions: which edition the laboratory actually used and whether the recorded conditions match the research question. Retain the document identifier, edition, date of observation, specimen codes, evaluation task, timing and deviations. Do not disclose the panel's personal information; a de-identified study log can be sufficient for editorial review. If the report describes a store experience, label it accordingly rather than recasting it as a controlled blind test. A missing observation should remain missing.\n\nISO's catalogue identifies the draft as under development, not published. Obtain the relevant licensed text and qualified sensory reviewer before claiming conformity or specifying a protocol. A new draft need not invalidate older records, but it can motivate a documented edition review when the revision is published.",
+      "question": "Does a room photo prove a controlled fragrance test?",
+      "answer": "No. It illustrates the setting, but the dated observations, documented conditions, study design and applicable method are still necessary.",
+      "sources": [
+        {
+          "url": "https://www.iso.org/standard/88371.html",
+          "accessed": "2026-12-29"
+        },
+        {
+          "url": "https://www.iso.org/standard/36385.html?browse=ics",
+          "accessed": "2026-12-29"
+        }
+      ],
+      "status": "draft educational guidance",
+      "updated": "2026-12-29"
+    },
+    {
+      "slug": "cosmetic-yeast-mould-count-vs-protection",
+      "title": "A yeast and mould count is not a cosmetic preservation challenge test",
+      "category": "Laboratory evidence",
+      "summary": "ISO 16212:2017 remains published with a 2022 amendment; ISO 11930:2019 covers antimicrobial protection assessment and has a 2022 amendment. The two endpoints address different questions.",
+      "article": "Water-containing body mists, lotions and some scent products may need a qualified microbiological assessment. A certificate showing a yeast and mould enumeration describes a specimen at the time of the test; it does not by itself establish that the formulation maintains antimicrobial protection throughout its intended use. A preservation assessment similarly cannot demonstrate that a later commercial lot was free of contamination. Neither document authorizes the editor to declare a product universally safe.\n\nThe public ISO 16212 description identifies a colony-count method for cosmetics. It also notes that some matrices may require a suitably demonstrated alternative. The ISO 11930 description concerns evaluation of overall antimicrobial protection from preservation-efficacy and/or microbiological risk-assessment evidence, with an applicability distinction for products judged low risk. An alcohol-containing formula is not automatically exempt because a marketing description mentions alcohol. The actual formulation, packaging, use and risk assessment matter.\n\nAsk the qualified laboratory for the specimen identity and batch, matrix, method edition including relevant amendment, reporting units, detection or reporting boundary, whether an alternative method was used and on what basis, and the scope of any acceptance criteria. A low count at one time should never be converted into a shelf-life promise. An illustrative blank record might contain three separate claim fields: measured enumeration, preservation assessment, and product-level safety decision. Each must have its own evidence reference or a hold. A review cannot fill an empty preservation field with a count result, even if both reports carry the same laboratory logo.\n\nThis is document literacy, not microbiological test instructions. No real sample or test was obtained. The complete licensed standards and qualified review are required for any technical decision; supplier identity or accreditation alone cannot fill the missing result.",
+      "question": "Can a low yeast and mould count replace preservation evidence?",
+      "answer": "No. It provides evidence about the submitted specimen; antimicrobial protection and any low-risk determination require separately applicable evidence.",
+      "sources": [
+        {
+          "url": "https://www.iso.org/standard/72241.html",
+          "accessed": "2026-12-29"
+        },
+        {
+          "url": "https://www.iso.org/standard/83707.html",
+          "accessed": "2026-12-29"
+        },
+        {
+          "url": "https://www.iso.org/standard/75058.html",
+          "accessed": "2026-12-29"
+        },
+        {
+          "url": "https://www.iso.org/standard/83708.html",
+          "accessed": "2026-12-29"
+        }
+      ],
+      "status": "draft educational guidance",
+      "updated": "2026-12-29"
+    },
+    {
+      "slug": "pump-leakage-withdrawn-method",
+      "title": "When a perfume pump leakage report cites a withdrawn test method",
+      "category": "Packaging evidence",
+      "summary": "ASTM's catalogue marks D6834-02(2008) withdrawn in 2017 without replacement. A historical report using that method requires context, not an automatic current-standard badge.",
+      "article": "Perfume buyers often ask whether an atomizer leaks, but a useful document review starts with a more precise question: did the supplied specimen represent the bottle, closure, pump and formulation that will actually be purchased? A pump supplier's report may concern another bottle neck or gasket. A shipping package report may deal with the outer parcel rather than the assembled dispenser. Similar language in the titles does not mean these tests answer the same question.\n\nASTM's direct product record identifies the former D6834 method as withdrawn, without a named successor. This is an important status check when reviewing an old report. The catalogue does not establish that the individual measurements made while the method was current are worthless, nor does withdrawal establish a particular reason for a pump failure. Instead, retain the historical edition and date, ask why the method was used, and request the provider's present justification and applicable validation evidence. Do not rename a different packaging method as the replacement unless the responsible standards body or qualified provider supports that claim.\n\nFor a document checklist collect the exact package drawing revision, closure/pump type, specimen and lot, product or surrogate liquid used, preconditioning scope, number of samples, result definition, acceptance reference and deviations. Compare those fields with the commercial configuration. For example, an illustrative record showing bottle A tested with pump X cannot be transferred to bottle A with pump Y simply because the capacity is unchanged. Mark the second configuration untested until matching evidence exists. A gross-leak test for another packaging type must also be assessed for applicability rather than treated as proof of pump integrity.\n\nNo leak testing was performed and no specific acceptance threshold is recommended. Ask a qualified packaging laboratory to select and validate a safe method for the actual product, especially if the contents are flammable.",
+      "question": "Does a withdrawn method make every historical report invalid?",
+      "answer": "Not automatically. Keep the original edition and scope; require a qualified explanation before relying on it for present production acceptance.",
+      "sources": [
+        {
+          "url": "https://store.astm.org/d6834-02r08.html",
+          "accessed": "2026-12-29"
+        },
+        {
+          "url": "https://store.astm.org/products-services/standards-and-publications/standards/paper-standards-and-packaging-standards.html",
+          "accessed": "2026-12-29"
+        }
+      ],
+      "status": "draft educational guidance",
+      "updated": "2026-12-29"
+    },
+    {
+      "slug": "cosmetic-ingredient-property-extrapolation",
+      "title": "Why an ingredient study does not automatically prove a finished perfume claim",
+      "category": "Claim assessment",
+      "summary": "EU Regulation 655/2013 Annex, Sections 2 and 3, distinguishes facts about ingredients from finished-product properties; extrapolation requires adequate supporting evidence.",
+      "article": "A fragrance advertisement may link to a scientific publication about an aromatic ingredient and imply the finished bottle provides the same benefit. The review should ask whether the study's material was the same substance, whether the effect was measured in comparable circumstances, and whether the marketed formula and realistic conditions of use support the claim. An ingredient reference may be informative without establishing the performance of a commercial mixture.\n\nIn the EU cosmetic-claim framework, the annex to Commission Regulation 655/2013 separates truthfulness and evidence criteria. It addresses ingredient-related claims that imply finished-product properties and requires substantive support when that inference is made. This is a product-claim context, not a universal specification for every household scent or industrial mixture. Applicability depends on the actual product and market. The original research may examine an isolated material, a different concentration, or a biological model; it might not assess the advertised cosmetic at all.\n\nUse a claim evidence card: copy the exact advertised wording, identify the named ingredient and actual formulation evidence, describe the study population or specimen and endpoint, and list the gap between that endpoint and the promoted effect. Ask a qualified reviewer whether the supporting documentation is sufficient for the specific wording. For an illustrative claim that a perfume contains ingredient A, formulation evidence may establish presence. A separate claim that the perfume produces effect B cannot be inferred from presence alone. Even if the study is well conducted for A, the relevant transfer evidence is a separate issue. A desk review should preserve both the positive evidence and the missing link.\n\nThis article does not certify a product or adjudicate an advertisement. No actual ingredient study or formulation was tested; sensitive health-related implications require expert scrutiny. Relevant product documentation and the jurisdiction's current rules must be verified before making a commercial claim.",
+      "question": "Can a verified ingredient list establish a claimed finished-product effect?",
+      "answer": "It may support presence, but the claimed effect requires relevant evidence for the finished product and actual conditions of use.",
+      "sources": [
+        {
+          "url": "https://eur-lex.europa.eu/eli/reg/2013/655/oj/eng",
+          "accessed": "2026-12-29"
+        }
+      ],
+      "status": "draft educational guidance",
+      "updated": "2026-12-29"
+    },
+    {
+      "slug": "continuous-measurement-vs-categorical-agreement",
+      "title": "Precision of a numerical measurement is not agreement about a fragrance category",
+      "category": "Measurement evidence",
+      "summary": "ISO 5725-1:2023 addresses measurement outputs on a continuous scale, whereas agreement over categorical sensory labels is a different statistical question.",
+      "article": "A fragrance review laboratory may record quantities such as specimen mass or delivered volume and ask assessors to select a scent family. Both are useful observations, but they cannot share an uncertainty or precision statement merely because each result can be put into a spreadsheet. A numerical instrument reading and a chosen label have different measurement structures.\n\nThe ISO 5725-1:2023 catalogue describes trueness and precision for methods producing a continuous-scale result, with attention to the material's heterogeneity. The standard's scope is not proficiency testing or reference-material production. Part 2's 2025 edition addresses repeatability and reproducibility of a standard measurement method in relevant experimental conditions. The reviewer's job is to identify what the observed number means, not borrow the prestige of a standard for an unrelated output.\n\nConsider two plainly fictional examples. Three repeated mass readings of 10.01 g, 10.02 g and 10.01 g indicate close numerical results under those unspecified conditions; their mean is about 10.013 g. Without an accepted reference, they do not establish trueness, and three readings cannot establish reproducibility across different laboratories. Three assessors selecting woody, woody and amber produce category votes instead. Encoding woody as 1 and amber as 2 and calculating an arithmetic mean of 1.33 would depend entirely on arbitrary labels and would not establish the perfume's family. Record the categories themselves and choose a suitable agreement method with a statistician.\n\nBefore accepting a published precision claim, request instrument and method identity, actual result scale, specimen, conditions, relevant reference, and study scope. For a sensory category claim, record assessor counts and category definitions separately. This prevents an instrument repeatability result from becoming evidence of sensory consensus. The numerical examples are teaching fixtures, not FRL measurements. No protocol conformity, product assessment, or acceptance threshold is asserted.",
+      "question": "Can a standard deviation of arbitrary scent-family codes be treated as instrument precision?",
+      "answer": "No. Nominal category codes do not create a continuous measurement scale; the appropriate analysis depends on the actual outcome and study design.",
+      "sources": [
+        {
+          "url": "https://www.iso.org/standard/69418.html",
+          "accessed": "2026-12-29"
+        },
+        {
+          "url": "https://www.iso.org/standard/5725-2?browse=tc",
+          "accessed": "2026-12-29"
+        }
+      ],
+      "status": "draft educational guidance",
+      "updated": "2026-12-29"
+    }
+  ],
+  "oldReviews": [
+    {
+      "slug": "ghana-fragrance-supplier-verification",
+      "file": "content/guides-buyers.json",
+      "sourceBlob": "e0a57ec12b7e5c1105301bf19eb0c3cf391c0cf9",
+      "existing": {
+        "slug": "ghana-fragrance-supplier-verification",
+        "title": "How to verify fragrance suppliers in Ghana",
+        "category": "Country buyer research",
+        "summary": "Ghanaian fragrance oil and cosmetic suppliers. Suggested local-language inquiry: how to check a perfume oil supplier in Accra",
+        "method": "Consult FDA Ghana resources for relevant cosmetics and household chemical registration and importer responsibilities. Separate body perfume, soap fragrance and room scent; record product identity and compare samples with commercial lots.",
+        "limits": "Market authorization is not a guarantee of identical quality across lots or unrelated product categories.",
+        "question": "What should I verify before buying bulk perfume oil in Ghana?",
+        "answer": "Verify seller, intended use, applicable product documents and batch-specific performance.",
+        "sources": [
+          {
+            "title": "FDA Ghana cosmetics and household chemicals",
+            "url": "https://fdaghana.gov.gh/services-2/product-registration/cosmetics-household-chemicals/"
+          }
+        ],
+        "status": "draft educational guidance",
+        "version": "1.0",
+        "updated": "2026-12-14"
+      },
+      "newSource": "https://verifypermit.fdaghana.gov.gh/publicsearch",
+      "proposedChange": "Add exact product register fields client name, category, expiry date, status and record checked date. Ghana FDA notes absent search results can mean not registered or expired; do not conclude fraud from an unresolved spelling/identity mismatch. Product record distinct from premises or lot.",
+      "reason": "Meaningful registry-specific evidence absent in earlier guide.",
+      "disposition": "material proposal; unchanged native file; pending qualified review"
+    },
+    {
+      "slug": "global-fragrance-research",
+      "file": "content/guides-buyers.json",
+      "sourceBlob": "e0a57ec12b7e5c1105301bf19eb0c3cf391c0cf9",
+      "existing": {
+        "slug": "global-fragrance-research",
+        "title": "How to research fragrance suppliers by country",
+        "category": "Consumer protection",
+        "summary": "Geographic research should distinguish legal establishment, manufacturing, dispatch and market served.",
+        "method": "Use official local business registries, regulatory authorities and independently sourced transaction evidence. Record country codes consistently and explain the geographic scope of each finding.",
+        "limits": "Do not generate country rankings without local research. A country filter is navigation, not proof of supplier coverage.",
+        "question": "Does a country's presence in a directory mean suppliers there were tested?",
+        "answer": "No. Geographic research should distinguish legal establishment, manufacturing, dispatch and market served.",
+        "sources": [
+          {
+            "title": "UN M49 geographic classification",
+            "url": "https://unstats.un.org/unsd/methodology/m49/overview/"
+          }
+        ],
+        "status": "draft educational guidance",
+        "version": "1.0",
+        "updated": "2026-12-14"
+      },
+      "newSource": "https://unstats.un.org/unsd/methodology/M49",
+      "proposedChange": "Explicitly label M49 as statistical groupings including countries or areas, not political affiliation, market authorization or independent sovereign-country count. Store country-of-establishment, manufacturing and dispatch separately; keep regional aggregation assumptions separate from actual coverage.",
+      "reason": "Additional scope caveat; retain country filter not verification warning.",
+      "disposition": "material proposal; unchanged native file; pending qualified review"
+    },
+    {
+      "slug": "hypoallergenic-claims",
+      "file": "content/guides-buyers.json",
+      "sourceBlob": "e0a57ec12b7e5c1105301bf19eb0c3cf391c0cf9",
+      "existing": {
+        "slug": "hypoallergenic-claims",
+        "title": "How to investigate hypoallergenic fragrance claims",
+        "category": "Product claims",
+        "summary": "Allergy-related claims require careful definitions and supporting evidence.",
+        "method": "Request the claim scope, testing design and intended consumer group; review ingredient and allergen disclosures and consult qualified safety professionals.",
+        "limits": "Do not claim zero allergy risk or use an IFRA certificate as proof that reactions cannot occur.",
+        "question": "Can a natural fragrance cause an allergic reaction?",
+        "answer": "Yes. Allergy-related claims require careful definitions and supporting evidence.",
+        "sources": [
+          {
+            "title": "IFRA Standards",
+            "url": "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+          }
+        ],
+        "status": "draft educational guidance",
+        "version": "1.0",
+        "updated": "2026-12-14"
+      },
+      "newSource": "https://webgate.ec.europa.eu/circabc-ewpp/rest/download/83d29cfc-b5c8-4496-bee3-2e25f08e2e73#page=15",
+      "proposedChange": "Add EU technical working-group guidance annex IV (nonbinding guidance, 2017 with applicable elements agreed from July 2019): robust data supporting very low allergenic potential and avoidance of known allergens/precursors within guidance; no zero-risk promise. Separate EU scope from other markets and retain qualified review.",
+      "reason": "EU jurisdiction-specific guidance, original IFRA-only source insufficient.",
+      "disposition": "material proposal; unchanged native file; pending qualified review"
+    },
+    {
+      "slug": "ifra-certificate",
+      "file": "content/guides-foundation.json",
+      "sourceBlob": "65d5f47973cdd9b0ed78453e253df365b5a68f10",
+      "existing": {
+        "slug": "ifra-certificate",
+        "title": "How to verify an IFRA conformity certificate",
+        "category": "Technical documentation",
+        "summary": "An IFRA conformity certificate is issued by the fragrance mixture supplier, not by IFRA itself.",
+        "method": "Match product code, issuer, revision and intended finished-product category; consult the applicable IFRA Standards. Confirm authenticity with the issuer when possible.",
+        "limits": "A certificate is not a safety assessment or evidence of universal use suitability. Raw materials may require different conformity information.",
+        "question": "Can one IFRA limit be used for every application?",
+        "answer": "No. Applicable categories and limits must be checked for the intended product.",
+        "sources": [
+          {
+            "title": "IFRA Standards",
+            "url": "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards"
+          },
+          {
+            "title": "IFRA conformity certificates",
+            "url": "https://ifrafragrance.org/initiatives-positions/safe-use-fragrance-science/ifra-standards/certification-of-ifra-standards"
+          }
+        ],
+        "status": "draft educational guidance",
+        "version": "1.0",
+        "updated": "2026-12-14"
+      },
+      "newSource": "https://ifrafragrance.org/using-the-standards",
+      "proposedChange": "Clarify manufacturer of fragrance mixture issues certificate for specific intended finished consumer product use, not IFRA nor a raw-material supplier as such. For raw material with applicable IFRA standard, communicate conformity to that standard instead. A certificate does not replace safety assessment or laws.",
+      "reason": "Original vague raw-material wording becomes explicit.",
+      "disposition": "material proposal; unchanged native file; pending qualified review"
+    },
+    {
+      "slug": "independent-product-purchasing",
+      "file": "content/guides-foundation.json",
+      "sourceBlob": "65d5f47973cdd9b0ed78453e253df365b5a68f10",
+      "existing": {
+        "slug": "independent-product-purchasing",
+        "title": "Independent product purchasing",
+        "category": "Research methods",
+        "summary": "A useful review begins with a traceable purchase, not a supplier-selected demonstration.",
+        "method": "Predefine the product, pack size, seller channel and selection rule. Record order date, price, shipping, receipt and condition; retain a redacted order record. Acquire repeat samples through ordinary sales channels where budget permits.",
+        "limits": "Separate purchased, gifted and commissioned samples; a gift is not an anonymous purchase. Report channel and acquisition type without publishing personal payment details.",
+        "question": "Can a single purchase establish overall quality?",
+        "answer": "No. It supports findings about that sample and transaction, not every batch or outlet.",
+        "sources": [
+          {
+            "title": "Google high-quality reviews guidance",
+            "url": "https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews"
+          }
+        ],
+        "status": "draft educational guidance",
+        "version": "1.0",
+        "updated": "2026-12-14"
+      },
+      "newSource": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking",
+      "proposedChange": "Add material connection disclosure even where reviewer self-purchased if ongoing brand relationship exists, and review-level disclosure of gift or relevant link instead of home page only. US endorsement guidance context; distinguish independent payment from independent governance.",
+      "reason": "Purchase documentation alone cannot demonstrate independent review.",
+      "disposition": "material proposal; unchanged native file; pending qualified review"
+    }
+  ],
+  "comparator": {
+    "url": "https://www.intertek.com/beauty-personal-care/cosmetic-stability-testing/",
+    "accessed": "2026-12-29",
+    "observation": "Provider distinguishes inert-container cosmetic stability from packaging compatibility and climatic/mechanical cases; FRL could make corresponding evidence fields visible and keep actual specimen/package revision tied to each result. A provider page is service scope only, not proof of performed or accredited test. No verified traffic or AI rank."
+  },
+  "weekly": "Already fulfilled, no duplicate",
+  "monthly": "Already fulfilled, no duplicate"
+}
