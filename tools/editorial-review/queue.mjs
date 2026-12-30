@@ -45,6 +45,7 @@ try{
    show(project(prior.body))
   }else if(action==='approve'){
    requireThat(prior?.state==='pending'&&prior.author.toLowerCase()!==actor.toLowerCase()&&project(prior.body),'Approval requires a current record and another reviewer')
+   requireThat(db.prepare("SELECT 1 FROM log WHERE id=? AND actor=? AND event='review'").get(id,actor),'Review this record before approval')
    db.prepare("UPDATE entries SET state='approved' WHERE id=?").run(id)
   }else if(action==='withdraw'){
    requireThat(prior&&prior.state!=='withdrawn','No active record')
