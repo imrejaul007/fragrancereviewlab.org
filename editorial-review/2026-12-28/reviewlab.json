@@ -1,0 +1,382 @@
+{
+  "portal": "Fragrance Review Lab",
+  "date": "2026-12-28",
+  "source_main": "33a8bd5a6744e0e078c3e49fd32d929fb8f42c6a",
+  "source_tree": "6569dc4ef3231b6f1bd9b33af4fa9c3dfe600577",
+  "publication_enabled": false,
+  "classification": "review-only candidate",
+  "records": [
+    {
+      "slug": "odor-threshold-is-not-recognition-fragrance",
+      "title": "What a measured odor threshold does not tell a perfume reviewer",
+      "sources": [
+        {
+          "title": "ISO 13301:2018",
+          "url": "https://www.iso.org/standard/68901.html",
+          "locator": "public abstract and 2023 confirmation",
+          "accessed": "2026-12-28"
+        }
+      ],
+      "body": [
+        "An advertised fragrance that is detectable at a small concentration may still be hard to identify, and its threshold says nothing by itself about whether people like it. ISO 13301:2018 remains current according to its public catalogue after confirmation in 2023. Its scope concerns a three-choice forced response procedure and processing observations to estimate thresholds with uncertainty. It compares a stimulus against reference material. That comparison may establish discrimination under defined conditions, not necessarily the ability to name the odor.",
+        "A project evaluating two unfamiliar aromatic materials should define its question in advance. Are trained assessors detecting a difference against the chosen carrier, identifying the odor family, or judging preference? Those tasks have different response variables. A hypothetical result saying one substance was discernible at a lower tested level than another cannot be converted into a prediction of perfume longevity. It also cannot establish that customers will perceive every product formulated with the substance at the same level. Mixture composition, carrier, exposure conditions, assessor selection and uncertainty can differ.",
+        "When commissioning a threshold study, ask the specialist to retain the exact stimulus identity, sample and reference matrices, presentation design, assessor population, dose-response analysis, reported uncertainty and deviations. Ask them to identify whether the comparison was against a reference known to be free of the tested stimulus. If its composition was uncertain, preserve that limitation. The report should identify the actual endpoint before using numbers in a ranking. Never ask an unqualified person to test unidentified concentrates or design exposure conditions from a catalogue abstract. The public ISO description explains the method’s boundaries; it does not provide a complete protocol or approval. No FRL panel, exposure or measurements took place for this article."
+      ],
+      "qa": {
+        "question": "Can a lower detection threshold prove better perfume projection or recognition?",
+        "answer": "No. It is a conditional discrimination estimate, not a measure of recognition, preference, wear duration, or overall product quality."
+      },
+      "state": "review-only",
+      "publication_enabled": false,
+      "date": "2026-12-28"
+    },
+    {
+      "slug": "fragrance-pack-lot-aql-isolated-inspection",
+      "title": "Which receiving inspection claim fits a recurring perfume lot versus a one-off purchase?",
+      "sources": [
+        {
+          "title": "ISO 2859-1:2026",
+          "url": "https://www.iso.org/standard/2859-1",
+          "locator": "catalogue, AQL lot-by-lot attribute sampling",
+          "accessed": "2026-12-28"
+        },
+        {
+          "title": "ISO 2859-2:2020",
+          "url": "https://www.iso.org/standard/64505.html",
+          "locator": "public abstract, isolated lot",
+          "accessed": "2026-12-28"
+        }
+      ],
+      "body": [
+        "Receiving teams often ask for an AQL report without defining which lot or inspection scheme it represents. The 2026 edition of ISO 2859-1 addresses attribute sampling schemes indexed by an acceptance quality limit for continuing lot inspection. The related 2020 ISO 2859-2 addresses isolated lots using limiting quality, where the switching approach for a continuing series is not applicable. The distinction matters for a brand buying a recurring carton supply versus one special launch shipment.",
+        "Imagine two hypothetical deliveries: one installment in a long-term contract for the same atomizer assembly, and one isolated limited edition from another approved supplier. A completed inspection report for the first could reflect the contract’s continuing series and history. It cannot automatically determine the appropriate sampling decision for the isolated purchase, even if both deliveries carry the same carton count. Changing the manufacturer, component, approved design or acceptance criteria may change the relevant population. Do not simply transfer a historical sample size or use the AQL number as an observed defect percentage.",
+        "Before the delivery arrives, document the exact lot definition, inspection unit, defect classification and acceptance plan. Retain the edition and the reason the selected scheme applies, including any applicable inspection-state decisions for a continuing series. A qualified inspection specialist should choose the plan and perform the inspection; a buyer should request the actual sampled counts, observed nonconformities and decision separately from the proposed plan. A passing sampled result is not proof of zero defects, product authenticity or legal compliance across unsampled goods. The public standard summaries establish scope only, not the detailed tables or applicable contract. Report any change of scope instead of publishing an unqualified approval badge."
+      ],
+      "qa": {
+        "question": "Does a passed AQL inspection prove every perfume bottle in the lot is defect-free?",
+        "answer": "No. It supports a sampling decision under a specified scheme, criteria and lot; it cannot establish defect-free goods or replace separate product checks."
+      },
+      "state": "review-only",
+      "publication_enabled": false,
+      "date": "2026-12-28"
+    },
+    {
+      "slug": "fragrance-sensitisation-defined-approach-endpoint-2026",
+      "title": "Read the endpoint before interpreting a skin sensitisation defined approach",
+      "sources": [
+        {
+          "title": "OECD TG 497 (2 July 2026)",
+          "url": "https://www.oecd.org/en/publications/guideline-no-497-defined-approaches-on-skin-sensitisation_b92879a4-en.html",
+          "locator": "abstract Parts I–III",
+          "accessed": "2026-12-28"
+        },
+        {
+          "title": "OECD draft consultation October 2026",
+          "url": "https://www.oecd.org/en/events/public-consultations/2026/10/first-commenting-round-on-the-reconstructed-human-epidermis-based-test-strategy-based-defined-approach-for-skin-sensitisation.html",
+          "locator": "draft commenting round, not adopted text",
+          "accessed": "2026-12-28"
+        }
+      ],
+      "body": [
+        "The OECD guideline issued on 2 July 2026 describes defined approaches for skin sensitisation: combinations of specified information inputs interpreted by a fixed procedure. Its published scope separates hazard identification, potency and a quantitative point of departure. These are conceptually different outputs. A study may answer whether a material presents a potential sensitisation hazard under the approach’s scope without establishing a safe concentration for every completed perfume, every use pattern or every individual.",
+        "A hypothetical technical dossier contains a material-level hazard conclusion under one approach and an unrelated finished-product description. A reviewer should not transform the conclusion into a broad statement that a finished product is safe for sensitive skin. Check the exact substance or mixture, the assessed endpoint, selected defined approach and applicability boundaries with the specialist. Record the actual guideline edition, the evidence inputs, the stated outcome and its uncertainty or inconclusive status. Treat a partial dossier as incomplete rather than selecting the most favorable individual result.",
+        "The October 2026 OECD public consultation on a proposed reconstructed human epidermis strategy is separate from the July published guideline. A submitted draft is not automatically an adopted method. Obtain the current authoritative edition and identify which approach the issuer actually used before changing the report or product claims.",
+        "Qualified assessment is necessary to interpret relevance to the intended finished formulation and use; this article supplies no medical advice, product assessment or test recipe. Do not run an informal skin test with unidentified raw fragrance oil or tell a reader that a laboratory result removes the need for a safety assessment. No real sensory or toxicological test, sample, provider or approved concentration was obtained."
+      ],
+      "qa": {
+        "question": "Can a hazard conclusion under OECD TG 497 certify a finished perfume as hypoallergenic?",
+        "answer": "No. It is evidence concerning a specified endpoint and test material; separate qualified finished-product assessment and appropriate claim substantiation are necessary."
+      },
+      "state": "review-only",
+      "publication_enabled": false,
+      "date": "2026-12-28"
+    },
+    {
+      "slug": "fragrance-carton-distribution-sequence-evidence",
+      "title": "Why a carton performance report needs the tested distribution sequence",
+      "sources": [
+        {
+          "title": "ASTM D4169-23e1",
+          "url": "https://store.astm.org/standards/d4169",
+          "locator": "public significance/use and scope",
+          "accessed": "2026-12-28"
+        },
+        {
+          "title": "Intertek stability testing",
+          "url": "https://www.intertek.com/beauty-personal-care/cosmetic-stability-testing/",
+          "locator": "public service taxonomy only",
+          "accessed": "2026-12-28"
+        }
+      ],
+      "body": [
+        "An intact retail perfume box and an intact shipping carton answer different questions. ASTM D4169 describes evaluating shipping units using a sequence of anticipated distribution stresses. The public significance-and-use text for D4169-23e1 describes sequential testing on the same containers, with performance-test shipping units remaining unopened through the sequence. A series of separate demonstrations on fresh cartons does not establish the same evidence as a test of the specified sequence on one test unit.",
+        "Consider a hypothetical fragrance gift set placed in an export outer carton with dividers. One test report relates to the outer carton with a full configuration; a second relates only to an empty carton. A brand should not combine the two results into a claim that the filled perfume is validated for every courier route. The interaction of glass, closure, inserts, orientation and carton changes the relevant shipping-unit configuration. If the test item was opened during a sequence, record why and ask the laboratory whether the intended report scope is affected.",
+        "Request the precise package configuration, actual contents or approved substitute, test classification, edition and sequence identification, specimen count, conditioning record, observed failure modes and acceptance criteria. Preserve actual supplier and lot evidence separately from the test report. Intertek’s published service description illustrates the distinction between distribution or mechanical testing, formulation stability and compatibility with final packaging; it is not a guarantee of the provider’s capacity or accreditation for a specific order. A passed distribution simulation is not proof of regulatory dangerous-goods packaging, carrier acceptance, chemical compatibility or future damage-free transport. Qualified specialists must design and operate any applicable test and evaluate real evidence. FRL has not tested or shipped any package for this desk guide."
+      ],
+      "qa": {
+        "question": "Can separate drop-test demonstrations on fresh cartons substitute for a report covering the sequential shipping-unit test?",
+        "answer": "No. Establish the requested test scope and configuration; separate demonstrations do not by themselves establish the performance of the specified sequence."
+      },
+      "state": "review-only",
+      "publication_enabled": false,
+      "date": "2026-12-28"
+    },
+    {
+      "slug": "fragrance-color-difference-cie-lab-scope",
+      "title": "A perfume color difference number needs a measurement and viewing context",
+      "sources": [
+        {
+          "title": "ISO/CIE 11664-6:2022",
+          "url": "https://www.iso.org/standard/82662.html",
+          "locator": "public abstract, CIELAB inputs, scope restrictions",
+          "accessed": "2026-12-28"
+        }
+      ],
+      "body": [
+        "A supplier may offer a color comparison of two fragrance batches expressed as a single number. ISO/CIE 11664-6:2022 specifies the CIEDE2000 color difference calculation using appropriately determined CIELAB coordinates. Its catalogue scope includes color stimuli associated with reflecting or transmitting objects, subject to conditions, and excludes stimuli perceived as emitting or specularly reflecting primary-source light. That is a defined calculation, not a universal appearance or quality score.",
+        "A hypothetical perfume bottle appears warmer than a retained comparison sample in one photograph, but not in another. Different bottle tint, light, camera processing, sample path or viewing setup could explain a visible difference. A photo-based observation does not justify a numerical color difference calculated from unverified pixel values. Even a legitimate instrumental result says only what was measured in the given configuration. It does not prove formulation adulteration, chemical stability, odor consistency or authenticity.",
+        "Ask a qualified color-measurement specialist to supply the actual specimen identities, measurement geometry, instrument and calibration reference, optical path or container where relevant, illumination/observer conditions and input coordinates. Request the chosen difference formula, repeat observations or uncertainty where applicable and the agreed acceptance criterion. Do not invent a generic threshold for acceptable perfume color change: the intended application, measurement arrangement and validated product specification matter. Retain both raw observations and the report interpretation, and refer conflicting color and fragrance findings for separate investigation. A consumer may note appearance without suggesting that the visible color determines smell or safety. No FRL instrument measurement, calibration, lab result, tested brand, or pass/fail claim is represented; the published abstract sets method scope only and is not a substitute for the full licensed standard."
+      ],
+      "qa": {
+        "question": "Does a CIEDE2000 color difference value identify why a perfume changed color?",
+        "answer": "No. It quantifies a defined difference for comparable inputs; cause, chemical stability, authenticity and odor performance require separate evidence."
+      },
+      "state": "review-only",
+      "publication_enabled": false,
+      "date": "2026-12-28"
+    }
+  ],
+  "pillar": {
+    "slug": "fragrance-evidence-endpoint-and-specimen-qualification",
+    "title": "From a reviewer’s question to an admissible fragrance evidence statement",
+    "sources": [
+      {
+        "title": "ISO 13301:2018",
+        "url": "https://www.iso.org/standard/68901.html",
+        "locator": "public abstract and 2023 confirmation",
+        "accessed": "2026-12-28"
+      },
+      {
+        "title": "ISO 2859-1:2026",
+        "url": "https://www.iso.org/standard/2859-1",
+        "locator": "catalogue, AQL lot-by-lot attribute sampling",
+        "accessed": "2026-12-28"
+      },
+      {
+        "title": "ISO 2859-2:2020",
+        "url": "https://www.iso.org/standard/64505.html",
+        "locator": "public abstract, isolated lot",
+        "accessed": "2026-12-28"
+      },
+      {
+        "title": "OECD TG 497 (2 July 2026)",
+        "url": "https://www.oecd.org/en/publications/guideline-no-497-defined-approaches-on-skin-sensitisation_b92879a4-en.html",
+        "locator": "abstract Parts I–III",
+        "accessed": "2026-12-28"
+      },
+      {
+        "title": "ASTM D4169-23e1",
+        "url": "https://store.astm.org/standards/d4169",
+        "locator": "public significance/use and scope",
+        "accessed": "2026-12-28"
+      },
+      {
+        "title": "ISO/CIE 11664-6:2022",
+        "url": "https://www.iso.org/standard/82662.html",
+        "locator": "public abstract, CIELAB inputs, scope restrictions",
+        "accessed": "2026-12-28"
+      },
+      {
+        "title": "Intertek stability testing",
+        "url": "https://www.intertek.com/beauty-personal-care/cosmetic-stability-testing/",
+        "locator": "public service taxonomy only",
+        "accessed": "2026-12-28"
+      }
+    ],
+    "body": [
+      "A trustworthy review starts by specifying the observation it can actually defend. A bottle may be liked, a shipment may have survived a distribution simulation, a batch may meet a dimensional specification, and a material may be assigned a hazard endpoint. These findings are not interchangeable. Build an evidence decision register around each proposed public statement, rather than attaching a single undifferentiated score to a perfume or supplier. This is a practical editorial screening method, not a formal test or accreditation requirement.",
+      "First, write the proposed statement and its intended audience. Identify whether it is subjective, a purchasing observation, a packaging or sensory test, a statistical sampling decision, an analytical measurement, a toxicology endpoint, or a commercial claim. State exactly which sample, lot, version, container, geography and date the statement concerns. If the underlying evidence concerns a different formulation, configuration or product code, hold the claim. Do not assume that equivalent trade names or photos resolve identity.",
+      "Second, distinguish the method from the result. For sensory thresholds, locate the reference matrix and actual discrimination endpoint; the ISO 13301 abstract is not evidence of a panel having performed a study. A CIEDE2000 difference calculation depends on appropriate input measurements, not ordinary photographs. A delivery inspection should identify whether the lot is recurring or isolated before using an attribute-sampling scheme. These checks concern fit between the method and proposed statement. Even a technically correct result can be unsuitable for a different assertion.",
+      "Third, establish independent provenance. Record the documented report issuer, competence scope where relevant, evidence identifier and exact edition, date, sample identity, restrictions on sharing, and any conflicts or funding. Ask whether the observation is genuinely independent or a supplier-issued statement. Do not present corporate affiliation or a paid service as independent testing. Keep permission for private analysis separate from permission to publish. A correction should refer to an exact prior evidence statement and preserve its audit trail.",
+      "Fourth, identify the disposition: supported for exact scope, supported only with limitations, or pending/hold. A hypothetical gift set has a shipping simulation report on an older carton insert, a color reading on a different bottle, and a sensory note from a single customer. The shipping and color evidence cannot support the current configuration without review. The customer’s note may be a subjective observation if genuine and properly disclosed, not a measured product rating. Return the claims to their appropriate owners instead of filling gaps with favorable generalizations.",
+      "Finally, write the scope and limits beside the statement. A lab review cannot certify all customer experiences. A packaging test cannot guarantee carrier approval or that all future deliveries arrive undamaged. A toxicology endpoint cannot act as an overall product safety approval. An independent qualified reviewer should evaluate applicable evidence and the separate editor should confirm the exact statement and digest before publishing. A pending row stays pending; a missing report is not a failure finding. The worksheet supports this decision without requiring real customer data or test counts. No FRL test, rating, provider endorsement, product certification or implementation of a method occurred for this guide."
+    ],
+    "qa": {
+      "question": "Can several unrelated evidence documents be combined into a single product quality pass?",
+      "answer": "No. Match the exact specimen, method, endpoint and intended claim; keep incompatible evidence separate or hold the claim pending qualified review."
+    },
+    "state": "review-only",
+    "publication_enabled": false
+  },
+  "older": {
+    "reviewed": [
+      {
+        "slug": "external-review-sources",
+        "decision": "proposed",
+        "sources": [
+          {
+            "title": "Google Search Central review snippet",
+            "url": "https://developers.google.com/search/docs/appearance/structured-data/review-snippet",
+            "locator": "guidelines, lines 566–580",
+            "accessed": "2026-12-28"
+          },
+          {
+            "title": "Google Maps terms",
+            "url": "https://cloud.google.com/maps-platform/terms",
+            "locator": "section 3 licensing",
+            "accessed": "2026-12-28"
+          }
+        ],
+        "proposal": "Add Google Search Central’s explicit rule against aggregating other-site ratings, distinct from Maps licensing and use restrictions. A properly licensed reference cannot automatically become FRL first-party star markup; retain permitted link and provenance independently. No copy, scrape or aggregation.",
+        "observedDate": "2026-12-28",
+        "originalUpdated": "2026-12-14",
+        "applied": false
+      },
+      {
+        "slug": "fragrance-packaging-label-review",
+        "decision": "proposed",
+        "sources": [
+          {
+            "title": "FDA cosmetics labeling guide",
+            "url": "https://www.fda.gov/cosmetics/cosmetics-labeling-regulations/cosmetics-labeling-guide",
+            "locator": "PDP and information panels, inner/outer, exemptions",
+            "accessed": "2026-12-28"
+          }
+        ],
+        "proposal": "Add US finished cosmetic example: distinguish principal display panel identity and net contents from information panel business and ingredient details, while identifying inner/outer package rules and relevant exceptions. Do not claim one universal label layout, proof of authenticity or full FDA compliance.",
+        "observedDate": "2026-12-28",
+        "originalUpdated": "2026-12-14",
+        "applied": false
+      },
+      {
+        "slug": "france-fragrance-house-verification",
+        "decision": "proposed",
+        "sources": [
+          {
+            "title": "INPI evidence of legal existence",
+            "url": "https://www.inpi.fr/realiser-demarches/formalites-dentreprises/documents-justifiant-lexistence-dune-entreprise",
+            "locator": "RNE registration certificate",
+            "accessed": "2026-12-28"
+          },
+          {
+            "title": "EU 2023/1545",
+            "url": "https://eur-lex.europa.eu/eli/reg/2023/1545",
+            "locator": "Annex III amendment",
+            "accessed": "2026-12-28"
+          },
+          {
+            "title": "IFRA understanding standards",
+            "url": "https://ifrafragrance.org/understanding-standards",
+            "locator": "standard scope and conformity",
+            "accessed": "2026-12-28"
+          }
+        ],
+        "proposal": "Add exact DATA INPI RNE registration certificate as legal-identity evidence via SIREN/SIRET; registration details do not establish lot manufacture in Grasse. Keep origin, facility and allergen assessment independent.",
+        "observedDate": "2026-12-28",
+        "originalUpdated": "2026-12-14",
+        "applied": false
+      },
+      {
+        "slug": "genuine-review-checklist",
+        "decision": "proposed",
+        "sources": [
+          {
+            "title": "FTC Q&A",
+            "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers",
+            "locator": "Sections 465.2, 465.4 and testimonial distinction",
+            "accessed": "2026-12-28"
+          }
+        ],
+        "proposal": "Separate editing a true firsthand review from invented identity/experience, and explain that a consumer review featured in business advertising becomes a testimonial for FTC rule purposes. Disclose material connections and preserve original context; do not present testimonial as anonymous neutral review.",
+        "observedDate": "2026-12-28",
+        "originalUpdated": "2026-12-14",
+        "applied": false
+      },
+      {
+        "slug": "germany-fragrance-oil-documentation",
+        "decision": "proposed",
+        "sources": [
+          {
+            "title": "BAuA TRGS 220",
+            "url": "https://www.baua.de/EN/Service/Technical-rules/TRGS/pdf/TRGS-220.pdf?__blob=publicationFile&v=2#page=3",
+            "locator": "3.5 German-language SDS",
+            "accessed": "2026-12-28"
+          },
+          {
+            "title": "EU 2023/1545",
+            "url": "https://eur-lex.europa.eu/eli/reg/2023/1545",
+            "locator": "Annex III amendment",
+            "accessed": "2026-12-28"
+          },
+          {
+            "title": "IFRA understanding standards",
+            "url": "https://ifrafragrance.org/understanding-standards",
+            "locator": "standard scope and conformity",
+            "accessed": "2026-12-28"
+          }
+        ],
+        "proposal": "For required SDS in German market, BAuA TRGS 220 §3.5 specifies German language for substances and mixtures placed on that market. Distinguish bulk ingredient and finished end-user cosmetic scope; obtain competent applicability review, not an automatic SDS requirement for every perfume.",
+        "observedDate": "2026-12-28",
+        "originalUpdated": "2026-12-14",
+        "applied": false
+      }
+    ],
+    "actual_old_review_count": 5,
+    "applied_count": 0,
+    "ordering": "next five actual dated tie rows from Dec27 log; 150 source records checked, native content not mutated",
+    "nextEligible": [
+      "ghana-fragrance-supplier-verification",
+      "global-fragrance-research",
+      "hypoallergenic-claims",
+      "ifra-certificate",
+      "independent-product-purchasing"
+    ]
+  },
+  "resource": {
+    "filename": "frl-endpoint-specimen-qualification.csv",
+    "fields": [
+      "claim_id",
+      "proposed_statement",
+      "claim_type",
+      "product_code",
+      "lot_or_version",
+      "sample_matrix",
+      "configuration",
+      "market",
+      "evidence_issuer",
+      "report_reference",
+      "source_locator",
+      "method_edition",
+      "endpoint",
+      "reference_or_control",
+      "measurement_context",
+      "result_as_reported",
+      "uncertainty_or_limits",
+      "scope_match",
+      "permission_status",
+      "conflict_or_funding",
+      "review_decision",
+      "qualified_reviewer_role",
+      "next_review_date",
+      "release_digest_reference"
+    ],
+    "csv": "claim_id,proposed_statement,claim_type,product_code,lot_or_version,sample_matrix,configuration,market,evidence_issuer,report_reference,source_locator,method_edition,endpoint,reference_or_control,measurement_context,result_as_reported,uncertainty_or_limits,scope_match,permission_status,conflict_or_funding,review_decision,qualified_reviewer_role,next_review_date,release_digest_reference\n,,,,,,,,,,,,,,,,,,,,,,,\n,,,,,,,,,,,,,,,,,,,,,,,\n,,,,,,,,,,,,,,,,,,,,,,,\n,,,,,,,,,,,,,,,,,,,,,,,\n,,,,,,,,,,,,,,,,,,,,,,,\n",
+    "notes": "24 fields, five blank rows. No actual test or personal data."
+  },
+  "comparison": {
+    "source": {
+      "title": "Intertek stability testing",
+      "url": "https://www.intertek.com/beauty-personal-care/cosmetic-stability-testing/",
+      "locator": "public service taxonomy only",
+      "accessed": "2026-12-28"
+    },
+    "observed": "Issuer separates formulation stability in inert container from compatibility in final package and advertises mechanical/climatic testing; provider statements not proof of capability or approval for a specific fragrance.",
+    "gap": "FRL evidence notes should explicitly separate formulation, pack compatibility, distribution sequence, and color/odor endpoint. Add claim-specific dispositions and precise test configuration, not a provider rating or copy of service copy.",
+    "scope": "Partial public content-format benchmark; no verified SEO ranking, traffic or AI citation."
+  },
+  "monthly": {
+    "status": "Dec27 distinct 4 CPSC notice report already completed review-only; no duplication",
+    "audit": "Existing 150 draft records (105 buyer/27 foundation/18 specialist), no new native content detected in current 3 files. Twenty-five genuine legacy draft reviews since Dec24; pending proposals remain unapplied. Current native publication requires visible(), PUBLICATION_ENABLED true, approved DB slug/digest and named distinct editor/reviewer. New offline blind-pair queue accepts assertions of two independent reviewers and notes locked before reveal but authenticates neither; no native release. No actual old public publication verified. Exact guide blob SHA for buyers e0a57ec12b7e5c1105301bf19eb0c3cf391c0cf9, foundation 65d5f47973cdd9b0ed78453e253df365b5a68f10 and specialist 78099898342b49641e061d08b4d47c391ccc7a94 unchanged vs main 7c1683e9. Root synthetic CLI: same actor rejected, second synthetic actor approved and exported, 2099 future date fields ignored because the projection has no lastWeek, withdrawal export zero. This verifies local software behavior, not approval or a laboratory test. Fresh signed-out root, robots and relevant draft route returned HTTP503 from this environment; no site-wide outage claim. Neither connected Vercel team has a matching project by name or repository. Public abstract/reference only; do not acquire or reproduce proprietary standard tables."
+  },
+  "release_gate": "Review-only, no native file mutation or Git branch by this worker. Require appropriate laboratory, sensory, legal and safety review; approved digest and real public gate. Do not claim physical testing, rating, accreditation, approval, or publisher independence."
+}

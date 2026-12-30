@@ -37,6 +37,11 @@ async function main() {
     assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('href')),'#main');
     await page.keyboard.press('Enter');
     await page.waitForFunction(()=>document.activeElement.id==='main');
+    const planning = page.locator('.ed-links input');
+    assert.equal(await planning.count(),3);
+    await planning.first().check();
+    await page.reload();
+    assert.equal(await planning.first().isChecked(),false);
     await page.goto('/buyer-checklist');
     await page.locator('select[name="country"]').selectOption('IN');
     await page.locator('select[name="type"]').selectOption({label:'Hindi oud oil'});

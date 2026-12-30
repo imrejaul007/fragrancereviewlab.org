@@ -11,3 +11,10 @@ test('health reports only the compiled revision for the configured origin',()=>{
   assert.throws(()=>checkRelease(origin,origin,'unknown',sha));
   assert.throws(()=>checkRelease(origin,origin,'invalid',undefined));
 });
+
+test('only unversioned local builds can move between loopback ports',()=>{
+  const local='http://localhost:3000', alt='http://127.0.0.1:3091';
+  assert.equal(checkRelease(local,alt,'unknown'),null);
+  assert.throws(()=>checkRelease(local,alt,'a'.repeat(40)));
+  assert.throws(()=>checkRelease(local,'https://example.org','unknown'));
+});
