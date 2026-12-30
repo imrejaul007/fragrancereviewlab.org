@@ -54,7 +54,12 @@ function checkCanonical(body, expected) {
 checkCanonical(home, absolute('/'));
 const robots = await get('/robots.txt');
 assert.ok(robots.includes(absolute('/sitemap.xml')));
-assert.equal(JSON.parse(await get('/api/health')).status, 'ok');
+const health = JSON.parse(await get('/api/health'));
+assert.equal(health.status, 'ok');
+if (process.env.FRL_EXPECTED_SHA) {
+  assert.match(process.env.FRL_EXPECTED_SHA, /^[a-f0-9]{40}$/);
+  assert.equal(health.revision, process.env.FRL_EXPECTED_SHA, 'Unexpected deployed revision');
+}
 const xml = await get('/sitemap.xml');
 const locs = (x) => Array.from(x.matchAll(/<loc>(.*?)<\/loc>/g), (m) => m[1]);
 const pages = [];
