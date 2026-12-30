@@ -79,3 +79,7 @@ Apply migrations through 012 before routing traffic. Keep all source review note
 ## Private vault lifecycle
 
 Apply migration 018 and the reviewed runtime grants. Follow [Vault maintenance](VAULT-MAINTENANCE.md) to verify, rotate and explicitly dispose of retained evidence with a genuine authorized case. There is no default automatic expiry or erasure claim. The owner-only commands are closed by default for mutation, require a matching dedicated database and preserve source decisions and unrelated evidence. CI uses a rolled-back fixture, not a production recovery receipt.
+
+## Inspect all 15 delivery phases
+
+Run `node scripts/inspect-existing-vps-db.mjs` with the private runtime DATABASE_URL for fragrance_review_lab. Keep the JSON private. The report reads one consistent snapshot, counts each known table once, and lists missing tables, empty tables and manual checks by phase. An empty dispute or disposal history can be normal. Counts include drafts and historical decisions. They do not prove current approvals, valid evidence, deployment or launch readiness. Review the actual evidence with the relevant independent staff before changing gates.
