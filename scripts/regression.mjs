@@ -120,6 +120,16 @@ try {
   assert.ok(india,'India country guide fixture');
   await db.query("INSERT INTO guide_reviews(slug,digest,editor_id,reviewer_id,status,source_notes,reviewer_credit,reviewed_at) VALUES($1,$2,$3,$4,'approved','Fixture only','Test credit',now())",[india.slug,guideDigest(india),editor.id,reviewer.id]);
   assert.doesNotMatch(await get('/markets/in'),/<meta [^>]*name="robots"[^>]*noindex/);
+  const firstMarket = await get('/markets/in');
+  const secondMarket = await get('/markets/in?page=2');
+  assert.match(firstMarket,/href="\/markets\/in\?page=2"/);
+  assert.match(secondMarket,/href="\/markets\/in"[^>]*>Previous/);
+  assert.match(secondMarket,/name="robots"[^>]*noindex/);
+  const marketTitles = html => [...html.matchAll(/>Sample (\d+)<\/a>/g)].map(m=>m[1]);
+  assert.equal(new Set([...marketTitles(firstMarket),...marketTitles(secondMarket)]).size,16);
+  assert.equal(marketTitles(await get('/markets/in?page=1257')).length,3);
+  await get('/markets/in?page=1258',404);
+  await get('/markets/in?page=2&page=3',404);
   assert.match(await get('/markets/in?filter=1'),/<meta [^>]*name="robots"[^>]*noindex/);
   assert.match(await get('/sitemaps/base.xml'),/\/markets\/in</);
   await db.query("UPDATE guide_reviews SET status='revoked' WHERE slug=$1",[india.slug]);
@@ -159,6 +169,8 @@ try {
   assert.equal(results.structuredContent.data.length, 50);
   assert.ok(results.structuredContent.nextAfter);
   assert.match(results.structuredContent.data[0].url, /companies\/test-1$/);
+  await get('/sitemaps/base-1.xml',404);
+  await get('/sitemaps/00.xml',404);
   const index = await get('/sitemap.xml');
   const paths = Array.from(
     index.matchAll(/<loc>(.*?)<\/loc>/g),

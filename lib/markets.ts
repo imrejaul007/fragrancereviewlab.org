@@ -4,7 +4,7 @@ import {approvedGuides} from './guide-publication';
 import {query} from './db';
 import {visible} from './site.mjs';
 import {recordUrl} from './records';
-import {hasMarketEvidence,marketCode} from './market-policy.mjs';
+import {hasMarketEvidence,marketCode,marketPageSize} from './market-policy.mjs';
 const codes=Object.values(regions).flat();
 export function market(segment:string){
  const code=marketCode(segment,codes);
@@ -13,9 +13,9 @@ export function market(segment:string){
  return {code,region,place:guideCountryNames.of(code)??code,guide:countryGuides[code]??null,path:'/markets/'+segment};
 }
 const eligibleKinds="kind IN ('company','product','test','document','research','verification')";
-export async function marketRecords(code:string){
+export async function marketRecords(code:string,page=1){
  if(!visible())throw Error('Display paused');
- const rows=await query("SELECT kind,slug,title,summary,updated_at,count(*) OVER() AS inventory FROM visible_records WHERE status='published' AND country=$1 AND "+eligibleKinds+" ORDER BY updated_at DESC,id DESC LIMIT 8",[code]);
+ const rows=await query("SELECT kind,slug,title,summary,updated_at,count(*) OVER() AS inventory FROM visible_records WHERE status='published' AND country=$1 AND "+eligibleKinds+" ORDER BY updated_at DESC,id DESC LIMIT $2 OFFSET $3",[code,marketPageSize,(page-1)*marketPageSize]);
  return {count:Number(rows[0]?.inventory??0),items:rows.map(r=>({...r,url:recordUrl(r.kind,r.slug)}))};
 }
 export async function marketIndexPaths(approved:Awaited<ReturnType<typeof approvedGuides>>){

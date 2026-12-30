@@ -1,3 +1,4 @@
+import {baseOffset,baseShardNames,capacity} from './sitemap-policy.mjs';
 import { approvedTranslations } from './languages';
 import { sections } from './catalog';
 import { query } from './db';
@@ -28,10 +29,11 @@ function entry(url: string, date?: Date) {
 }
 export async function sitemap(file?: string) {
   if (!visible()) throw Error('Paused');
-  if (file && !/^(base|[0-9]{1,15})\.xml$/.test(file))
+  const offset = file ? baseOffset(file) : null;
+  if (file && offset === null && !/^(0|[1-9][0-9]{0,14})\.xml$/.test(file))
     return new Response(null, { status: 404 });
   const urls: string[] = [];
-  if (!file || file === 'base.xml') {
+  if (!file || offset !== null) {
     const kinds = await query(
       "SELECT DISTINCT kind FROM visible_records WHERE status='published'",
     );
@@ -79,13 +81,18 @@ export async function sitemap(file?: string) {
       ),
     );
   }
+  if (offset !== null) {
+    if (offset >= urls.length) return new Response(null, {status:404});
+    urls.splice(offset + capacity);
+    urls.splice(0, offset);
+  }
   if (!file) {
     const buckets = await query(
       "SELECT DISTINCT ((id-1)/10000) AS n FROM visible_records WHERE status='published' ORDER BY n",
     );
-    if (urls.length + batch > 50000 || buckets.length > 1 || buckets[0]?.n > '0') {
-      const names = ['base', ...buckets.map((b) => b.n)];
-      if (names.length > 50000)
+    if (urls.length + batch > capacity || buckets.length > 1 || buckets[0]?.n > '0') {
+      const names = [...baseShardNames(urls.length), ...buckets.map((b) => b.n)];
+      if (names.length > capacity)
         throw Error('Sitemap partition capacity exceeded');
       return xml(
         '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
@@ -101,7 +108,7 @@ export async function sitemap(file?: string) {
       );
     }
   }
-  if (file !== 'base.xml') {
+  if (offset === null) {
     const start = BigInt(file?.split('.')[0] ?? '0') * BigInt(batch);
     if (start >= 9223372036854775807n)
       return new Response(null, { status: 404 });
@@ -120,7 +127,7 @@ export async function sitemap(file?: string) {
       ),
     );
   }
-  if (urls.length > 50000) throw Error('Sitemap URL capacity exceeded');
+  if (urls.length > capacity) throw Error('Sitemap URL capacity exceeded');
   return xml(
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
       urls.join('') +
