@@ -2,178 +2,79 @@ import Link from 'next/link';
 import { countryGuides } from '../lib/guides';
 import { sections, categories } from '../lib/catalog';
 import { pageMeta, publisher, jsonLd } from '../lib/metadata';
-export const metadata = pageMeta(
-  '/',
-  'Fragrance reviews and supplier research',
-  'Explore fragrance testing methods, verify product documentation and find supplier research with evidence and conflict disclosures.',
-);
+import { absolute } from '../lib/site.mjs';
+
+export const metadata = pageMeta('/', 'Fragrance reviews and supplier research',
+  'Check fragrance suppliers, compare sample batches and read perfume test reports. Find buyer guides, research methods and a printable checklist.');
+
+const tasks = [
+  ['Check a supplier','Match the seller’s identity to the invoice and payment details.','verify-fragrance-supplier','M5 29V12L20 5l15 7v17M11 34V17h18v17M16 22h8m-8 5h8M4 34h32'],
+  ['Read a batch report','Find the batch number, test method and results on a certificate of analysis.','certificate-of-analysis','M8 5h16l8 8v21H8zM24 5v9h8M14 20h12m-12 6h7'],
+  ['Compare samples','Record differences between the approved sample and a bulk delivery.','sample-vs-bulk','M5 6h12M8 6v11L4 28q-2 6 4 6h7q5 0 3-6l-4-11V6M7 24h9M23 6h12m-9 0v22a4 4 0 0 0 8 0V6M26 20h8'],
+];
+const answers = [
+  ['What should I check before ordering fragrance oil?', 'Match the supplier’s legal name to the invoice, request the batch documents and keep a labelled sample for comparison.', '/buyer-checklist','Build a buyer checklist'],
+  ['How can I compare perfume longevity?', 'Apply equal amounts to identical strips at the same time. Use blind labels and record what you can smell at fixed intervals. Strip results alone cannot predict wear on skin.', '/guides/perfume-longevity','Read the longevity guide'],
+  ['Does an empty listing mean a supplier failed?', 'No. It means there is no matching published record. A rating requires supporting evidence and review.', '/methodology','See the review method']
+];
 export default function Home() {
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: jsonLd({ '@context': 'https://schema.org', ...publisher }),
-        }}
-      />
-      <section className="hero">
-        <div className="eyebrow">A global research initiative in formation</div>
-        <h1>How to check a fragrance supplier</h1>
-        <p>
-          Before you order, check the seller’s identity, compare batch documents
-          and decide what a sample can tell you. Fragrance Review Lab explains
-          each step and the evidence behind it.
-        </p>
-        <div className="inline">
-          <Link className="button primary" href="/buyer-checklist">
-            Build a buyer checklist
-          </Link>
-          <Link href="/methodology">See how we review evidence</Link>
-          <Link href="/about">About the project</Link>
+  return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html:jsonLd({
+      '@context':'https://schema.org','@graph':[publisher,{
+        '@type':'WebSite','@id':absolute('/#website'),url:absolute('/'),name:publisher.name,
+        publisher:{'@id':publisher['@id']},inLanguage:'en'
+      },{'@type':'WebPage',url:absolute('/'),name:metadata.title,isPartOf:{'@id':absolute('/#website')},
+        mainEntity:{'@type':'ItemList',itemListElement:tasks.map(([name,,slug],i)=>({
+          '@type':'ListItem',position:i+1,name,url:absolute('/guides/'+slug)
+        }))}
+      }]
+    }) }}/>
+    <section className="lead">
+      <div>
+        <div className="eyebrow">Fragrance research &amp; buyer guides</div>
+        <h1>Know what’s in <em>your bottle.</em></h1>
+        <p>Check a supplier, understand a lab report or compare fragrance samples before you buy.</p>
+        <form action="/guides" role="search">
+          <input type="search" name="q" maxLength={100} aria-label="Search research guides" placeholder="Search buyer guides…" />
+          <button>Search</button>
+        </form>
+        <div className="topics">Try <Link href="/guides/ifra-certificate">IFRA certificates</Link><Link href="/guides/evaluate-fragrance-oils">Fragrance oils</Link></div>
+      </div>
+      <figure><img src="/frl-study.webp" alt="Perfume bottle, sample vials and paper testing strips" width="1200" height="800" fetchPriority="high" /></figure>
+    </section>
+    <section className="start">
+      <div className="row"><h2>Before you buy</h2><Link href="/guides">All guides →</Link></div>
+      <div className="tasks">{tasks.map(([title,copy,slug,path])=>
+        <Link key={slug} href={'/guides/'+slug}>
+          <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"><path d={path}/></svg>
+          <h3>{title}</h3><p>{copy}</p>
+        </Link>)}</div>
+      <details className="quick" open>
+        <summary>Quick sample checklist</summary>
+        <p>Before comparing samples, record each item below. Marks clear when you reload.</p>
+        <div className="ed-links">
+          {['Product identity and batch','Test conditions','Supplier and funding disclosure'].map(label=>
+            <label key={label}><input type="checkbox" />{label}</label>)}
         </div>
-      </section>
-      <style>{`
- .ed-48 { box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:center;gap:22px 4%;position:relative;isolation:isolate;width:100%;margin:0 auto 28px;background:#edf1ff;color:#1c2a63;padding:clamp(24px,4.4vw,84px) clamp(20px,6vw,112px);text-align:start;font:normal 17px/1.55 Arial,sans-serif;overflow-wrap:anywhere}
- .ed-48 *{box-sizing:border-box;min-width:0}
- .ed-48 .ed-cap{font:700 13px/1.45 "Courier New",monospace;color:#384788;letter-spacing:.11em;text-transform:uppercase}
- .ed-48 .ed-title{font:470 clamp(38px,5.2vw,90px)/1.03 Georgia,serif;color:#1c2a63;letter-spacing:-.042em;text-wrap:balance;margin:17px 0;max-width:21ch;text-transform:none}
- .ed-48 .ed-text{font:normal clamp(16px,1.35vw,22px)/1.5 Arial,sans-serif;color:#1c2a63;max-width:50ch;margin:0}
- .ed-48 .ed-plate{width:100%;max-width:470px;height:auto;display:block;color:#384788;justify-self:center;align-self:center}
- .ed-48 .ed-links{display:grid;grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(min(100%,192px),1fr));gap:12px;align-items:stretch}
- .ed-48 .ed-links :is(a,label){display:flex;align-items:center;gap:13px;padding:15px 6px;color:#1c2a63;background:transparent;border:0;border-top:1px solid #384788;text-decoration:none;min-height:52px;margin:0;cursor:pointer;text-align:start}
- .ed-48 .ed-links span{color:#384788;font:700 14px/1.4 "Courier New",monospace}
- .ed-48 small{font:14px/1.5 Arial,sans-serif;grid-column:1/-1;color:#1c2a63}
- .ed-48 input[type=checkbox]{width:21px;height:21px;accent-color:#1c2a63;cursor:pointer}
- .ed-48 .ed-links strong{font:600 17px/1.36 Arial,sans-serif;letter-spacing:normal;color:#1c2a63}
- .ed-48 .ed-links a:after{content:"";width:8px;height:8px;margin-inline-start:auto;margin-inline-end:6px;border:solid #384788;border-width:2px 2px 0 0;transform:rotate(45deg);flex:none}
- .ed-48 .ed-links :is(a,label):hover strong{text-decoration:underline;text-underline-offset:4px}
- .ed-48 .ed-links :is(a:focus-visible,label:focus-within){outline:3px solid #384788;outline-offset:3px}
- .ed-48 .ed-links label:has(:checked) strong{text-decoration:line-through}
- .ed-48{background-image:linear-gradient(90deg,transparent 97%,#80808012 97%),linear-gradient(transparent 97%,#80808012 97%);background-size:29px 29px}.ed-48 .ed-title{font-family:Arial,sans-serif;font-weight:700;letter-spacing:-.065em}.ed-48 .ed-links :is(a,label){border:1px solid #384788;padding:16px}@media(max-width:800px){.ed-48{display:flex;flex-direction:column;align-items:stretch;gap:16px;padding:24px 20px}.ed-48 .ed-plate{order:0;max-height:135px;height:auto}.ed-48 .ed-links{display:grid;grid-template-columns:1fr;gap:3px;margin:0}.ed-48 .ed-links :is(a,label){flex-direction:row;align-items:center;padding:10px;min-height:50px;border-width:1px}.ed-48 .ed-links span{font-size:14px}.ed-48 .ed-links strong{font-size:17px}.ed-48 .ed-title{letter-spacing:-.04em;margin:12px 0;font-size:clamp(32px,9vw,54px)}}`}</style><section className="ed-48"><div><div className="ed-cap">Fragrance Review Lab</div><h2 className="ed-title">Inspect the evidence</h2><p className="ed-text">Before comparing samples, record the batch, how you tested it and who supplied it.</p></div><svg className="ed-plate" viewBox="0 0 390 240" aria-hidden="true" stroke="currentColor" strokeWidth="1.55" fill="none"><path d="M18 208H382M18 24V208"/>
-        {Array.from({length:59},(_,i)=><path key={i} d={`M${30+i*6} 208v${i%5===0?11:5}`}/>)}
-        {[0,70,140,210,280].map(x=><g key={x} transform={`translate(${x} 0)`}>
-          <path d="M82 39v99a28 28 0 1 1 -39 0V39M35 39h55"/>
-          <circle cx="62" cy="162" r="10" fill="currentColor"/>
-        </g>)}
-      </svg><div className="ed-links"><label><input type="checkbox"/><span>01</span><strong>Product identity</strong></label><label><input type="checkbox"/><span>02</span><strong>Test conditions</strong></label><label><input type="checkbox"/><span>03</span><strong>Disclosure</strong></label></div><small>Planning checklist · Selections clear on reload</small></section>
-      <div className="notice">
-        <strong>Research status:</strong> No product or company is rated until
-        supporting evidence is reviewed. This platform does not claim accredited
-        laboratory or registered nonprofit status.
-      </div>
-      <h2>How to verify a fragrance supplier before buying</h2>
-      <p>
-        Investigate perfume oil manufacturers, wholesalers, retailers and
-        product claims in your market. Compare batch documentation, sample
-        performance and seller identity before making a purchase.
-      </p>
-      <div className="grid">
-        <Link
-          className="panel"
-          href="/guides?category=Country%20buyer%20research"
-        >
-          <h3>Country buyer checklists</h3>
-          <p>
-            Country-specific educational guidance for{' '}
-            {Object.keys(countryGuides).length} markets, with source references
-            and editorial status.
-          </p>
-        </Link>
-        <Link className="panel" href="/guides/verify-fragrance-supplier">
-          <h3>Supplier due diligence</h3>
-          <p>Check identity, documents, payment details and samples.</p>
-        </Link>
-        <Link className="panel" href="/coverage">
-          <h3>Research by country</h3>
-          <p>Browse geographic filters for published evidence.</p>
-        </Link>
-      </div>
-      <h2>Research and buyer guides</h2>
-      <p>
-        <Link className="button" href="/research-questions">
-          Explore buyer questions by country and subject
-        </Link>
-      </p>
-      <form className="inline" action="/guides">
-        <input
-          name="q"
-          aria-label="Search research guides"
-          placeholder="Search supplier checks, IFRA, testing…"
-        />
-        <button>Search guides</button>
-      </form>
-      <p>
-        Learn how to investigate technical documents, evaluate products and
-        interpret evidence before buying.
-      </p>
-      <Link className="button" href="/guides">
-        Explore educational guides
-      </Link>
-      <p>
-        <Link href="/coverage">Global coverage directory</Link> ·{' '}
-        <Link href="/research-protocols">Research reporting templates</Link>
-      </p>
-      <p>
-        <Link href="/glossary">Research glossary</Link> ·{' '}
-        <Link href="/faq">Frequently asked questions</Link>
-      </p>
-      <p>
-        <Link href="/sources">Official regulatory sources</Link> ·{' '}
-        <Link href="/languages">Language access</Link>
-      </p>
-      <h2>Industry coverage</h2>
-      <Link href="/product-types">Product and equipment directory</Link> ·{' '}
-      <Link href="/industry-associations">Industry association sources</Link>
-      <p>
-        <Link className="button" href="/product-research">
-          Explore product and equipment evaluation methods
-        </Link>
-      </p>
-      <div className="inline">
-        {categories.map((c) => (
-          <Link
-            className="tag"
-            key={c}
-            href={{ pathname: '/product-research', query: { category: c } }}
-          >
-            {c}
-          </Link>
-        ))}
-      </div>
+        <Link href="/buyer-checklist">Create a printable buyer checklist →</Link>
+      </details>
+    </section>
+    <section className="answers">
+      <div><div className="eyebrow">Buyer questions</div><h2>How to check a fragrance supplier</h2><Link href="/research-questions">Questions by country →</Link></div>
+      <div>{answers.map(([q,a,url,label],i)=><details key={url} open={i===0}><summary>{q}</summary><p>{a}</p><Link href={url}>{label} →</Link></details>)}</div>
+    </section>
+    <section>
+      <h2>Research by market and product</h2>
+      <p><Link href="/guides?category=Country%20buyer%20research">Country buyer checklists for {Object.keys(countryGuides).length} markets</Link> · <Link href="/coverage">Global coverage directory</Link></p>
+      <div className="inline">{categories.map(c=><Link className="tag" key={c} href={{pathname:'/product-research',query:{category:c}}}>{c}</Link>)}</div>
+    </section>
+    <section>
       <h2>Explore the research platform</h2>
-      <form className="inline" action="/companies">
-        <input
-          aria-label="Search companies"
-          name="q"
-          placeholder="Search fragrance companies"
-        />
-        <button>Explore directory</button>
-      </form>
-      <div className="grid">
-        {Object.entries(sections).map(([key, s]) => (
-          <Link className="panel" key={key} href={'/' + key}>
-            <h2>{s.title}</h2>
-            <p>{s.description}</p>
-          </Link>
-        ))}
-      </div>
-      <h2>Our proposed review process</h2>
-      <div className="grid">
-        {[
-          'Purchase and identify samples',
-          'Blind sensory and application testing',
-          'Review technical evidence',
-          'Independent editorial assessment',
-        ].map((x, i) => (
-          <div className="panel" key={x}>
-            <div className="eyebrow">Step {i + 1}</div>
-            <h2>{x}</h2>
-          </div>
-        ))}
-      </div>
-      <Link className="button" href="/methodology">
-        Read the methodology
-      </Link>
-    </>
-  );
+      <p>We only rate products and companies after reviewing evidence. Fragrance Review Lab is an initiative in formation and does not claim laboratory accreditation or registered nonprofit status.</p>
+      <form className="inline" action="/companies"><input aria-label="Search companies" name="q" placeholder="Search fragrance companies"/><button>Search companies</button></form>
+      <div className="grid">{Object.entries(sections).map(([key,s])=><Link className="panel" key={key} href={'/'+key}><h3>{s.title}</h3><p>{s.description}</p></Link>)}</div>
+      <nav aria-label="Research tools"><Link href="/research-protocols">Reporting templates</Link><Link href="/glossary">Glossary</Link><Link href="/sources">Official sources</Link><Link href="/industry-associations">Industry associations</Link><Link href="/compare">Compare records</Link></nav>
+    </section>
+  </>;
 }
+

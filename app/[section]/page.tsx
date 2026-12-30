@@ -92,7 +92,7 @@ export default async function Directory(props: Props) {
   });
   return (
     <>
-      <h1>{s.title}</h1>
+      <div className="eyebrow">Research directory</div><h1>{s.title}</h1>
       <p>{s.description}</p>
       <p>
         <Link href="/coverage">Browse geographic coverage</Link> ·{' '}
@@ -146,19 +146,19 @@ export default async function Directory(props: Props) {
           <h2>Separate editorial notices</h2>
         </>
       )}
-      <form className="inline">
+      <form className="inline filters" role="search">
         <input
           aria-label="Search"
           name="q"
           defaultValue={q}
-          placeholder="Search research"
+          placeholder={"Search " + s.title.toLowerCase()}
         />
         <input
           aria-label="Country ISO code"
           name="country"
           maxLength={2}
           defaultValue={country}
-          placeholder="Country code"
+          placeholder="Country (e.g. AE)"
         />
         <select name="category" aria-label="Category" defaultValue={category}>
           <option value="">All categories</option>
@@ -189,7 +189,7 @@ export default async function Directory(props: Props) {
         <div data-empty="" className="notice">
           No published records match this search. Missing evidence does not
           imply a negative finding.{' '}
-          <Link href="/methodology">Read our methodology</Link>
+          <Link href="/methodology">Read our methodology</Link> · <Link href="/guides">Browse buyer guides</Link>
         </div>
       )}
       <nav aria-label="Directory pages">
@@ -208,3 +208,4 @@ export default async function Directory(props: Props) {
     </>
   );
 }
+

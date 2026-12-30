@@ -85,14 +85,15 @@ export default async function Page({ params }: Props) {
             approval.reviewerCredit
           : 'Technical/editorial approval pending'}
       </p>
-      <article>
-        <h2>What to check</h2>
-        <p>{g.method}</p>
-        <h2>Limitations and safeguards</h2>
-        <p>{g.limits}</p>
-        <h2>{g.question}</h2>
+      <article className="reading">
+        <h2 id="answer">{g.question}</h2>
         <p>{g.answer}</p>
-        <h2>Reference sources</h2>
+        <nav aria-label="In this guide"><a href="#checks">What to check</a><a href="#limits">Limitations</a><a href="#references">Sources</a><Link href="/buyer-checklist">Buyer checklist</Link></nav>
+        <h2 id="checks">What to check</h2>
+        <p>{g.method}</p>
+        <h2 id="limits">Limitations and safeguards</h2>
+        <p>{g.limits}</p>
+        <h2 id="references">Reference sources</h2>
         {g.sources.length ? (
           <ul>
             {g.sources.map((s) => (
@@ -125,3 +126,4 @@ export default async function Page({ params }: Props) {
     </>
   );
 }
+
