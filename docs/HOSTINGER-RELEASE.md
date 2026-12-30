@@ -26,3 +26,13 @@ After approval, install the example systemd service/timer with actual reviewed p
 - Verify app-only deployment and the actual HTTPS domain; DNS changes and security-sensitive network changes require the operator's separate specific approval.
 - Preserve confidentiality: no actual secrets, private evidence or unapproved reviews in image, logs, backups shared with third parties or Git.
 - Confirm external provider entitlements and genuine evidence, reviewer governance, privacy and mail before opening the applicable launch gates.
+
+## Verify the running revision
+
+Build with the full Git commit as FRL_RELEASE_SHA and the approved PUBLIC_ORIGIN. The health endpoint returns 503 if the runtime origin or release identifier differs from the compiled build. Unversioned development builds omit the revision. After deployment, run this from the verified release checkout with PUBLIC_ORIGIN set to the approved public URL.
+
+```sh
+FRL_EXPECTED_SHA="$(git rev-parse HEAD)" node scripts/check-public.mjs
+```
+
+A missing or different revision fails the probe, including when an older application still answers behind the proxy.
