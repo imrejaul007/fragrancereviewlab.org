@@ -413,3 +413,8 @@ footer :focus-visible{outline-color:#ffcc73}
 @media(max-width:600px){header{padding-block:12px;gap:8px}header>.button{display:none}.brand{font-size:19px;gap:6px}.brand svg{width:34px}.lead>div{padding:26px 19px}.lead .eyebrow{font-size:10px;letter-spacing:1px}.lead .eyebrow:before{width:13px;margin-right:5px}.lead form{margin-top:18px}.lead button{padding:10px 13px}.lead input{padding:8px}.lead figure{aspect-ratio:1.8}.lead h1{margin:16px 0}.topics{gap:6px 10px}.row a{font-size:13px}.row h2{font-size:26px}.tasks a{padding:18px 36px 18px 60px}.tasks svg{width:30px;left:15px}.tasks a:after{right:12px;top:10px}.filters :is(input,select){flex-basis:100%}main:has(.lead){padding-top:16px}footer{grid-template-columns:1fr}.inline{gap:9px}.grid h2{font-size:22px}}
 @media print{body:has(.worksheet) main{max-width:none}}
 
+.quick{margin-top:20px;border-block:1px solid var(--line);padding:18px 0}
+.quick summary{color:var(--pine);font-size:18px}
+.ed-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin:0 0 18px}
+.ed-links label{display:flex;align-items:center;cursor:pointer;padding:10px 0}
+.ed-links input{width:21px;height:21px;accent-color:var(--pine);flex:none}

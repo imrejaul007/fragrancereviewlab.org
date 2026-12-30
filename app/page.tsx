@@ -49,6 +49,15 @@ export default function Home() {
           <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"><path d={path}/></svg>
           <h3>{title}</h3><p>{copy}</p>
         </Link>)}</div>
+      <details className="quick" open>
+        <summary>Quick sample checklist</summary>
+        <p>Before comparing samples, record each item below. Marks clear when you reload.</p>
+        <div className="ed-links">
+          {['Product identity and batch','Test conditions','Supplier and funding disclosure'].map(label=>
+            <label key={label}><input type="checkbox" />{label}</label>)}
+        </div>
+        <Link href="/buyer-checklist">Create a printable buyer checklist →</Link>
+      </details>
     </section>
     <section className="answers">
       <div><div className="eyebrow">Buyer questions</div><h2>How to check a fragrance supplier</h2><Link href="/research-questions">Questions by country →</Link></div>
@@ -68,3 +77,4 @@ export default function Home() {
     </section>
   </>;
 }
+
