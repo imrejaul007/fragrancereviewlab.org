@@ -45,7 +45,7 @@ export default async function Page({
   const approved = new Set((await approvedGuides()).map((g) => g.slug));
   return (
     <>
-      <h1>Fragrance research and buyer guides</h1>
+      <div className="eyebrow">Guide library</div><h1>Fragrance research and buyer guides</h1>
       <p>
         <Link href="/reviewed-guides">View independently reviewed guides</Link>{' '}
         · <Link href="/product-research">Browse by product type</Link>
@@ -55,8 +55,8 @@ export default async function Page({
         These explain how to evaluate evidence; they are not product test
         results, endorsements or legal advice.
       </p>
-      <form className="inline">
-        <input name="q" aria-label="Search guides" defaultValue={q} />
+      <form className="inline filters" role="search">
+        <input placeholder="Search by topic or product" maxLength={100} name="q" aria-label="Search guides" defaultValue={q} />
         <select name="category" aria-label="Topic" defaultValue={c}>
           <option value="">All topics</option>
           {guideCategories.map((x) => (
@@ -80,7 +80,7 @@ export default async function Page({
         <button>Search</button>
         <Link href="/guides">Reset</Link>
       </form>
-      <p>{rows.length} guides</p>
+      <p role="status">{rows.length} {rows.length === 1 ? 'guide' : 'guides'} found</p>
       {country && !Object.hasOwn(countryGuides, country) && (
         <p className="notice">
           No dedicated guide is available for {guideCountryNames.of(country) ?? country}.{' '}
@@ -98,7 +98,7 @@ export default async function Page({
       <div className="grid">
         {items.map((g) => (
           <article key={g.slug}>
-            <p className="eyebrow">
+            <p className="status" data-approved={approved.has(g.slug)}>
               {g.category} · {approved.has(g.slug) ? 'Approved' : 'Draft'}
             </p>
             <h2>
@@ -112,3 +112,4 @@ export default async function Page({
     </>
   );
 }
+
